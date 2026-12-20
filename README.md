@@ -1,11 +1,12 @@
 # SOLOMON-T36 Open Propulsion
 
 [![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
-[![Design Maturity](https://img.shields.io/badge/Maturity-CDR%20v1.0-brightgreen)](docs/en/CDR_PACKAGE_V1_EN.md)
+[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20Open%20Reference%20(v1.3)-blue)](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dithiothreitol/solomon-t36-open-propulsion/blob/main/sim/python/notebooks/solomon_t36_verification.ipynb)
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Open CDR Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Future Fusion Core Study (`SOLOMON-II` v2.0, conditional): [English](docs/en/STUDY_SOLOMON_II_V2_EN.md) and [Polish](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
+Polish front page: [README.pl.md](README.pl.md). Model Fidelity, Maturity Scope, and Literature V&V (v1.3): [English](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md) and [Polish](docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md). Open Reference Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Future Fusion Core Study (`SOLOMON-II` v2.0, conditional): [English](docs/en/STUDY_SOLOMON_II_V2_EN.md) and [Polish](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Pre-CDR Multiphysics Report (v0.6 to v1.2): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
 
 ## Overview
 
@@ -38,13 +39,23 @@ All design numbers in this repository are checked by automated numerical scripts
 
 The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-baseline Interface Control Document (ICD), criticality-ranked FMEA, 6-gate Qualification Test Plan (including the 500-cycle AlN/Si3N4 Ti-Cu-Ag braze fatigue qualification), and the buildable 1 to 5 kW (3.0 kW nominal) university benchtop demonstrator `SOLOMON-T36-LAB`. The benchtop testbed reproduces the flight magnetic mirror ratio (1.95 vs 1.98) using three water-cooled 10 AWG copper coils (4.11 kW DC, 14.5 kg Cu), a 13.56 MHz SiC Class-DE RF driver, an ISO-K 250 vacuum flange, parametric STEP/STL assemblies in [cad/testbed/](cad/testbed/README.md), and a 13-item university BOM ([docs/testbed/BOM_SOLOMON_LAB_3KW.csv](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), estimated total 21,450 USD). Full documentation is provided in [docs/en/CDR_PACKAGE_V1_EN.md](docs/en/CDR_PACKAGE_V1_EN.md).
 
-## Pre-CDR and Post-CDR Multi-Physics Verification (v0.6 to v1.2)
+## Literature V&V, NEP Neutron Durability, and Reusable EP Toolkit (v1.3)
+
+![SOLOMON-T36 v1.3 Experimental Literature V&V and Neutron Durability Dashboard](docs/assets/solomon_v13_vv_and_radiation.png)
+
+This repository is an **Analytical Open Reference Design and Pre-CDR Baseline** (Phase A / early Phase B maturity; no vacuum-chamber hardware test data have been acquired yet for `SOLOMON-T36` or `SOLOMON-T36-LAB`). Every model assumption, residual, and open unknown is cataloged in [docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md):
+
+- **Blind Experimental Literature V&V ([sim/validation/benchmark_vx200_hdlt.py](sim/validation/benchmark_vx200_hdlt.py)):** Unmodified Stage 1 conservation predicts `74.4%` RF-to-jet efficiency at `4900 s` (`200 kW` argon) versus Ad Astra `VX-200` measured `72 +/- 9%` (`0.27 sigma`, Longmier et al. 2011), `56.1 mN/kW` versus `51 mN/kW` at `1660 s` (`+9.9%` low-Isp neutral/CEX residual), `95.3%` 2D nozzle divergence versus `93 to 96%` measured (Olsen et al. 2015), and `8.5%` (`12.0 mN/kW`) for `SOLOMON-T36-LAB` inside the published 1 to 6 kW argon helicon experimental band (`6 to 20%`, Takahashi 2019/2021).
+- **25,000-Hour NEP Neutron Irradiation Audit ([sim/multiphysics/cht_he_aln/solver_aln_neutron_degradation.py](sim/multiphysics/cht_he_aln/solver_aln_neutron_degradation.py)):** Applies Snead (2005) and Yano phonon-scattering degradation for `SOLOMON-P54` fast neutrons. Even under worst-case `-85%` saturation (`k_AlN = 18.0 W/(m*K)`), the helium-cooled 5 mm AlN liner retains `SF = 4.4x` and `T_inner = 777 K`. The governing radiation limit is the **SiC MOSFET PPU** (`1e17 n/m^2`), requiring main shadow-cone placement (`d >= 35 m`, attenuation `<= 1.6e-5`).
+- **Reusable Open Electric-Propulsion Modules:** Beyond the full spacecraft study, contributors and university labs can reuse standalone CI-verified modules for Biot-Savart HTS coil forces and 1D/2D REBCO quench, 2D Stix ICRH beach absorption, 2D magnetic-nozzle detachment, 13.56 MHz Class-DE ZVS and L-match design, and noisy Langmuir / B-dot / pendulum thrust-stand data reduction ([sim/testbed/diagnostics/lab_diagnostics_pipeline.py](sim/testbed/diagnostics/lab_diagnostics_pipeline.py)). Independent peer review, 3D solver benchmarks, and hardware measurements are welcome via GitHub Issues and Pull Requests.
+
+## Pre-CDR and Post-CDR Multi-Physics Verification (v0.6 to v1.3)
 
 ![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
 
 ![SOLOMON-T36 v1.2 Advanced Plasma Multiphysics and 3 kW Lab Diagnostics Dashboard](docs/assets/solomon_v12_plasma_and_lab.png)
 
-Coupled multiphysics packages in `sim/multiphysics/` and `sim/testbed/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (26 `pytest` gates and 23 `solomon-verify --all` gates covering PDR, Pre-CDR, v1.0 CDR, v1.1 AlN erosion / P54-B sensitivity / 2D quench, v1.2 2D magnetic-nozzle detachment / 2D Stix ICRH beach / 13.56 MHz Class-DE ZVS & lab diagnostics, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [docs/testbed/SOP_SOLOMON_LAB_3KW.md](docs/testbed/SOP_SOLOMON_LAB_3KW.md).
+Coupled multiphysics packages in `sim/multiphysics/`, `sim/validation/`, and `sim/testbed/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (28 `pytest` gates and 25 `solomon-verify --all` gates covering PDR, Pre-CDR, v1.0 open reference package, v1.1 AlN erosion / P54-B sensitivity / 2D quench, v1.2 2D magnetic-nozzle detachment / 2D Stix ICRH beach / 13.56 MHz Class-DE ZVS and lab diagnostics, v1.3 VX-200 literature V&V and AlN neutron durability, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [docs/testbed/SOP_SOLOMON_LAB_3KW.md](docs/testbed/SOP_SOLOMON_LAB_3KW.md).
 
 ## Future Fusion Core Upgrade Study (`SOLOMON-II` v2.0, Conditional)
 

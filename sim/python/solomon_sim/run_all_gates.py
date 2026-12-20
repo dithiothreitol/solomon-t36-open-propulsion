@@ -33,11 +33,14 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
         repo_root / "sim" / "multiphysics",
         repo_root / "sim" / "testbed",
         repo_root / "sim" / "future_v2",
+        repo_root / "sim" / "validation",
     ):
         s_sub = str(sub)
         if s_sub not in sys.path:
             sys.path.insert(0, s_sub)
 
+    from benchmark_vx200_hdlt import run_vv_literature_benchmark
+    from cht_he_aln.solver_aln_neutron_degradation import run_aln_neutron_audit
     from cht_he_aln.solver_cht_he_aln import run_cht_he_aln
     from diagnostics.lab_diagnostics_pipeline import run_lab_diagnostics_verification
     from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit
@@ -68,6 +71,8 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
         ("v1.2 Lab 13.56 MHz Class-DE & L-Match", lambda: run_lab_electronics_verification(verbose=False).passed),
         ("v1.2 Lab Diagnostics Reduction Pipeline", lambda: run_lab_diagnostics_verification(verbose=False)[0].passed),
         ("v1.0 Benchtop CAD Envelope (10 parts)", verify_lab_cad_envelope),
+        ("v1.3 VX-200 & Helicon Literature V&V", lambda: run_vv_literature_benchmark(verbose=False).passed),
+        ("v1.3 NEP 25,000-Hour AlN Neutron Audit", lambda: run_aln_neutron_audit(verbose=False).passed),
         ("v2.0 SOLOMON-II Conditional Fusion Study", lambda: run_solomon_ii_study(verbose=False).passed),
         ("Repo Integrity (Links, Style, Licenses)", lambda: run_repo_audit(repo_root=repo_root, verbose=False).passed),
     ]

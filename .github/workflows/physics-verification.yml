@@ -46,4 +46,4 @@ jobs:
       - name: Run pytest suite and ruff lint
         run: |
           pytest -v
-          ruff check sim/python sim/multiphysics sim/testbed sim/future_v2 cad
+          ruff check sim/python sim/multiphysics sim/testbed sim/future_v2 sim/validation cad

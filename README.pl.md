@@ -1,6 +1,10 @@
 # SOLOMON-T36 Open Propulsion (Wersja polska)
 
-Strona główna po angielsku: [README.md](README.md). Otwarty Pakiet CDR (v1.0) i stanowisko uczelniane 3 kW: [docs/pl/CDR_PACKAGE_V1_PL.md](docs/pl/CDR_PACKAGE_V1_PL.md). Warunkowe studium modernizacji fuzyjnej (`SOLOMON-II` v2.0): [docs/pl/STUDY_SOLOMON_II_V2_PL.md](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [silnik lotny](cad/README.md) oraz [stanowisko 3 kW](cad/testbed/README.md).
+[![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
+[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20Open%20Reference%20(v1.3)-blue)](docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dithiothreitol/solomon-t36-open-propulsion/blob/main/sim/python/notebooks/solomon_t36_verification.ipynb)
+
+Strona główna po angielsku: [README.md](README.md). Macierz wierności modeli, zakresu dojrzałości i walidacji V&V (v1.3): [docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md](docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md). Otwarty Pakiet Referencyjny (v1.0) i stanowisko uczelniane 3 kW: [docs/pl/CDR_PACKAGE_V1_PL.md](docs/pl/CDR_PACKAGE_V1_PL.md). Warunkowe studium modernizacji fuzyjnej (`SOLOMON-II` v2.0): [docs/pl/STUDY_SOLOMON_II_V2_PL.md](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Raport wielofizyczny Pre-CDR (v0.6 do v1.2): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [silnik lotny](cad/README.md) oraz [stanowisko 3 kW](cad/testbed/README.md).
 
 ## Opis projektu
 
@@ -9,6 +13,8 @@ SOLOMON-T36 to otwarty projekt wstępny (PDR) bezelektrodowego silnika magnetopl
 Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym ciągu, który pozostaje w granicach fizyki, materiałów i technologii dostępnych w 2026 roku. Wszystkie obliczenia zostały oparte na publicznie dostępnych danych materiałowych dla nadprzewodników REBCO, półprzewodników SiC, ceramiki AlN, chłodzenia sprężonym helem 2,5 MPa oraz reaktorów prędkich HALEU z zamkniętym obiegiem Braytona.
 
 ## Pakiet CDR (v1.0), ilustracje techniczne i model 3D CAD
+
+![SOLOMON-T36 v1.3 Walidacja literaturowa VX-200 i audyt degradacji neutronowej AlN](docs/assets/solomon_v13_vv_and_radiation.png)
 
 ![SOLOMON-T36 Otwarty rysunek gabarytowy i kontroli interfejsów CDR](docs/assets/cdr_sheet1_solomon_t36_envelope.png)
 
@@ -43,4 +49,4 @@ W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_
 
 ## Struktura i współtworzenie
 
-Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6), otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), [SOP](docs/testbed/SOP_SOLOMON_LAB_3KW.md)), rozszerzenia fizyczne v1.1 i v1.2 (erozja AlN 25 000 h, wrażliwość turbiny 1450 K `P54-B`, quench 2D, 2D odrywanie w dyszy magnetycznej, 2D tensor Stixa ICRH, elektronika Class-DE 13,56 MHz i potok diagnostyczny), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (26 testów `pytest`, 23 bramki `solomon-verify --all` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).
+Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6), otwarty pakiet referencyjny v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), [SOP](docs/testbed/SOP_SOLOMON_LAB_3KW.md)), rozszerzenia fizyczne v1.1, v1.2 i v1.3 (erozja AlN 25 000 h, wrażliwość turbiny 1450 K `P54-B`, quench 2D, 2D odrywanie w dyszy magnetycznej, 2D tensor Stixa ICRH, elektronika Class-DE 13,56 MHz, potok diagnostyczny, ślepa walidacja literaturowa VX-200 i degradacja neutronowa AlN), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (28 testów `pytest`, 25 bramek `solomon-verify --all` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).

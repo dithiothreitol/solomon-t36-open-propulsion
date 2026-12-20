@@ -2,6 +2,14 @@
 
 All notable engineering releases and verification milestones for `SOLOMON-T36 Open Propulsion` are documented in this file.
 
+## [1.3.0] - 2026-12-20
+
+### Added
+- **Blind Experimental Literature V&V Benchmark (`sim/validation/benchmark_vx200_hdlt.py`):** Evaluates unmodified Stage 1, 2D multiphysics, and 3 kW testbed solvers against peer-reviewed vacuum-chamber data from Ad Astra `VX-200` (Longmier et al. 2011; Olsen et al. 2015) and 1 to 6 kW argon helicon thrusters (Takahashi 2019, 2021), achieving `74.4%` vs `72 +/- 9%` at `4900 s` (`0.27 sigma`), `95.3%` vs `93 to 96%` nozzle divergence, and transparent reporting of low-Isp neutral/CEX (`+9.9%`) and idealized 2D Stix (`+9.1%`) residuals.
+- **25,000-Hour NEP Neutron Irradiation Audit (`sim/multiphysics/cht_he_aln/solver_aln_neutron_degradation.py`):** Models Snead (2005) and Yano phonon-scattering degradation of sintered AlN under `SOLOMON-P54` fast neutrons (`E > 0.1 MeV`), proving AlN liner survival (`SF = 4.4x`, `T_inner = 777 K`) even at worst-case `-85%` saturation (`18.0 W/(m*K)`) while establishing that SiC MOSFET PPU displacement damage (`1e17 n/m^2`) governs main shadow-cone placement (`d >= 35 m`, attenuation `<= 1.6e-5`).
+- **Model Fidelity, Maturity Scope, and Validation Matrix (`docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md`, `docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md`):** Explicitly clarifies Pre-CDR Open Reference Design maturity (Phase A / early Phase B, zero hardware test data yet), catalogs every model boundary and open unknown, and pairs with the 4-panel dashboard `docs/assets/solomon_v13_vv_and_radiation.png`.
+- **Community Onboarding & Expanded CI:** Added one-click Google Colab notebook badge to `README.md` and `README.pl.md`, highlighted reusable standalone EP modules, expanded `solomon-verify --all` to 25 gates, and expanded `pytest` CI to 28 automated gates.
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

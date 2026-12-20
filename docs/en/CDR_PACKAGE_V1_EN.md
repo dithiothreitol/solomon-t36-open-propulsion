@@ -14,6 +14,10 @@ This Critical Design Review (CDR) package consolidates the locked engineering ba
 
 The flight-baseline architecture remains locked to the Mars-only liquid argon mission (`SOLOMON-15`, 15.0 MWe closed He-Xe Brayton nuclear-electric transfer vehicle using four active `SOLOMON-T36` units drawing 14.50 MWe plus one hot spare, 162.4 t dry mass, 278 t liquid argon propellant, 440.4 t HEEO departure mass, 364-day round trip to a 1-Sol High Elliptical Mars Orbit with 11.5 t unused argon reserve). All materials and physical mechanisms are restricted to 2026 demonstrated hardware: HALEU fast fission, 2G HTS REBCO tape at 40 K, sintered AlN and Si3N4 ceramics cooled by 2.5 MPa helium, and 3.3 kV / 1700 V SiC MOSFET power electronics.
 
+### Engineering Maturity Scope (Pre-CDR Open Reference Baseline)
+
+In formal spaceflight reviews (NASA NPR 7120.5 and ECSS-E-ST-10), flight Critical Design Review closure requires frozen GD&T shop drawings and test data from Engineering Model hardware. Because no vacuum-chamber measurements have yet been collected for `SOLOMON-T36` or `SOLOMON-T36-LAB`, this document represents an **Analytical Open Reference Design and Pre-CDR Baseline** (Phase A / early Phase B maturity). Detailed model fidelity boundaries, blind V&V benchmarks against published `VX-200` and helicon chamber data, and open unknowns are tracked in [MODEL_FIDELITY_AND_VALIDATION_EN.md](MODEL_FIDELITY_AND_VALIDATION_EN.md).
+
 ### Open-Science and Export-Control Scope
 
 In accordance with `CONTRIBUTING.md` and `CERN-OHL-P v2`, all drawings, CAD assemblies, and interface documents in this package represent fundamental open aerospace engineering at the master envelope, subsystem interface, and non-dimensional validation level. This package deliberately excludes flight manufacturing shop drawings, proprietary braze furnace recipes, radiation-hardened avionics schematics, and restricted nuclear reactor fuel specifications.

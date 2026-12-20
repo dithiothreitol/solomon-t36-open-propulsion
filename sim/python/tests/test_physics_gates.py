@@ -24,6 +24,9 @@ sys.path.insert(0, str(REPO_ROOT / "cad"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
+sys.path.insert(0, str(REPO_ROOT / "sim" / "validation"))
+from benchmark_vx200_hdlt import run_vv_literature_benchmark  # noqa: E402
+from cht_he_aln.solver_aln_neutron_degradation import run_aln_neutron_audit  # noqa: E402
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
 from diagnostics.lab_diagnostics_pipeline import run_lab_diagnostics_verification  # noqa: E402
 from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit  # noqa: E402
@@ -380,4 +383,27 @@ def test_v12_lab_diagnostics_sop_and_chart():
     assert res.thrust.thrust_mn == pytest.approx(36.0, abs=1.5)
     assert (REPO_ROOT / "docs" / "testbed" / "SOP_SOLOMON_LAB_3KW.md").exists()
     chart = REPO_ROOT / "docs" / "assets" / "solomon_v12_plasma_and_lab.png"
+    assert chart.exists() and chart.stat().st_size > 50_000
+
+
+def test_v13_vx200_and_helicon_literature_vv():
+    res = run_vv_literature_benchmark(verbose=False)
+    assert res.passed
+    assert 63.0 <= res.vx200_high_isp_eta_pred_pct <= 81.0
+    assert 93.0 <= res.nozzle_eta_2d_pct <= 96.0
+    assert 6.0 <= res.lab_3kw_eta_pct <= 20.0
+    assert 10.0 <= res.lab_3kw_tp_mn_kw <= 25.0
+
+
+def test_v13_aln_neutron_degradation_and_fidelity_docs():
+    res = run_aln_neutron_audit(verbose=False)
+    assert res.passed
+    assert res.ppu_vault_case.sic_ppu_safe
+    assert not res.unshielded_10m_case.sic_ppu_safe
+    assert res.deep_saturation_case.aln_safe
+    assert res.deep_saturation_case.sf_aln >= 4.0
+    assert res.deep_saturation_case.t_aln_inner_k < 850.0
+    assert (REPO_ROOT / "docs" / "en" / "MODEL_FIDELITY_AND_VALIDATION_EN.md").exists()
+    assert (REPO_ROOT / "docs" / "pl" / "MODEL_FIDELITY_AND_VALIDATION_PL.md").exists()
+    chart = REPO_ROOT / "docs" / "assets" / "solomon_v13_vv_and_radiation.png"
     assert chart.exists() and chart.stat().st_size > 50_000

@@ -14,6 +14,10 @@ Niniejszy pakiet Krytycznego Przeglądu Projektu (CDR) konsoliduje zamrożoną b
 
 Architektura lotna pozostaje zamrożona dla marsjańskiej misji na ciekłym argonie (`SOLOMON-15`, statek transferowy z napędem jądrowo-elektrycznym He-Xe Brayton o mocy 15,0 MWe z czterema aktywnymi silnikami `SOLOMON-T36` pobierającymi 14,50 MWe oraz jednym silnikiem rezerwowym w gorącej gotowości, masa sucha 162,4 t, 278 t ciekłego argonu, masa startowa HEEO 440,4 t, misja powrotna 364 dni na 1-Solową wysoką orbitę eliptyczną Marsa HEMO z 11,5 t niewykorzystanej rezerwy argonu). Wszystkie materiały i mechanizmy fizyczne pozostają w granicach technologii zademonstrowanych do 2026 roku: szybkie rozszczepienie HALEU, taśmy nadprzewodzące 2G HTS REBCO w temperaturze 40 K, spiekana ceramika AlN i Si3N4 chłodzona helem 2,5 MPa oraz energoelektronika SiC MOSFET 3,3 kV / 1700 V.
 
+### Zakres dojrzałości inżynierskiej (analityczny baseline Pre-CDR)
+
+W formalnych przeglądach lotnych (NASA NPR 7120.5 oraz ECSS-E-ST-10) zamknięcie przeglądu CDR wymaga zamrożonej dokumentacji wykonawczej GD&T oraz wyników prób modelu inżynieryjnego (EM). Ponieważ dla `SOLOMON-T36` i `SOLOMON-T36-LAB` nie zebrano jeszcze pomiarów w komorze próżniowej, niniejszy dokument stanowi **analityczny otwarty projekt referencyjny i baseline Pre-CDR** (dojrzałość Phase A / wczesna Phase B). Szczegółowa macierz wierności modeli, ślepe benchmarki V&V względem danych z literatury (`VX-200` i silniki helikonowe) oraz lista otwartych niewiadomych znajdują się w dokumencie [MODEL_FIDELITY_AND_VALIDATION_PL.md](MODEL_FIDELITY_AND_VALIDATION_PL.md).
+
 ### Zakres otwartej nauki i kontroli eksportu
 
 Zgodnie z `CONTRIBUTING.md` oraz licencją `CERN-OHL-P v2`, wszystkie rysunki, modele CAD i dokumenty interfejsów w tym pakiecie stanowią otwartą inżynierię podstawową na poziomie gabarytów głównych, interfejsów podsystemów oraz walidacji bezwymiarowej. Pakiet celowo wyklucza warsztatowe rysunki wykonawcze sprzętu lotnego, zastrzeżone receptury lutowania piecowego, schematy awioniki odpornej na promieniowanie oraz zastrzeżone specyfikacje paliwa jądrowego.

@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
 from .mars_windows import run_mars_windows
@@ -25,7 +24,9 @@ from .stage6_redteam import run_stage6
 
 def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
     """Load extended Pre-CDR, CAD, 3 kW benchtop, v2.0, and repo-audit checks."""
-    repo_root = Path(__file__).resolve().parents[3]
+    from .repo_audit import find_repo_root, run_repo_audit
+
+    repo_root = find_repo_root()
     for sub in (
         repo_root / "cad",
         repo_root / "sim" / "multiphysics",
@@ -45,8 +46,6 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
     from testbed.verify_lab_cad import verify_lab_cad_envelope
     from verify_cad_geometry import verify_cad_envelope
 
-    from .repo_audit import run_repo_audit
-
     return [
         ("CAD Flight Envelope (26 parts)", verify_cad_envelope),
         ("SOLOMON-P54 Reactor & Brayton PDR", lambda: run_p54_verification(verbose=False).passed),
@@ -58,7 +57,7 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
         ("v1.0 SOLOMON-T36-LAB 3 kW Testbed", lambda: run_lab_3kw_verification(verbose=False).passed),
         ("v1.0 Benchtop CAD Envelope (10 parts)", verify_lab_cad_envelope),
         ("v2.0 SOLOMON-II Conditional Fusion Study", lambda: run_solomon_ii_study(verbose=False).passed),
-        ("Repo Integrity (Links, Style, Licenses)", lambda: run_repo_audit(verbose=False).passed),
+        ("Repo Integrity (Links, Style, Licenses)", lambda: run_repo_audit(repo_root=repo_root, verbose=False).passed),
     ]
 
 

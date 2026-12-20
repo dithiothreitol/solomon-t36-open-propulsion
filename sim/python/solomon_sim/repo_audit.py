@@ -36,9 +36,24 @@ def _iter_repo_files(repo_root: Path, suffix: str) -> list[Path]:
     return out
 
 
+def find_repo_root(start: Path | None = None) -> Path:
+    """Locate repository root cleanly whether solomon_sim is editable or installed in site-packages."""
+    candidates: list[Path] = []
+    if start is not None:
+        candidates.append(start.resolve())
+    cwd = Path.cwd().resolve()
+    candidates.extend([cwd, *cwd.parents])
+    here = Path(__file__).resolve()
+    candidates.extend(here.parents)
+    for cand in candidates:
+        if (cand / "sim" / "multiphysics").is_dir() and (cand / "cad").is_dir():
+            return cand
+    return cwd
+
+
 def run_repo_audit(repo_root: Path | None = None, verbose: bool = True) -> RepoAuditResult:
     """Audit all tracked Markdown and PowerShell files for links, style, BOM, and license parity."""
-    root = (repo_root or Path(__file__).resolve().parents[3]).resolve()
+    root = find_repo_root(repo_root)
     link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
     links_checked = 0

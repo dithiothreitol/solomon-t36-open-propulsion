@@ -1,6 +1,6 @@
 # SOLOMON-T36 Open Propulsion (Wersja polska)
 
-Strona główna po angielsku: [README.md](README.md). Otwarty Pakiet CDR (v1.0) i stanowisko uczelniane 3 kW: [docs/pl/CDR_PACKAGE_V1_PL.md](docs/pl/CDR_PACKAGE_V1_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [silnik lotny](cad/README.md) oraz [stanowisko 3 kW](cad/testbed/README.md).
+Strona główna po angielsku: [README.md](README.md). Otwarty Pakiet CDR (v1.0) i stanowisko uczelniane 3 kW: [docs/pl/CDR_PACKAGE_V1_PL.md](docs/pl/CDR_PACKAGE_V1_PL.md). Warunkowe studium modernizacji fuzyjnej (`SOLOMON-II` v2.0): [docs/pl/STUDY_SOLOMON_II_V2_PL.md](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [silnik lotny](cad/README.md) oraz [stanowisko 3 kW](cad/testbed/README.md).
 
 ## Opis projektu
 
@@ -13,6 +13,8 @@ Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym cią
 ![SOLOMON-T36 Otwarty rysunek gabarytowy i kontroli interfejsów CDR](docs/assets/cdr_sheet1_solomon_t36_envelope.png)
 
 ![SOLOMON-T36-LAB Złożenie stanowiska 3 kW i profil pola magnetycznego](docs/assets/cdr_sheet2_lab_3kw_testbed.png)
+
+![SOLOMON-II v2.0 Wykres porównawczy warunkowego studium rdzenia fuzyjnego](docs/assets/solomon_ii_v2_trade_study.png)
 
 ![Zbiorczy wykres weryfikacji wielofizycznej Pre-CDR SOLOMON-T36](docs/assets/solomon_t36_multiphysics_precdr.png)
 
@@ -39,4 +41,4 @@ W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_
 
 ## Struktura i współtworzenie
 
-Wszystkie pięć pakietów roboczych (WP-1 do WP-5) doprowadziło projekt do otwartego pakietu CDR v1.0 obejmującego dokumentację ICD, FMEA, plan kwalifikacji oraz kompletny projekt stanowiska uczelnianego 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)). Szczegółowe zasady współtworzenia i kolejne etapy (v2.0) znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).
+Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6) i otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (18 testów `pytest` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).

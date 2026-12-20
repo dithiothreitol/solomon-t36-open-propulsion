@@ -19,12 +19,14 @@ from solomon_sim import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "cad"))
+sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
 from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday  # noqa: E402
 from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
 from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
+from solver_solomon_ii_fusion import run_solomon_ii_study  # noqa: E402
 from spice_ppu.solver_spice_ppu import run_spice_ppu  # noqa: E402
 from testbed.verify_lab_cad import check_lab_interferences, verify_lab_cad_envelope  # noqa: E402
 from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
@@ -244,3 +246,30 @@ def test_v1_cdr_drawings_and_bom():
     assert len(rows) == 13
     total_usd = sum(float(r["Est_Total_USD"]) for r in rows)
     assert total_usd == pytest.approx(21450.0, abs=1.0)
+
+
+def test_v2_solomon_ii_fusion_upgrade_study():
+    res = run_solomon_ii_study(verbose=False)
+    assert res.passed
+    assert res.q_eng_fission_parity_rad == pytest.approx(1.38, abs=0.05)
+    assert len(res.shield_cases) == 4
+    # Separating pulsed D-3He FRC from aft T36 cuts shield mass by > 45 t vs in-bore HTS
+    assert res.shield_cases[1].shield_mass_t < 22.0
+    assert res.shield_cases[2].shield_mass_t > 60.0
+    assert res.shield_cases[3].shield_mass_t > 150.0
+    # DOP853 Mars round-trip closure across baseline + Tier 2A (15 MWe) + Tier 2B (30 MWe)
+    base, tier2a, tier2b = res.tiers
+    assert base.total_days == 364
+    assert tier2a.total_days == 342
+    assert tier2b.total_days == 288
+    assert tier2a.alpha_sys_kg_kwe < base.alpha_sys_kg_kwe
+    assert tier2b.alpha_sys_kg_kwe < tier2a.alpha_sys_kg_kwe
+    assert tier2a.reserve_argon_t > 10.0
+    assert tier2b.reserve_argon_t > 10.0
+
+
+def test_v2_solomon_ii_chart_and_docs():
+    chart = REPO_ROOT / "docs" / "assets" / "solomon_ii_v2_trade_study.png"
+    assert chart.exists() and chart.stat().st_size > 50_000
+    assert (REPO_ROOT / "docs" / "en" / "STUDY_SOLOMON_II_V2_EN.md").exists()
+    assert (REPO_ROOT / "docs" / "pl" / "STUDY_SOLOMON_II_V2_PL.md").exists()

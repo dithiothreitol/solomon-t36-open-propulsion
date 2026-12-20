@@ -25,5 +25,5 @@
 - [x] Open-hardware Critical Design Review (CDR) drawing package under CERN-OHL-P v2 (`docs/en/CDR_PACKAGE_V1_EN.md`, `docs/pl/CDR_PACKAGE_V1_PL.md`, orthographic ICD and testbed sheets via `cad/generate_cdr_drawings.py`)
 - [x] Subscale 1 kW to 5 kW (3.0 kW nominal) university benchtop Helicon and magnetic-nozzle testbed (`SOLOMON-T36-LAB`) with water-cooled copper coils, 13.56 MHz SiC RF driver, parametric STEP/STL CAD (`cad/testbed/`), 13-item BOM, and CI physics verification (`sim/testbed/solver_lab_3kw.py`)
 
-## v2.0: Future Fusion Power Core Upgrade (`SOLOMON-II`)
-- [ ] Integration study replacing the 15 MWe fission core with a compact pulsed FRC or Direct Fusion Drive power source once terrestrial engineering net gain ($Q_{\text{eng}} > 1$) is demonstrated, retaining the HTS REBCO magnetic nozzle and variable-$I_{sp}$ architecture
+## v2.0: Future Fusion Power Core Upgrade (`SOLOMON-II`, Completed as Conditional Study)
+- [x] Conditional integration study replacing the 15 MWe fission core with a compact pulsed D-3He FRC or Direct Fusion Drive power source once terrestrial engineering net gain ($Q_{\text{eng}} > 1$) is demonstrated, retaining the locked `SOLOMON-T36` HTS REBCO magnetic nozzle, `IF-01` 10 kV DC bus, and liquid-argon Mars architecture (`sim/future_v2/solver_solomon_ii_fusion.py`, `docs/en/STUDY_SOLOMON_II_V2_EN.md`, `docs/pl/STUDY_SOLOMON_II_V2_PL.md`)

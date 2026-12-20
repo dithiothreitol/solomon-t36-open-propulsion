@@ -5,7 +5,7 @@
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Open CDR Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
+Polish front page: [README.pl.md](README.pl.md). Open CDR Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Future Fusion Core Study (`SOLOMON-II` v2.0, conditional): [English](docs/en/STUDY_SOLOMON_II_V2_EN.md) and [Polish](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
 
 ## Overview
 
@@ -42,7 +42,13 @@ The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-
 
 ![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
 
-Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (16 `pytest` gates total across PDR, Pre-CDR, and CDR v1.0). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
+Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (18 `pytest` gates total across PDR, Pre-CDR, CDR v1.0, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
+
+## Future Fusion Core Upgrade Study (`SOLOMON-II` v2.0, Conditional)
+
+![SOLOMON-II v2.0 Conditional Fusion Power Core Trade Study](docs/assets/solomon_ii_v2_trade_study.png)
+
+While the locked 2026 flight baseline remains the 15.0 MWe HALEU fast-fission vehicle `SOLOMON-15`, the conditional `SOLOMON-II` study ([docs/en/STUDY_SOLOMON_II_V2_EN.md](docs/en/STUDY_SOLOMON_II_V2_EN.md), verified in `sim/future_v2/solver_solomon_ii_fusion.py`) quantifies the exact terrestrial entry gates ($Q_{\text{eng}} \ge 3.0$, $\eta_{\text{DEC}} \ge 65\%$, $\alpha_{\text{sys}} < 4.5\text{ kg/kWe}$, and W/B4C/LiH shadow shielding) required before a compact pulsed D-3He FRC power core can drop into the locked `IF-01` 10 kV DC bus and drive modular `SOLOMON-T36` liquid-argon clusters (shortening the Mars round trip from 364 days to 342 days at 15 MWe or 288 days at 30 MWe).
 
 ## Parametric 3D CAD Quarter-Cutaway
 

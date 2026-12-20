@@ -1,0 +1,14 @@
+Item,Subsystem,Part Description,Specification,Qty,Unit,Est_Unit_USD,Est_Total_USD,Supplier_Class
+1,Plasma Chamber,Fused Quartz Discharge Tube,60 mm ID x 66 mm OD x 420 mm length (optional sintered AlN upgrade),1,ea,450,450,Technical Glass / Ceramics
+2,Plasma Chamber,OFHC Copper Rear Back-Plate & Swirl Injector,60 mm OD x 16 mm water-cooled Cu disc + 4 tangential 0.6 mm orifices,1,ea,380,380,CNC Machine Shop
+3,Vacuum Interface,ISO-K 250 / DN250 Blank Port Flange,316L stainless steel with Swagelok 1/4 in VCR & RF/water feedthroughs,1,ea,620,620,Lesker / Pfeiffer / MDC
+4,RF Antenna,13.56 MHz Nagoya-III Helicon Saddle Antenna,"Ag-plated 4 mm x 12 mm OFHC Cu strap (120 mm length, 74 mm mean dia)",1,ea,320,320,In-House Brazed / CNC
+5,RF Matching,High-Voltage Vacuum Variable Capacitors,2x 15-500 pF 15 kV / 80 A RMS (Jennings / Comet) for L-match box,2,ea,1150,2300,Surplus / RF Distributors
+6,RF Power,3 kW 13.56 MHz SiC Class-DE RF Generator,400 V DC bus + 650V/1200V SiC MOSFET full-bridge + directional coupler,1,set,4200,4200,Custom PCB / Commercial Lab RF
+7,Magnets,Enamel OFHC Magnet Wire (Coils L1-L3),"10 AWG (6.0 mm2) Class-H 200 C enameled copper (~270 m, 14.5 kg)",18,kg,35,630,Industrial Magnet Wire
+8,Magnets,G10-FR4 Bobbin Sleeve & Water Cooling Plates,82 mm ID x 88 mm OD sleeve + copper pancake water chill plates,1,set,750,750,CNC / Waterjet
+9,Magnet Power,Programmable Lab DC Power Supplies,"1x 60V/100A (L2 Choke), 1x 40V/80A (L3 Beach), 1x 20V/30A (L1)",3,ea,1200,3600,TDK-Lambda / Sorensen / Keysight
+10,Thermal,Recirculating Chilled Water Unit,"5 kW cooling capacity, 6 L/min at 20 C for coils and RF dummy load",1,ea,2400,2400,Industrial Lab Chiller
+11,Propellant,Argon Thermal Mass Flow Controller,0-200 sccm Argon (Brooks / Alicat / MKS) + regulator & Swagelok lines,1,set,1450,1450,Vacuum / Gas Handling
+12,Structure,Al-6061-T6 Ventilated Shroud & Mount Frame,"220 mm OD outer shell, G10 standoffs, non-magnetic 316L fasteners",1,set,550,550,CNC Machine Shop
+13,Diagnostics,Plume Diagnostic Suite,"RF-compensated Langmuir probe, 3-axis B-dot probe, inverted-pendulum thrust stand",1,set,3800,3800,University Lab Instrumentation

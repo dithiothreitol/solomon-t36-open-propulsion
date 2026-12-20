@@ -1,6 +1,6 @@
 # SOLOMON-T36 Open Propulsion (Wersja polska)
 
-Strona główna po angielsku: [README.md](README.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Modele 3D CAD (STEP i STL): [cad/README.md](cad/README.md).
+Strona główna po angielsku: [README.md](README.md). Otwarty Pakiet CDR (v1.0) i stanowisko uczelniane 3 kW: [docs/pl/CDR_PACKAGE_V1_PL.md](docs/pl/CDR_PACKAGE_V1_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [silnik lotny](cad/README.md) oraz [stanowisko 3 kW](cad/testbed/README.md).
 
 ## Opis projektu
 
@@ -8,7 +8,11 @@ SOLOMON-T36 to otwarty projekt wstępny (PDR) bezelektrodowego silnika magnetopl
 
 Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym ciągu, który pozostaje w granicach fizyki, materiałów i technologii dostępnych w 2026 roku. Wszystkie obliczenia zostały oparte na publicznie dostępnych danych materiałowych dla nadprzewodników REBCO, półprzewodników SiC, ceramiki AlN, chłodzenia sprężonym helem 2,5 MPa oraz reaktorów prędkich HALEU z zamkniętym obiegiem Braytona.
 
-## Ilustracje techniczne, model 3D CAD i weryfikacja Pre-CDR
+## Pakiet CDR (v1.0), ilustracje techniczne i model 3D CAD
+
+![SOLOMON-T36 Otwarty rysunek gabarytowy i kontroli interfejsów CDR](docs/assets/cdr_sheet1_solomon_t36_envelope.png)
+
+![SOLOMON-T36-LAB Złożenie stanowiska 3 kW i profil pola magnetycznego](docs/assets/cdr_sheet2_lab_3kw_testbed.png)
 
 ![Zbiorczy wykres weryfikacji wielofizycznej Pre-CDR SOLOMON-T36](docs/assets/solomon_t36_multiphysics_precdr.png)
 
@@ -35,4 +39,4 @@ W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_
 
 ## Struktura i współtworzenie
 
-Dalsze prace prowadzące od etapu PDR (v0.1) do szczegółowego projektu CDR (v1.0) zostały podzielone na pięć pakietów roboczych (WP-1 do WP-5) obejmujących modelowanie plazmy, cewki nadprzewodzące, anteny RF i falowniki SiC, modele 3D CAD i analizy cieplne oraz mechanikę orbitalną. Szczegółowe zasady znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).
+Wszystkie pięć pakietów roboczych (WP-1 do WP-5) doprowadziło projekt do otwartego pakietu CDR v1.0 obejmującego dokumentację ICD, FMEA, plan kwalifikacji oraz kompletny projekt stanowiska uczelnianego 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)). Szczegółowe zasady współtworzenia i kolejne etapy (v2.0) znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).

@@ -1,11 +1,11 @@
 # SOLOMON-T36 Open Propulsion
 
 [![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
-[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20v0.6-blue)](docs/en/PRE_CDR_MULTIPHYSICS_EN.md)
+[![Design Maturity](https://img.shields.io/badge/Maturity-CDR%20v1.0-brightgreen)](docs/en/CDR_PACKAGE_V1_EN.md)
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Parametric CAD workspace: [cad/README.md](cad/README.md).
+Polish front page: [README.pl.md](README.pl.md). Open CDR Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
 
 ## Overview
 
@@ -30,11 +30,19 @@ All design numbers in this repository are checked by automated numerical scripts
 | Hardware mass | 2159 kg including 10% unit margin | 10.80 t cluster; ship $\alpha = 6.34\text{ kg/kWe}$ (20% margin) |
 | Reference Mars mission | 6 crew, Earth HEEO to Mars 1-Sol HEMO and return | 364 days total (176 d out, 40 d stay, 148 d back), +11.5 t reserve |
 
+## Open Critical Design Package (CDR v1.0) and 3 kW University Testbed
+
+![SOLOMON-T36 Open CDR Master Envelope and Interface Control Drawing](docs/assets/cdr_sheet1_solomon_t36_envelope.png)
+
+![SOLOMON-T36-LAB 3 kW University Benchtop Assembly and Magnetic Profile](docs/assets/cdr_sheet2_lab_3kw_testbed.png)
+
+The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-baseline Interface Control Document (ICD), criticality-ranked FMEA, 6-gate Qualification Test Plan (including the 500-cycle AlN/Si3N4 Ti-Cu-Ag braze fatigue qualification), and the buildable 1 to 5 kW (3.0 kW nominal) university benchtop demonstrator `SOLOMON-T36-LAB`. The benchtop testbed reproduces the flight magnetic mirror ratio (1.95 vs 1.98) using three water-cooled 10 AWG copper coils (4.11 kW DC, 14.5 kg Cu), a 13.56 MHz SiC Class-DE RF driver, an ISO-K 250 vacuum flange, parametric STEP/STL assemblies in [cad/testbed/](cad/testbed/README.md), and a 13-item university BOM ([docs/testbed/BOM_SOLOMON_LAB_3KW.csv](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), estimated total 21,450 USD). Full documentation is provided in [docs/en/CDR_PACKAGE_V1_EN.md](docs/en/CDR_PACKAGE_V1_EN.md).
+
 ## Pre-CDR Multi-Physics Verification (v0.6)
 
 ![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
 
-Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (13 `pytest` gates total). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
+Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (16 `pytest` gates total across PDR, Pre-CDR, and CDR v1.0). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
 
 ## Parametric 3D CAD Quarter-Cutaway
 
@@ -115,7 +123,7 @@ pytest -v
 
 ## Contributing and Work Packages
 
-Progression from the current Preliminary Design (v0.1) toward a Critical Design package (v1.0) is organized into five technical work packages described in [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md):
+All five core PDR-to-CDR work packages (`WP-1` through `WP-5`) are now implemented and verified in CI through CDR v1.0. Ongoing university benchtop testing and future v2.0 fusion power core upgrade studies are organized in [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md):
 
 - **WP-1 (Plasma and Detachment):** Port the 1D models to Python and NumPy, develop 2D axisymmetric MHD or PIC detachment models, and evaluate RF sheath sputtering on AlN.
 - **WP-2 (HTS Magnetics and Quench):** Build 2D/3D FEMM or ElmerFEM coil models, simulate nonlinear transient quench heating, and run buckling FEA on the Ti-6Al-4V compression barrel.

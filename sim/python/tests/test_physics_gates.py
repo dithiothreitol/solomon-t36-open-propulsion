@@ -1,5 +1,6 @@
 """Pytest suite verifying all six physics gates and parity with the locked baseline."""
 
+import csv
 import math
 import sys
 from pathlib import Path
@@ -19,10 +20,13 @@ from solomon_sim import (
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "cad"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
+sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
 from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday  # noqa: E402
 from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
+from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
 from spice_ppu.solver_spice_ppu import run_spice_ppu  # noqa: E402
+from testbed.verify_lab_cad import check_lab_interferences, verify_lab_cad_envelope  # noqa: E402
 from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
 
 
@@ -197,3 +201,46 @@ def test_precdr_wp3_spice_ppu():
     assert res.rf_v_ds_at_turnon_v < 5.0
     assert res.ppu_total_efficiency >= 0.94
     assert res.sic_tj_c <= 130.0
+
+
+def test_v1_lab_3kw_testbed():
+    res = run_lab_3kw_verification(verbose=False)
+    assert res.passed
+    assert res.monotonic_after_choke
+    assert res.mirror_ratio == pytest.approx(1.95, abs=0.05)
+    assert res.helicon_l_ant_mm == pytest.approx(120.0, abs=5.0)
+    assert res.thrust_mn == pytest.approx(36.0, abs=1.0)
+    assert res.chamber_p_bg_pa < 0.05
+    assert res.cex_mfp_m >= 0.25
+
+
+def test_v1_lab_cad_and_exports():
+    assert check_lab_interferences() == []
+    assert verify_lab_cad_envelope()
+    exports_dir = REPO_ROOT / "cad" / "testbed" / "exports"
+    for fname in (
+        "solomon_lab_3kw_full.step",
+        "solomon_lab_3kw_cutaway.step",
+        "solomon_lab_3kw_full.stl",
+        "solomon_lab_3kw_cutaway.stl",
+    ):
+        fpath = exports_dir / fname
+        assert fpath.exists() and fpath.stat().st_size > 100_000
+
+
+def test_v1_cdr_drawings_and_bom():
+    assets_dir = REPO_ROOT / "docs" / "assets"
+    for png in (
+        "cdr_sheet1_solomon_t36_envelope.png",
+        "cdr_sheet2_lab_3kw_testbed.png",
+    ):
+        fpath = assets_dir / png
+        assert fpath.exists() and fpath.stat().st_size > 50_000
+
+    bom_path = REPO_ROOT / "docs" / "testbed" / "BOM_SOLOMON_LAB_3KW.csv"
+    assert bom_path.exists()
+    with bom_path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 13
+    total_usd = sum(float(r["Est_Total_USD"]) for r in rows)
+    assert total_usd == pytest.approx(21450.0, abs=1.0)

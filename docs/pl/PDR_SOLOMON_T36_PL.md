@@ -1,4 +1,4 @@
-﻿# Projekt wstępny (PDR): Silnik magnetoplazmowy SOLOMON-T36 (3,625 MWe)
+# Projekt wstępny (PDR): Silnik magnetoplazmowy SOLOMON-T36 (3,625 MWe)
 
 System docelowy: klaster pięciu silników (cztery aktywne i jeden zapasowy o łącznym poborze 14,50 MWe) dla załogowego statku międzyplanetarnego SOLOMON-15 o mocy 15,0 MWe.
 Architektura: bezelektrodowy trzystopniowy silnik magnetoplazmowy RF o zmiennym impulsie właściwym, złożony ze źródła plazmy Helicon, dwufazowej sekcji grzania cyklotronowego ICRH oraz nadprzewodzącej dyszy HTS REBCO pracującej w temperaturze 40 K.

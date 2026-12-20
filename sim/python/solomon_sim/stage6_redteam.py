@@ -22,7 +22,7 @@ class Stage6Result:
     icw_wavelength_m: float
     t_rad_pbn_inner_k: float
     t_rad_aln_inner_k: float
-    t_aln_2mpa_he_k: float
+    t_aln_2p5mpa_he_k: float
     hemo_argon_t: float
     lmo_argon_t: float
     passed: bool
@@ -97,14 +97,14 @@ def run_stage6(verbose: bool = True) -> Stage6Result:
     t_rad_pbn_in = t_rad_peak + q_rad_peak * 0.003 / 2.5
     t_rad_aln_in = t_rad_peak + q_rad_peak * 0.005 / 65.0
 
-    p_he2 = 2.0e6
-    rho2 = p_he2 / (2077.0 * 580.0)
-    mdot2 = 260.0e3 / (5193.0 * 120.0)
-    v2 = (mdot2 / 2.0 / 120.0) / (rho2 * 0.0035 * 0.0040)
+    p_he25 = 2.5e6
+    rho25 = p_he25 / (2077.0 * 580.0)
+    mdot25 = 260.0e3 / (5193.0 * 120.0)
+    v25 = (mdot25 / 2.0 / 120.0) / (rho25 * 0.0035 * 0.0040)
     dh = 2.0 * 0.0035 * 0.0040 / (0.0035 + 0.0040)
-    re2 = rho2 * v2 * dh / 3.12e-5
-    h2 = (0.023 * (re2**0.8) * (0.66**0.4)) * 0.245 / dh
-    t_aln_2mpa = 640.0 + (q_rad_peak / (h2 * 1.65)) + (q_rad_peak * 0.005 / 120.0)
+    re25 = rho25 * v25 * dh / 3.12e-5
+    h25 = (0.023 * (re25**0.8) * (0.66**0.4)) * 0.245 / dh
+    t_aln_2p5mpa = 640.0 + (q_rad_peak / (h25 * 1.65)) + (q_rad_peak * 0.005 / 120.0)
 
     # Audit 5: Mars parking orbit delta-v (1-Sol HEMO vs 400 km circular LMO)
     rp = R_MARS + 500.0e3
@@ -140,7 +140,7 @@ def run_stage6(verbose: bool = True) -> Stage6Result:
         )
         print(
             f"Audit 4 (Liner Trade): Rad pBN={t_rad_pbn_in:.0f}K, Rad AlN={t_rad_aln_in:.0f}K "
-            f"vs Active He={t_aln_2mpa:.0f}K"
+            f"vs Active 2.5 MPa He={t_aln_2p5mpa:.0f}K"
         )
         print(
             f"Audit 5 (Mars Orbit): 1-Sol HEMO={prop_hemo:.1f}t argon vs "
@@ -162,7 +162,7 @@ def run_stage6(verbose: bool = True) -> Stage6Result:
         icw_wavelength_m=lam_a,
         t_rad_pbn_inner_k=t_rad_pbn_in,
         t_rad_aln_inner_k=t_rad_aln_in,
-        t_aln_2mpa_he_k=t_aln_2mpa,
+        t_aln_2p5mpa_he_k=t_aln_2p5mpa,
         hemo_argon_t=prop_hemo,
         lmo_argon_t=prop_lmo,
         passed=passed,

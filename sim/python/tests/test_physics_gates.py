@@ -9,6 +9,7 @@ import pytest
 from solomon_sim import (
     run_mars_windows,
     run_p54_verification,
+    run_repo_audit,
     run_stage1,
     run_stage2,
     run_stage3,
@@ -273,3 +274,13 @@ def test_v2_solomon_ii_chart_and_docs():
     assert chart.exists() and chart.stat().st_size > 50_000
     assert (REPO_ROOT / "docs" / "en" / "STUDY_SOLOMON_II_V2_EN.md").exists()
     assert (REPO_ROOT / "docs" / "pl" / "STUDY_SOLOMON_II_V2_PL.md").exists()
+
+
+def test_repo_links_style_and_licenses():
+    res = run_repo_audit(repo_root=REPO_ROOT, verbose=False)
+    assert res.links_checked >= 80
+    assert res.broken_links == ()
+    assert res.style_issues == ()
+    assert res.license_issues == ()
+    assert res.ps1_ascii_issues == ()
+    assert res.passed

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "SOLOMON-T36 Open Propulsion: Electrodeless RF Variable-Isp Magnetoplasma Thruster CDR and 3 kW University Testbed"
+message: "If you use the physics solvers, CAD assemblies, or CDR documentation from this repository, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Tyszka"
+    given-names: "Dariusz"
+repository-code: "https://github.com/dithiothreitol/solomon-t36-open-propulsion"
+url: "https://github.com/dithiothreitol/solomon-t36-open-propulsion"
+license: MIT
+version: "1.0.1"
+date-released: "2026-12-20"
+keywords:
+  - electric-propulsion
+  - magnetoplasma-thruster
+  - helicon
+  - icrh
+  - hts-rebco
+  - magnetic-nozzle
+  - mars-mission
+  - open-hardware
+  - cern-ohl

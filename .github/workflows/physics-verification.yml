@@ -39,9 +39,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[dev]"
 
-      - name: Run all 6 Python physics gates
+      - name: Run all Python physics and integrity gates
         run: |
-          solomon-verify
+          solomon-verify --all --quiet
 
       - name: Run pytest suite and ruff lint
         run: |

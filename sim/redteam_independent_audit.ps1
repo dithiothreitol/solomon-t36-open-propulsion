@@ -120,17 +120,17 @@ Write-Output ("True liner absorbed heat (audit) = 215 kW over {0:N2} m2 -> q_avg
 Write-Output ("Pure Radiation-Cooled Liner (to 580 K shroud, eps_eff=0.74): T_outer_avg={0:N0}K, T_outer_peak={1:N0}K!" -f $T_rad_avg, $T_rad_peak)
 Write-Output ("  -> pBN (k_rad=2.5 W/mK, 3mm): dT_wall={0:N0}K -> T_inner_peak={1:N0}K (DANGEROUS: near sublimation/thermal stress!)" -f ($q_rad_peak*0.003/2.5), ($T_rad_peak + $q_rad_peak*0.003/2.5))
 Write-Output ("  -> AlN (k=65 W/mK, 5mm):      dT_wall={0:N0}K -> T_inner_peak={1:N0}K (EXCESSIVE: AlN vacuum sublimation >1550 K!)" -f ($q_rad_peak*0.005/65.0), ($T_rad_peak + $q_rad_peak*0.005/65.0))
-Write-Output ("  -> CONCLUSION ON OPTION 2: Pure radiation-cooled ceramic liner FAILS long-duration (25,000h) vacuum survival at 3.6 MWe! Active He cooling IS MANDATORY - AND because true liner heat is 215 kW (not 500 kW!), we can drop Helium pressure from 5.0 MPa to a much safer 2.0 MPa!")
-# Verify 2.0 MPa Helium cooling at TRUE 260 kW (215 kW + 20% margin) liner heat load!
-$P_He2 = 2.0e6; $rho2 = $P_He2 / (2077.0 * 580.0); $mdot2 = 260e3 / (5193.0 * 120.0) # 520K -> 640K
-$v2 = ($mdot2 / 2.0 / 120.0) / ($rho2 * 0.0035 * 0.0040)
+Write-Output ("  -> CONCLUSION ON OPTION 2: Pure radiation-cooled ceramic liner FAILS long-duration (25,000h) vacuum survival at 3.6 MWe! Active He cooling IS MANDATORY - AND because true liner heat is 215 kW (not 500 kW!), locked 2.5 MPa He achieves low pumping power and safe margins!")
+# Verify locked 2.5 MPa Helium cooling at TRUE 260 kW (215 kW + 20% margin) liner heat load (parity with Stage 4)!
+$P_He25 = 2.5e6; $rho25 = $P_He25 / (2077.0 * 580.0); $mdot25 = 260e3 / (5193.0 * 120.0) # 520K -> 640K
+$v25 = ($mdot25 / 2.0 / 120.0) / ($rho25 * 0.0035 * 0.0040)
 $Dh = 2*0.0035*0.004/(0.0035+0.004)
-$Re2 = $rho2 * $v2 * $Dh / 3.12e-5
-$h2 = (0.023 * [math]::Pow($Re2, 0.8) * [math]::Pow(0.66, 0.4)) * 0.245 / $Dh
-$T_AlN_2MPa = 640.0 + ($q_rad_peak / ($h2 * 1.65)) + ($q_rad_peak * 0.005 / 120.0)
-$dP2 = (0.316 * [math]::Pow($Re2, -0.25)) * (0.80 / $Dh) * 0.5 * $rho2 * $v2 * $v2 * 1.8
-$Ppump2 = ($mdot2 / $rho2) * $dP2 / 0.72
-Write-Output ("  -> UPGRADED 2.0 MPa He Liner Cooling (260 kW design load, 520->640K): v={0:N1}m/s, h={1:N0}W/m2K, T_AlN_max={2:N0}K, dP={3:N1}kPa, P_pump={4:N1}kWe!" -f $v2, $h2, $T_AlN_2MPa, ($dP2/1000), ($Ppump2/1000))
+$Re25 = $rho25 * $v25 * $Dh / 3.12e-5
+$h25 = (0.023 * [math]::Pow($Re25, 0.8) * [math]::Pow(0.66, 0.4)) * 0.245 / $Dh
+$T_AlN_25MPa = 640.0 + ($q_rad_peak / ($h25 * 1.65)) + ($q_rad_peak * 0.005 / 120.0)
+$dP25 = (0.316 * [math]::Pow($Re25, -0.25)) * (0.80 / $Dh) * 0.5 * $rho25 * $v25 * $v25 * 1.8
+$Ppump25 = ($mdot25 / $rho25) * $dP25 / 0.72
+Write-Output ("  -> LOCKED 2.5 MPa He Liner Cooling (260 kW design load, 520->640K): v={0:N1}m/s, h={1:N0}W/m2K, T_AlN_max={2:N0}K, dP={3:N1}kPa, P_pump={4:N1}kWe!" -f $v25, $h25, $T_AlN_25MPa, ($dP25/1000), ($Ppump25/1000))
 
 Write-Output "`n--- AUDIT 5: MARS ORBIT CAPTURE & ESCAPE DELTA-V AUDIT (LMO vs 1-SOL HEMO) ---"
 $muM = 4.282837e13; $RM = 3389.5e3

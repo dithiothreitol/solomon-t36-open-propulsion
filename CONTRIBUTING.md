@@ -1,28 +1,35 @@
 # Contributing to SOLOMON-T36 Open Propulsion
 
-Contributions to SOLOMON-T36 are evaluated based on physical consistency, numerical reproducibility, and clear documentation of assumptions. This guide outlines the verification requirements, active engineering work packages, and scope rules for all contributors.
+Contributions to SOLOMON-T36 are evaluated based on physical consistency, numerical reproducibility, strict adherence to locked baseline boundaries (`AGENTS.md`), and neutral aerospace technical documentation.
 
-## 1. Verification Requirement
+## 1. Mandatory Verification Workflow
 
-Every pull request must pass all six automated physics verification gates before merge. Run the suite locally prior to opening a PR:
+Every pull request must pass both the cross-platform PowerShell verification suite and the Python test and lint suite before merge. Run all checks locally prior to opening a PR:
 
 ```powershell
 pwsh sim/run_all_gates.ps1
+pip install -e ".[dev,cad]"
+solomon-verify --all
+pytest -v
+ruff check sim/python sim/multiphysics sim/testbed sim/future_v2 cad
 ```
 
-When a change alters a subsystem parameter (such as operating current, radiator temperature, ceramic wall thickness, or unit mass), update all downstream stages in `sim/` so that the complete mass, thermal, and Mars trajectory balances remain closed.
+When a change alters any subsystem parameter (such as coil coordinates, operating current, radiator temperature, ceramic wall thickness, or unit mass), update all downstream stages in `sim/`, `cad/`, and `docs/` so that complete mass, thermal, CAD clearance, and Mars trajectory balances remain closed.
 
-If you identify a physical error, an unmodeled loss mechanism, or an optimistic material limit in the baseline, open a `Physics Audit` issue or submit a pull request containing a reproducible test case that demonstrates the failure.
+All Markdown files must follow neutral aerospace style (no em-dashes or en-dashes, no exclamation marks outside image syntax, no emojis, no broken relative links, and `CC-BY-SA-4.0` documentation licensing). All `.ps1` scripts in `sim/` and `docs/assets/` must remain pure 7-bit ASCII. These checks run automatically inside `pytest` via `sim/python/solomon_sim/repo_audit.py`.
 
-## 2. Active Work Packages
+If you identify a physical error, an unmodeled loss mechanism, or an optimistic material limit in the baseline, open a `Physics Audit` issue or submit a pull request containing a reproducible test case.
 
-| Work Package | Suggested Open-Source Tools | Initial Tasks |
+## 2. Completed Baselines and Active Post-CDR Work Packages
+
+Work Packages `WP-1` through `WP-5` reached Critical Design Review (`CDR v1.0`) with verified Python multiphysics solvers, parametric 3D CAD STEP/STL assemblies, orthographic ICD drawings, a 3 kW university testbed (`SOLOMON-T36-LAB`), and the conditional `SOLOMON-II` v2.0 fusion study. Active post-CDR research tracks open to contributors include:
+
+| Research Track | Target Tools | Priority Tasks |
 | :--- | :--- | :--- |
-| WP-1: Plasma and Detachment | Python, NumPy, SciPy, WarpX, OpenFOAM | Port `sim/stage1_plasma_bfield.ps1` to Python; implement a 2D axisymmetric magnetic nozzle detachment model; estimate RF sheath sputtering rates on AlN |
-| WP-2: HTS Magnetics and Quench | FEMM, ElmerFEM, Python | Build a 2D/3D finite-element coil model for C1 to C4; simulate transient quench temperature $T(t)$ with temperature-dependent $C_p(T)$ and $\rho(T)$; verify Ti-6Al-4V barrel buckling |
-| WP-3: RF Antennas and SiC PPU | openEMS, LTspice, KiCad | Run a 3D FDTD simulation of the 24-bar slotted Mo/AlN Faraday shield; simulate the 10 kV to 800 V LLC stage and 704 kHz ZVS inverter in LTspice |
-| WP-4: 3D CAD and Thermal FEA | FreeCAD, CadQuery, CalculiX, OpenFOAM | Build a parametric 3D assembly in `cad/`; run conjugate heat transfer (CHT) for the 2.5 MPa helium micro-channels; analyze thermal cycling stress in AlN-to-titanium braze joints |
-| WP-5: Mars Orbital Mechanics | Python, Poliastro, PyKEP, SPICE | Upgrade the 2D circular integrator to 3D JPL ephemerides for 2033 to 2041 launch windows with optimal low-thrust steering |
+| Track 1: Runnable External FEM/CFD/FDTD Decks | openEMS, ElmerFEM, Gmsh, OpenFOAM, ngspice | Add quadrature `AddLumpedPort` feeds in `openems_icrh_faraday.py`, Gmsh `.geo` mesh + transient quench `.sif` for ElmerFEM, and complete `blockMeshDict` + `0/` boundary dictionaries for `openfoam_case/` |
+| Track 2: Plasma Detachment and AlN Erosion | Python, NumPy, SciPy, WarpX | Model 2D axisymmetric Hall/two-fluid MHD magnetic nozzle detachment, 2D Stix cold/warm plasma ICRH loading, and 25,000-hour RF sheath sputtering on sintered AlN |
+| Track 3: Power Core Sensitivity (`SOLOMON-P54B`) | Python, SciPy | Couple the conservative 1450 K Mo-TZM turbine point (`P54-B`) end-to-end with the 3D Mars launch window optimizer to quantify mass and transit-time sensitivity vs 1800 K CMC (`P54-A`) |
+| Track 4: 3 kW University Benchtop Execution | KiCad, LTspice, Python, Vacuum Lab | Publish Class-DE 13.56 MHz SiC driver schematics and L-match SPICE models for `SOLOMON-T36-LAB`, plus Langmuir/B-dot/thrust-stand data reduction scripts and experimental test logs |
 
 ## 3. Open-Science and Export Compliance Policy
 

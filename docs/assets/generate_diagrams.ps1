@@ -10,7 +10,7 @@ $coils = @(
     [pscustomobject]@{Name="C1 Helicon"; zc=0.35; L=0.56; R1=0.22; R2=0.240; NI=255000.0;  Bstr="0.64 T"},
     [pscustomobject]@{Name="C2 Choke";   zc=0.95; L=0.32; R1=0.18; R2=0.235; NI=1400000.0; Bstr="3.63 T"},
     [pscustomobject]@{Name="C3 ICRH";    zc=1.52; L=0.56; R1=0.23; R2=0.260; NI=920000.0;  Bstr="1.83 T"},
-    [pscustomobject]@{Name="C4 Nozzle";  zc=2.12; L=0.24; R1=0.34; R2=0.365; NI=260000.0;  Bstr="0.56 T"}
+    [pscustomobject]@{Name="C4 Nozzle";  zc=2.12; L=0.24; R1=0.34; R2=0.365; NI=260000.0;  Bstr="0.64 T"}
 )
 function Bz-Sol([double]$z, $c) {
     $J = $c.NI / ($c.L * ($c.R2 - $c.R1))
@@ -221,7 +221,7 @@ $g.DrawLine($pCall, (Z2X 0.95), 172, (Z2X 0.95), (R2YTop 0.235))
 $g.DrawString("C3 ICRH (1.83 T)", $fLbl, $brAmber, (Z2X 1.36), 146)
 $g.DrawLine($pCall, (Z2X 1.52), 172, (Z2X 1.52), (R2YTop 0.260))
 
-$g.DrawString("C4 Nozzle (0.56 T)", $fLbl, $brAmber, (Z2X 1.94), 146)
+$g.DrawString("C4 Nozzle (0.64 T)", $fLbl, $brAmber, (Z2X 1.94), 146)
 $g.DrawLine($pCall, (Z2X 2.12), 172, (Z2X 2.12), (R2YTop 0.365))
 
 $g.DrawString("40 K HTS Cryostat (OD 920 mm)", $fSmall, $brMuted, (Z2X 2.34), 218)

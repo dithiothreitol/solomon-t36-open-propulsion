@@ -17,6 +17,7 @@ dist/
 build/
 .venv/
 venv/
+uv.lock
 *.vtk
 *.vtu
 *.msh

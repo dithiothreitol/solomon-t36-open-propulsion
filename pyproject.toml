@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "solomon-t36-sim"
-version = "0.3.0"
-description = "Python physics verification suite, orbital optimizer, and parametric CAD toolkit for SOLOMON-T36 Open Propulsion"
+version = "1.0.1"
+description = "Open-source physics verification suite, multiphysics solvers, orbital optimizer, and parametric CAD toolkit for SOLOMON-T36 Open Propulsion"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

@@ -88,7 +88,7 @@ Full 3D eccentric and inclined Earth-Mars-Earth round-trip trajectories are veri
   (2.5g/s) | +Swirl  |           |              |               |         |
            |    +----+------+ +--+---+     +----+-------+    +--+--+      |
            |    | C1: 0.64T | |C2:   |     | C3: 1.83T  |    | C4: |      |
-           |    | (HTS 40K) | |3.63T |     | (HTS 40K)  |    |0.56T|      |
+           |    | (HTS 40K) | |3.63T |     | (HTS 40K)  |    |0.64T|      |
            |    | +-------+ | |Choke |     | +--------+ |    +--+--+      |
            |    | |Helicon| | |      |     | |  ICRH  | |       |         |
            |    | |2.0 MHz| | |      |     | |0.704MHz| |       |         |
@@ -99,7 +99,7 @@ Full 3D eccentric and inclined Earth-Mars-Earth round-trip trajectories are veri
            |    | Stage 1   |    Choke     | Stage 2    | Stage 3    |
            |    | HELICON   |   (Mirror)   | ICRH       | DETACHMENT |
            |    | (0.44 MW) |              | (2.89 MW)  | (R=1.16 m) |
-  B(z):    0.44T    0.64 T       3.63 T       1.83 T       0.56 T     0.07 T
+  B(z):    0.44T    0.64 T       3.63 T       1.83 T       0.64 T     0.07 T
 ```
 
 ## Automated Physics Verification

@@ -1,0 +1,156 @@
+"""Pytest suite verifying all six physics gates and parity with the locked baseline."""
+
+import math
+from pathlib import Path
+import sys
+import pytest
+
+from solomon_sim import (
+    run_mars_windows,
+    run_p54_verification,
+    run_stage1,
+    run_stage2,
+    run_stage3,
+    run_stage4,
+    run_stage5,
+    run_stage6,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "cad"))
+from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
+
+
+def test_stage1_plasma_and_bfield():
+    res = run_stage1(verbose=False)
+    assert res.passed
+    assert res.monotonic_after_choke
+    assert res.b_peak_choke_t == pytest.approx(3.531, abs=0.002)
+    assert res.mirror_ratio == pytest.approx(1.99, abs=0.02)
+    assert res.gap_backplate_mm == pytest.approx(17.8, abs=0.2)
+
+    cruise = res.modes[1]
+    assert cruise.isp_s == 4500.0
+    assert cruise.eta_jet == pytest.approx(0.674, abs=0.002)
+    assert cruise.thrust_single_n == pytest.approx(110.7, abs=0.2)
+    assert cruise.mdot_single_gs == pytest.approx(2.51, abs=0.02)
+    assert cruise.clearance_3rl_mm == pytest.approx(18.6, abs=0.2)
+    assert cruise.detachment_radius_m == pytest.approx(1.16, abs=0.02)
+
+
+def test_stage2_magnets_quench_and_cryostat():
+    res = run_stage2(verbose=False)
+    assert res.passed
+    assert abs(res.sum_fz_kn) < 1.0e-6
+    assert res.total_conductor_kg == pytest.approx(333.4, abs=0.5)
+    assert res.bz_choke_t == pytest.approx(3.629, abs=0.005)
+    assert res.bz_icrh_t == pytest.approx(1.831, abs=0.005)
+    assert res.mirror_ratio == pytest.approx(1.98, abs=0.01)
+    assert res.quench_v_gnd_v == pytest.approx(750.0, abs=0.1)
+    assert res.quench_tau_s == pytest.approx(1.232, abs=0.005)
+    assert res.quench_margin == pytest.approx(1.65, abs=0.02)
+    assert res.q_load_40k_w == pytest.approx(7.51, abs=0.05)
+    assert res.q_load_120k_w == pytest.approx(87.6, abs=0.2)
+    assert res.magnet_cryo_mass_kg == pytest.approx(623.4, abs=0.5)
+
+
+def test_stage3_rf_antennas_and_sic_ppu():
+    res = run_stage3(verbose=False)
+    assert res.passed
+    assert res.f_icrh_mhz == pytest.approx(0.704, abs=0.001)
+    assert res.eta_hel == pytest.approx(0.943, abs=0.002)
+    assert res.eta_icrh == pytest.approx(0.930, abs=0.002)
+    assert res.v_icrh_peak_kv == pytest.approx(4.89, abs=0.05)
+    assert res.eta_ppu_tot == pytest.approx(0.9433, abs=0.001)
+    assert res.p_loss_ppu_kw == pytest.approx(205.4, abs=1.0)
+    assert res.sic_tj_c == pytest.approx(121.1, abs=0.2)
+
+
+def test_stage4_thermal_aln_and_helium_cooling():
+    res = run_stage4(verbose=False)
+    assert res.passed
+    assert res.delta_nak_icrh_mm == pytest.approx(0.42, abs=0.01)
+    assert res.dt_aln_peak_k == pytest.approx(11.5, abs=0.1)
+    assert res.sigma_th_aln_mpa == pytest.approx(10.9, abs=0.1)
+    assert res.sf_aln == pytest.approx(29.3, abs=0.2)
+    assert res.t_aln_inner_max_k == pytest.approx(712.0, abs=1.0)
+    assert res.p_pump_total_kwe == pytest.approx(12.0, abs=0.2)
+    assert res.t_w_backplate_max_k == pytest.approx(663.0, abs=1.0)
+    assert res.swirl_orifice_d_mm == pytest.approx(1.37, abs=0.02)
+
+
+def test_stage5_ship_integration_and_mars_closure():
+    res = run_stage5(verbose=False)
+    assert res.passed
+    assert res.rad_area_total_m2 == pytest.approx(1915.0, abs=3.0)
+    assert res.m_radiators_t == pytest.approx(20.4, abs=0.2)
+    assert res.alpha_kg_kwe == pytest.approx(6.34, abs=0.02)
+    assert res.m_dry_t == pytest.approx(162.4, abs=0.2)
+    assert res.m0_heeo_t == pytest.approx(440.4, abs=0.2)
+    assert res.outbound.prop_t == pytest.approx(152.6, abs=0.3)
+    assert res.inbound.prop_t == pytest.approx(105.9, abs=0.3)
+    assert res.reserve_argon_t == pytest.approx(11.5, abs=0.2)
+    assert res.total_mission_days == 364
+    # Verify high-order DOP853 agrees closely with 2-hour Euler baseline
+    assert abs(res.outbound.rk8_r_au - res.outbound.r_au) < 0.015
+    assert abs(res.inbound.rk8_r_au - res.inbound.r_au) < 0.015
+
+
+def test_stage6_redteam_independent_audit():
+    res = run_stage6(verbose=False)
+    assert res.passed
+    assert res.l_series_total_h == pytest.approx(3.08, abs=0.02)
+    assert res.e_mag_exact_mj == pytest.approx(0.55, abs=0.02)
+    assert res.m23_h == pytest.approx(0.10, abs=0.01)
+    assert res.bore_eddy_ti_kw == pytest.approx(2.77, abs=0.05)
+    assert res.bore_eddy_ag_cu_kw == pytest.approx(0.30, abs=0.02)
+    assert res.ion_skin_depth_mm == pytest.approx(75.6, abs=0.2)
+    assert res.di_over_rp == pytest.approx(1.16, abs=0.01)
+    assert res.t_rad_pbn_inner_k == pytest.approx(1942.0, abs=3.0)
+    assert res.t_rad_aln_inner_k == pytest.approx(1631.0, abs=3.0)
+    assert res.hemo_argon_t == pytest.approx(4.0, abs=0.1)
+    assert res.lmo_argon_t == pytest.approx(40.7, abs=0.2)
+    assert math.isfinite(res.alfven_speed_kms)
+
+
+def test_cad_envelope_and_zero_interferences():
+    assert check_interferences() == []
+    assert verify_cad_envelope()
+    exports_dir = REPO_ROOT / "cad" / "exports"
+    for fname in (
+        "solomon_t36_assembly.step",
+        "solomon_t36_cutaway.step",
+        "solomon_t36_full.stl",
+        "solomon_t36_cutaway.stl",
+    ):
+        fpath = exports_dir / fname
+        assert fpath.exists() and fpath.stat().st_size > 100_000
+
+
+def test_solomon_p54_reactor_and_brayton():
+    res = run_p54_verification(verbose=False)
+    assert res.passed
+    assert res.baseline_p54a.p_electric_net_mw == pytest.approx(15.14, abs=0.05)
+    assert res.baseline_p54a.eta_net == pytest.approx(0.282, abs=0.002)
+    assert res.baseline_p54a.t_rad_mean_eff_k == pytest.approx(852.0, abs=2.0)
+    assert res.baseline_p54a.rad_area_m2 == pytest.approx(859.0, abs=5.0)
+    assert res.hm_burnup_5fpy_pct == pytest.approx(3.03, abs=0.05)
+    assert res.shield_dose_hab_sv_yr < 0.025
+    assert res.p54_subsystem_mass_t == pytest.approx(42.1, abs=0.1)
+
+
+def test_mars_3d_jpl_windows_2033_2039():
+    sols = run_mars_windows(verbose=False)
+    assert len(sols) == 6
+    assert all(s.closed for s in sols)
+    conj = [s for s in sols if s.mission_class == "conjunction"]
+    opp = [s for s in sols if s.mission_class == "opposition_40d"]
+    assert [s.year for s in conj] == [2033, 2035, 2037, 2039]
+    assert [s.year for s in opp] == [2033, 2035]
+    for s in conj:
+        assert s.out_pos_err_km < 15.0
+        assert s.ret_pos_err_km < 15.0
+        assert s.reserve_argon_t > 15.0
+    for s in opp:
+        assert s.stay_days == 40
+        assert s.reserve_argon_t > 5.0

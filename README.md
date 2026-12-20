@@ -1,11 +1,11 @@
 # SOLOMON-T36 Open Propulsion
 
-[![Physics Gates](https://img.shields.io/badge/Physics%20Verification-6%2F6%20PASSED-brightgreen)](#automated-physics-verification)
-[![Design Maturity](https://img.shields.io/badge/Maturity-PDR-blue)](docs/en/PDR_SOLOMON_T36_EN.md)
+[![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
+[![Design Maturity](https://img.shields.io/badge/Maturity-PDR%20v0.3-blue)](docs/en/PDR_SOLOMON_T36_EN.md)
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Full Polish PDR: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). English PDR: [docs/en/PDR_SOLOMON_T36_EN.md](docs/en/PDR_SOLOMON_T36_EN.md).
+Polish front page: [README.pl.md](README.pl.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspace: [cad/README.md](cad/README.md).
 
 ## Overview
 
@@ -30,6 +30,12 @@ All design numbers in this repository are checked by automated numerical scripts
 | Hardware mass | 2159 kg including 10% unit margin | 10.80 t cluster; ship $\alpha = 6.34\text{ kg/kWe}$ (20% margin) |
 | Reference Mars mission | 6 crew, Earth HEEO to Mars 1-Sol HEMO and return | 364 days total (176 d out, 40 d stay, 148 d back), +11.5 t reserve |
 
+## Parametric 3D CAD Quarter-Cutaway
+
+![SOLOMON-T36 Parametric 3D CAD Quarter-Cutaway](docs/assets/solomon_t36_3d_cutaway.png)
+
+Open-hardware STEP AP214 and STL assemblies generated via CadQuery are located in [cad/exports/](cad/README.md), verified interference-free across all 26 concentric components by `cad/verify_cad_geometry.py`.
+
 ## Axial Cross-Section and Magnetic Field Profile
 
 ![SOLOMON-T36 Axial Cross-Section and Biot-Savart Field Profile](docs/assets/solomon_t36_cross_section.png)
@@ -39,6 +45,19 @@ All design numbers in this repository are checked by automated numerical scripts
 ![SOLOMON-15 105 m Vehicle Architecture and Verified 364-Day Mars Mission](docs/assets/solomon_15_mars_mission.png)
 
 Both technical figures above are generated programmatically from the verified Biot-Savart and 2-body orbital equations via `docs/assets/generate_diagrams.ps1`.
+
+### 3D JPL Ephemeris Mars Launch Windows (2033 to 2039)
+
+Full 3D eccentric and inclined Earth-Mars-Earth round-trip trajectories are verified in `sim/python/solomon_sim/mars_windows.py` using NASA JPL J2000.0 elements and 8th-order adaptive `DOP853` integration from the locked 440.4 t HEEO departure baseline (278 t liquid argon, 8.0 t 1-Sol HEMO Mars operations):
+
+| Opportunity | Mission Class | Departure UTC | Arrival Mars UTC ($r_{\text{Mars}}$) | Arrival Earth UTC | Out / Stay / Return [d] | Argon Used [t] | Unused Reserve [t] |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2033 | Conjunction (DRA 5.0) | 2033-03-25 | 2033-09-16 (1.384 AU) | 2035-11-20 | 175 / 620 / 175 (970 d) | 193.7 | +84.3 |
+| 2035 | Conjunction (DRA 5.0) | 2035-06-13 | 2035-12-05 (1.452 AU) | 2038-01-23 | 175 / 605 / 175 (955 d) | 184.7 | +93.3 |
+| 2037 | Conjunction (DRA 5.0) | 2037-08-16 | 2038-02-07 (1.588 AU) | 2040-03-08 | 175 / 585 / 175 (935 d) | 250.8 | +27.2 |
+| 2039 | Conjunction (DRA 5.0) | 2039-09-30 | 2040-04-22 (1.665 AU) | 2042-05-05 | 205 / 568 / 175 (948 d) | 257.0 | +21.0 |
+| 2033 | Opposition (40 d stay) | 2033-03-25 | 2033-09-16 (1.384 AU) | 2034-07-13 | 175 / 40 / 260 (475 d) | 267.2 | +10.8 |
+| 2035 | Opposition (40 d stay) | 2035-06-13 | 2035-12-05 (1.452 AU) | 2036-10-25 | 175 / 40 / 285 (500 d) | 271.4 | +6.6 |
 
 ## Axial Layout Summary (2800 mm x 920 mm Outer Diameter)
 
@@ -69,6 +88,14 @@ Six standalone numerical scripts in `sim/` audit the baseline parameters and exi
 
 ```powershell
 pwsh sim/run_all_gates.ps1
+```
+
+A matching pure-Python (`numpy` and `scipy`) implementation with interactive Jupyter notebook (`sim/python/notebooks/solomon_t36_verification.ipynb`), CAD interference audit, SOLOMON-P54 reactor/Brayton verifier, and 3D JPL Mars windows optimizer runs via `pytest`:
+
+```bash
+pip install ".[dev]"
+solomon-verify
+pytest -v
 ```
 
 | Gate | Script | Scope of Verification |

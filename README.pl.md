@@ -1,6 +1,6 @@
 # SOLOMON-T36 Open Propulsion (Wersja polska)
 
-Strona główna po angielsku: [README.md](README.md). Pełny dokument projektu wstępnego PDR po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md).
+Strona główna po angielsku: [README.md](README.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [cad/README.md](cad/README.md).
 
 ## Opis projektu
 
@@ -8,22 +8,25 @@ SOLOMON-T36 to otwarty projekt wstępny (PDR) bezelektrodowego silnika magnetopl
 
 Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym ciągu, który pozostaje w granicach fizyki, materiałów i technologii dostępnych w 2026 roku. Wszystkie obliczenia zostały oparte na publicznie dostępnych danych materiałowych dla nadprzewodników REBCO, półprzewodników SiC, ceramiki AlN, chłodzenia sprężonym helem 2,5 MPa oraz reaktorów prędkich HALEU z zamkniętym obiegiem Braytona.
 
-## Ilustracje techniczne
+## Ilustracje techniczne i model 3D CAD
+
+![Parametryczny przekrój 3D CAD silnika SOLOMON-T36](docs/assets/solomon_t36_3d_cutaway.png)
 
 ![Przekrój osiowy silnika SOLOMON-T36 i profil pola magnetycznego](docs/assets/solomon_t36_cross_section.png)
 
 ![Architektura statku SOLOMON-15 i zweryfikowana 364-dniowa misja na Marsa](docs/assets/solomon_15_mars_mission.png)
 
-Obie grafiki zostały wygenerowane bezpośrednio z równań Biot-Savarta i symulacji orbitalnej przez skrypt `docs/assets/generate_diagrams.ps1`.
+Przekrój 3D pochodzi bezpośrednio z parametrycznej geometrii CAD (`cad/solomon_t36_cadquery.py` i `cad/render_3d_cutaway.py`), a rysunki techniczne są generowane z równań Biot-Savarta i symulacji orbitalnej przez skrypt `docs/assets/generate_diagrams.ps1`.
 
-## Weryfikacja automatyczna
+## Weryfikacja automatyczna (PowerShell i Python)
 
-Wszystkie parametry projektu są sprawdzane przez sześć niezależnych skryptów numerycznych w katalogu `sim/`. Skrypty uruchamiają się automatycznie przez GitHub Actions przy każdej zmianie w repozytorium i kończą się błędem, jeśli dowolny bilans energii, ochrony przed zanikiem nadprzewodnictwa (*quench*), chłodzenia lub zapasu paliwa na Marsa zostanie naruszony.
+Wszystkie parametry projektu są sprawdzane zarówno przez sześć skryptów PowerShell w katalogu `sim/`, jak i przez pełny port w języku Python (`sim/python/solomon_sim/`) obejmujący testy `pytest`, audyt kolizji 3D CAD, termodynamikę reaktora `SOLOMON-P54` oraz optymalizator 3D efemeryd JPL dla okien marsjańskich 2033 do 2039. Oba pakiety uruchamiają się automatycznie w GitHub Actions przy każdej zmianie.
 
-Uruchomienie pełnego pakietu testów lokalnie w systemie Windows:
+Uruchomienie testów lokalnie w systemie Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sim/run_all_gates.ps1
+pytest -v
 ```
 
 W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_gates.ps1`.

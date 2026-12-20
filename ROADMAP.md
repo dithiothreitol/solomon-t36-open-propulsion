@@ -9,17 +9,17 @@
 - [x] 364-day autonomous Mars round-trip mission closure using a 1-Sol HEMO parking orbit
 - [x] Automated six-gate GitHub Actions physics verification workflow
 
-## v0.3: Python Port and Parametric 3D CAD
-- [ ] Pure-Python (`numpy` and `scipy`) implementation of all six verification gates with Jupyter notebooks
-- [ ] Parametric 3D CAD assembly in `cad/` (CadQuery or FreeCAD) with STEP and STL exports
-- [ ] 3D JPL ephemeris Mars transfer optimizer for 2033, 2035, 2037, and 2039 launch windows
+## v0.3: Python Port, Parametric 3D CAD, and 3D Ephemerides (Completed)
+- [x] Pure-Python (`numpy` and `scipy`) implementation of all six verification gates (`sim/python/solomon_sim/`) with Jupyter notebook and `pytest` CI
+- [x] Parametric 3D CAD assembly in `cad/` (CadQuery) with full and quarter-cutaway STEP AP214 and STL exports, interference verifier, and analytical 3D cutaway render
+- [x] 3D JPL ephemeris Mars transfer optimizer (`mars_windows.py`) verified with `DOP853` across 2033, 2035, 2037, and 2039 launch windows (Conjunction and 40-day Opposition profiles)
 
 ## v0.6: Multi-Physics 2D and 3D Simulation (Pre-CDR)
 - [ ] openEMS 3D FDTD electromagnetic model of the rotating ICRH antenna and slotted Faraday shield
 - [ ] ElmerFEM or FEMM 2D/3D nonlinear quench transient and Ti-6Al-4V compression barrel buckling FEA
 - [ ] OpenFOAM conjugate heat transfer (CHT) model of the 2.5 MPa helium AlN/Si3N4 cooling shroud
 - [ ] LTspice circuit simulation of the 10 kV to 800 V LLC and 704 kHz ZVS SiC inverter stages
-- [ ] Companion PDR for the 53.6 MWth HALEU reactor and closed He-Xe Brayton power module (`SOLOMON-P54`)
+- [x] Companion PDR for the 53.6 MWth HALEU reactor and closed He-Xe Brayton power module (`SOLOMON-P54`, verified in `p54_reactor_brayton.py`)
 
 ## v1.0: Open Critical Design Package and University Testbed
 - [ ] Open-hardware Critical Design Review (CDR) drawing package under CERN-OHL-P v2

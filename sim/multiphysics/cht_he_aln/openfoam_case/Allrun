@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+# OpenFOAM multi-region CHT run script for SOLOMON-T36 2.5 MPa He / AlN / Si3N4 micro-channel
+blockMesh
+splitMeshRegions -cellZones -overwrite
+for r in helium_channel aln_liner si3n4_shroud; do
+    mkdir -p "system/$r"
+    cp system/fvSchemes "system/$r/fvSchemes"
+    cp system/fvSolution "system/$r/fvSolution"
+done
+chtMultiRegionSimpleFoam

@@ -2,6 +2,15 @@
 
 All notable engineering releases and verification milestones for `SOLOMON-T36 Open Propulsion` are documented in this file.
 
+## [1.1.0] - 2026-12-20
+
+### Added
+- **25,000-Hour AlN RF Sheath Erosion Solver (`sim/multiphysics/em_icrh_faraday/solver_aln_erosion.py`):** Couples WP-3 2D capacitive sheath fields into the Yamamura-Tawara / Bohdansky sputtering model for Ar+ on sintered AlN, confirming 3.65 mm failure without the Faraday shield versus 0.047 mm recession (99.06% wall retained) with the locked 24-bar Mo/W shield.
+- **Conservative 1450 K Turbine Sensitivity (`sim/python/solomon_sim/p54_mission_sensitivity.py`):** Couples the higher-TRL uncooled 1450 K Mo-TZM Brayton fallback (`P54-B`) end-to-end with `DOP853` Mars trajectory closure, proving mission closure in 384 days (481.3 t HEEO, +12.7 t argon reserve) without relying on 1800 K turbine creep life.
+- **Wide-Zone 1D and 2D Turn-to-Turn Quench (`solver_quench_buckling.py`):** Extended WP-2 quench verification with a 0.70 m wide-turn 1D case (100.7 K peak) and a 5-turn 2D axial-radial Kapton-insulated pancake quench model (80.0 K peak).
+- **Complete Runnable External Solver Decks:** Added 4 quadrature `AddLumpedPort` feeds in `openems_icrh_faraday.py`, added Gmsh 3D mesh script `ti64_barrel.geo` and transient quench deck `elmer_quench_transient.sif` for ElmerFEM, and added full `blockMeshDict`, `fvSchemes`, `fvSolution`, `thermophysicalProperties`, `0/` boundary fields, and `Allrun` script to `openfoam_case/`.
+- **Expanded Verification Coverage:** Updated `sim/python/notebooks/solomon_t36_verification.ipynb` to cover the full v0.1 through v2.0 stack, expanded `solomon-verify --all` to 19 gates, and expanded `pytest` CI to 22 automated gates.
+
 ## [1.0.1] - 2026-12-20
 
 ### Fixed and Synchronized

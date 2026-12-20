@@ -13,6 +13,7 @@ from collections.abc import Callable
 from typing import Any
 
 from .mars_windows import run_mars_windows
+from .p54_mission_sensitivity import run_p54_mission_sensitivity
 from .p54_reactor_brayton import run_p54_verification
 from .stage1_plasma import run_stage1
 from .stage2_magnets import run_stage2
@@ -38,6 +39,7 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
             sys.path.insert(0, s_sub)
 
     from cht_he_aln.solver_cht_he_aln import run_cht_he_aln
+    from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit
     from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday
     from quench_buckling.solver_quench_buckling import run_quench_and_buckling
     from solver_lab_3kw import run_lab_3kw_verification
@@ -49,9 +51,11 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
     return [
         ("CAD Flight Envelope (26 parts)", verify_cad_envelope),
         ("SOLOMON-P54 Reactor & Brayton PDR", lambda: run_p54_verification(verbose=False).passed),
+        ("SOLOMON-P54B 1450 K Mars Sensitivity", lambda: run_p54_mission_sensitivity(verbose=False).passed),
         ("Mars 3D JPL Windows 2033-2039", lambda: all(s.closed for s in run_mars_windows(verbose=False))),
         ("Pre-CDR WP-3 EM Faraday Shield", lambda: run_em_icrh_faraday(verbose=False).passed),
-        ("Pre-CDR WP-2 NIST Quench & Buckling", lambda: run_quench_and_buckling(verbose=False).passed),
+        ("v1.1 AlN 25,000-Hour RF Erosion", lambda: run_aln_erosion_audit(verbose=False).passed),
+        ("Pre-CDR WP-2 NIST Quench (1D/2D) & Buckling", lambda: run_quench_and_buckling(verbose=False).passed),
         ("Pre-CDR WP-4 2D/3D CHT He/AlN", lambda: run_cht_he_aln(verbose=False).passed),
         ("Pre-CDR WP-3 SPICE LLC & SiC ZVS PPU", lambda: run_spice_ppu(verbose=False).passed),
         ("v1.0 SOLOMON-T36-LAB 3 kW Testbed", lambda: run_lab_3kw_verification(verbose=False).passed),

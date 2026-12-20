@@ -1,0 +1,103 @@
+! ElmerFEM Transient Nonlinear Thermal Quench Solver Deck (.sif)
+! SOLOMON-T36 Pre-CDR WP-2: 1D/3D HTS REBCO + 200 um OFHC Cu Co-Wind Quench Transient
+! Parameters: I0 = 600 A, L_tot = 3.08 H, R_dump = 2.5 Ohm (tau = 1.232 s), t_det = 0.05 s
+! Matches sim/multiphysics/quench_buckling/solver_quench_buckling.py (NIST RRR=50 @ 3.49 T)
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "rebco_turn_mesh"
+  Include Path ""
+  Results Directory "results_quench"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 1D
+  Simulation Type = Transient
+  Timestepping Method = BDF
+  BDF Order = 2
+  Timestep Sizes(2) = 0.01 0.05
+  Timestep Intervals(2) = 50 190
+  Output Intervals = 5
+  Post File = "rebco_quench_transient.vtu"
+End
+
+Body 1
+  Target Bodies(1) = 1
+  Name = "REBCO_Cu_Composite_Turn"
+  Equation = 1
+  Material = 1
+  Body Force = 1
+  Initial Condition = 1
+End
+
+Equation 1
+  Name = "Nonlinear_Quench_Heat"
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = Heat Equation
+  Variable = Temperature
+  Procedure = "HeatSolve" "HeatSolver"
+  Linear System Solver = Direct
+  Linear System Direct Method = UMFPACK
+  Nonlinear System Max Iterations = 30
+  Nonlinear System Convergence Tolerance = 1.0e-6
+  Nonlinear System Relaxation Factor = 0.8
+  Steady State Convergence Tolerance = 1.0e-5
+End
+
+Material 1
+  Name = "2-in-Hand 12mm REBCO + 200um OFHC Cu (RRR=50, 3.49T)"
+  Density = 8010.0
+  ! Effective composite specific heat Cp(T) [J/(kg*K)] (Cu + Hastelloy + Kapton)
+  Heat Capacity = Variable Temperature
+    Real
+      30.0   29.0
+      40.0   60.0
+      60.0  138.0
+      77.0  198.0
+     100.0  259.0
+     150.0  335.0
+     200.0  378.0
+     300.0  420.0
+    End
+  ! Effective axial thermal conductivity f_cu * k_Cu(T, 3.49 T) [W/(m*K)]
+  Heat Conductivity = Variable Temperature
+    Real
+      30.0  295.0
+      40.0  340.0
+      60.0  320.0
+      77.0  295.0
+     100.0  272.0
+     150.0  244.0
+     200.0  232.0
+     300.0  222.0
+    End
+End
+
+Initial Condition 1
+  ! Wide 0.25 m half-length normal zone disturbance peaking at 80 K (> T_crit = 76 K)
+  Temperature = Variable Coordinate 1
+    Real MATC "40.0 + 40.0 * exp(-(tx / 0.25)^2)"
+End
+
+Body Force 1
+  ! Coupled exponential dump current I(t) = 600 * exp(-max(t - 0.05, 0) / 1.232) [A]
+  ! Volumetric Joule heating q_vol [W/m^3] active above T_cs = 54 K (A_cu = 3.36e-6 m^2, f_cu = 0.56)
+  Heat Source = Variable Time, Temperature
+    Real MATC "t=tx(0); T=tx(1); I=600.0*exp(-max(t-0.05,0.0)/1.232); fn=min(max((T-54.0)/22.0,0.0),1.0); rho=3.44e-10 + 6.5e-11*max(T-30.0,0.0); fn*0.56*((I/3.36e-6)^2)*rho / 8010.0"
+End
+
+Boundary Condition 1
+  Name = "Symmetry_Hotspot_Center"
+  Target Boundaries(1) = 1
+  Heat Flux = 0.0
+End
+
+Boundary Condition 2
+  Name = "Insulated_Far_End"
+  Target Boundaries(1) = 2
+  Heat Flux = 0.0
+End

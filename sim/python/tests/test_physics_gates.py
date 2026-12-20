@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from solomon_sim import (
     run_mars_windows,
+    run_p54_mission_sensitivity,
     run_p54_verification,
     run_repo_audit,
     run_stage1,
@@ -24,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
+from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit  # noqa: E402
 from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday  # noqa: E402
 from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
 from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
@@ -181,6 +183,8 @@ def test_precdr_wp2_quench_and_buckling():
     res = run_quench_and_buckling(verbose=False)
     assert res.passed
     assert res.t_hot_nominal_pde_k < 100.0
+    assert 90.0 < res.t_hot_wide_zone_pde_k < 135.0
+    assert res.t_hot_2d_turn_to_turn_k < 130.0
     assert res.t_hot_worst_fault_k < 150.0
     assert res.barrel_yield_sf > 35.0
     assert res.buckling_sf_nasa > 60.0
@@ -284,3 +288,50 @@ def test_repo_links_style_and_licenses():
     assert res.license_issues == ()
     assert res.ps1_ascii_issues == ()
     assert res.passed
+
+
+def test_v11_aln_25kh_rf_sputtering_erosion():
+    res = run_aln_erosion_audit(verbose=False)
+    assert res.passed
+    assert res.recession_25kh_unshielded_mm > 2.0
+    assert res.recession_25kh_shielded_mm < 0.15
+    assert res.wall_retained_pct_shielded >= 97.0
+
+
+def test_v11_p54b_conservative_1450k_mars_sensitivity():
+    res = run_p54_mission_sensitivity(verbose=False)
+    assert res.passed
+    assert res.baseline_p54a.total_days == 364
+    assert res.p54b_fixed_trip.closed
+    assert res.p54b_fixed_trip.total_days <= 390
+    assert res.p54b_fixed_trip.reserve_argon_t >= 10.0
+    assert res.delta_rad_area_m2 > 1400.0
+
+
+def test_v11_external_solver_decks_completeness():
+    openems_src = (REPO_ROOT / "sim" / "multiphysics" / "em_icrh_faraday" / "openems_icrh_faraday.py").read_text(
+        encoding="utf-8"
+    )
+    assert "AddLumpedPort" in openems_src
+    qb_dir = REPO_ROOT / "sim" / "multiphysics" / "quench_buckling"
+    assert (qb_dir / "ti64_barrel.geo").exists()
+    assert (qb_dir / "elmer_quench_transient.sif").exists()
+    of_dir = REPO_ROOT / "sim" / "multiphysics" / "cht_he_aln" / "openfoam_case"
+    for rel in (
+        "Allrun",
+        "system/controlDict",
+        "system/blockMeshDict",
+        "system/fvSchemes",
+        "system/fvSolution",
+        "constant/regionProperties",
+        "constant/helium_channel/thermophysicalProperties",
+        "constant/helium_channel/turbulenceProperties",
+        "constant/aln_liner/thermophysicalProperties",
+        "constant/si3n4_shroud/thermophysicalProperties",
+        "0/helium_channel/T",
+        "0/helium_channel/U",
+        "0/helium_channel/p_rgh",
+        "0/aln_liner/T",
+        "0/si3n4_shroud/T",
+    ):
+        assert (of_dir / rel).exists(), f"Missing OpenFOAM file: {rel}"

@@ -41,4 +41,4 @@ W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_
 
 ## Struktura i współtworzenie
 
-Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6) i otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (18 testów `pytest` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).
+Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6), otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)) oraz rozszerzenia fizyczne v1.1 (erozja AlN 25 000 h, wrażliwość turbiny 1450 K `P54-B`, quench 2D i pełne decki openEMS/Elmer/OpenFOAM), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (22 testy `pytest` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).

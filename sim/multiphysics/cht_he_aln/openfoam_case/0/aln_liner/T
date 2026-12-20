@@ -1,0 +1,32 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/aln_liner";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 640.0;
+
+boundaryField
+{
+    plasma_wall
+    {
+        type            externalWallHeatFluxTemperature;
+        mode            flux;
+        q               uniform 246212.0;
+        kappaMethod     solidThermo;
+        value           uniform 660.0;
+    }
+    symmetry_left   { type symmetry; }
+    symmetry_right  { type symmetry; }
+    "aln_liner_to_.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        kappaMethod     solidThermo;
+        value           uniform 640.0;
+    }
+}

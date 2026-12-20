@@ -1,0 +1,25 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/si3n4_shroud";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 620.0;
+
+boundaryField
+{
+    outer_insulated { type zeroGradient; }
+    symmetry_left   { type symmetry; }
+    symmetry_right  { type symmetry; }
+    "si3n4_shroud_to_.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        kappaMethod     solidThermo;
+        value           uniform 620.0;
+    }
+}

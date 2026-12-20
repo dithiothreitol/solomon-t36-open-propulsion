@@ -1,0 +1,25 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/helium_channel";
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 580.0;
+
+boundaryField
+{
+    inlet           { type fixedValue; value uniform 520.0; }
+    outlet          { type zeroGradient; }
+    symmetry_left   { type symmetry; }
+    "helium_channel_to_.*"
+    {
+        type            compressible::turbulentTemperatureCoupledBaffleMixed;
+        Tnbr            T;
+        kappaMethod     fluidThermo;
+        value           uniform 580.0;
+    }
+}

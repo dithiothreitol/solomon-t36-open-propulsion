@@ -24,6 +24,8 @@ PI = math.pi
 @dataclass(frozen=True)
 class QuenchBucklingResult:
     t_hot_nominal_pde_k: float
+    t_hot_wide_zone_pde_k: float
+    t_hot_2d_turn_to_turn_k: float
     t_hot_worst_fault_k: float
     v_dump_gnd_v: float
     i_final_10s_a: float
@@ -82,8 +84,8 @@ def vol_heat_cap_composite(temp_k: np.ndarray | float) -> np.ndarray:
     return f_cu * cv_cu + f_ha * cv_ha + f_ka * cv_ka
 
 
-def _solve_nonlinear_quench() -> tuple[float, float, float, float, float, float]:
-    """Solve coupled adiabatic ODE and 1D thermal-diffusion quench PDE with 3.08 H dump circuit."""
+def _solve_nonlinear_quench() -> tuple[float, float, float, float, float, float, float, float]:
+    """Solve adiabatic fault ODE, narrow/wide 1D PDE, and 2D turn-to-turn quench PDE."""
     l_tot = 3.08       # Exact coupled 4-coil series inductance [H]
     r_dump = 2.5       # Center-tap grounded dump resistor [Ohm]
     i0 = 600.0         # Operating current [A]
@@ -172,8 +174,79 @@ def _solve_nonlinear_quench() -> tuple[float, float, float, float, float, float]
     x_front_a = float(x[np.argmax(sol_pde.y[1:, idx_a] < t_cs)]) if np.any(sol_pde.y[1:, idx_a] < t_cs) else 0.0
     x_front_b = float(x[np.argmax(sol_pde.y[1:, idx_b] < t_cs)]) if np.any(sol_pde.y[1:, idx_b] < t_cs) else 0.0
     nzpv = max((x_front_b - x_front_a) / 0.40, 0.0)
+    # 3. Wide full-turn 1D normal-zone PDE (half-width 0.35 m -> 0.70 m initial normal zone at 80 K)
+    # Demonstrates genuine Joule heating rise above T0 before 2.5 Ohm dump extracts energy
+    t0_wide = 40.0 + 40.0 * np.exp(-((x / 0.35) ** 2))
+    sol_wide = solve_ivp(
+        rhs_pde,
+        (0.0, 10.0),
+        np.concatenate([[i0], t0_wide]),
+        method="BDF",
+        rtol=1.0e-6,
+        atol=1.0e-8,
+        t_eval=np.linspace(0.0, 10.0, 101),
+    )
+    t_hot_wide = float(np.max(sol_wide.y[1:, :]))
+
+    # 4. 2D Axial + Radial Turn-to-Turn Quench PDE across 5 adjacent pancake turns
+    # Turn pitch dy = 0.50 mm separated by 60 um Kapton (k_kap = 0.12 W/mK -> G_turn = 2000 W/(m^2*K))
+    n_turns_2d = 5
+    nx_2d = 48
+    x2 = np.linspace(0.0, 1.2, nx_2d)
+    dx2 = x2[1] - x2[0]
+    g_kap = 0.12 / 60.0e-6  # [W/(m^2*K)] transverse conductance across 60 um Kapton
+    dy_turn = 0.50e-3       # Turn radial pitch [m]
+
+    t0_2d = np.full((n_turns_2d, nx_2d), 40.0, dtype=np.float64)
+    # Initiate wide normal zone on central turn (index 0, symmetric midplane)
+    t0_2d[0, :] = 40.0 + 40.0 * np.exp(-((x2 / 0.35) ** 2))
+
+    def rhs_2d(t: float, y: np.ndarray) -> np.ndarray:
+        i_cur = y[0]
+        t_mat = y[1:].reshape((n_turns_2d, nx_2d))
+        f_norm = np.clip((t_mat - t_cs) / (t_crit - t_cs), 0.0, 1.0)
+        rho_cu = rho_copper_cryo(t_mat, b_max)
+        # Symmetry: turn 0 is center (1x), turns 1..4 represent +/- symmetric neighbors (2x)
+        weights = np.array([1.0, 2.0, 2.0, 2.0, 2.0])[:, None]
+        r_nz = float(2.0 * np.sum(weights * np.trapezoid(f_norm * rho_cu / a_cu, x2, axis=1)[:, None]))
+        r_circ = (r_dump if t >= t_det else 0.0) + r_nz
+        di_dt = -(r_circ / l_tot) * i_cur
+
+        # Axial diffusion along each turn
+        k_eff = f_cu * k_copper_cryo(t_mat, b_max)
+        k_mid = 0.5 * (k_eff[:, :-1] + k_eff[:, 1:])
+        flux_x = -k_mid * (t_mat[:, 1:] - t_mat[:, :-1]) / dx2
+        div_x = np.zeros_like(t_mat)
+        div_x[:, 0] = -2.0 * flux_x[:, 0] / dx2
+        div_x[:, 1:-1] = -(flux_x[:, 1:] - flux_x[:, :-1]) / dx2
+        div_x[:, -1] = 2.0 * flux_x[:, -1] / dx2
+
+        # Radial turn-to-turn thermal transfer across 60 um Kapton
+        div_r = np.zeros_like(t_mat)
+        q_rad_scale = g_kap / dy_turn  # [W/(m^3*K)]
+        div_r[0, :] = 2.0 * q_rad_scale * (t_mat[1, :] - t_mat[0, :])
+        for k in range(1, n_turns_2d - 1):
+            div_r[k, :] = q_rad_scale * (t_mat[k - 1, :] - 2.0 * t_mat[k, :] + t_mat[k + 1, :])
+        div_r[-1, :] = q_rad_scale * (t_mat[-2, :] - t_mat[-1, :])
+
+        q_joule = (i_cur / a_cu) ** 2 * rho_cu * f_cu * f_norm
+        cv_eff = vol_heat_cap_composite(t_mat)
+        dt_dt = (q_joule + div_x + div_r) / cv_eff
+        return np.concatenate([[di_dt], dt_dt.ravel()])
+
+    sol_2d = solve_ivp(
+        rhs_2d,
+        (0.0, 10.0),
+        np.concatenate([[i0], t0_2d.ravel()]),
+        method="BDF",
+        rtol=1.0e-5,
+        atol=1.0e-7,
+        t_eval=np.linspace(0.0, 10.0, 81),
+    )
+    t_hot_2d = float(np.max(sol_2d.y[1:, :]))
+
     tau_eff = l_tot / r_dump
-    return t_hot_pde, t_hot_worst, v_gnd, i_final, nzpv, tau_eff
+    return t_hot_pde, t_hot_wide, t_hot_2d, t_hot_worst, v_gnd, i_final, nzpv, tau_eff
 
 
 def _solve_barrel_buckling_and_stress() -> tuple[float, float, float, float, float, float, tuple[int, int], float]:
@@ -239,12 +312,14 @@ def _solve_barrel_buckling_and_stress() -> tuple[float, float, float, float, flo
 
 
 def run_quench_and_buckling(verbose: bool = True) -> QuenchBucklingResult:
-    """Execute WP-2 nonlinear quench transient and Ti-6Al-4V barrel buckling verification."""
-    t_pde, t_worst, v_gnd, i_fin, nzpv, tau_eff = _solve_nonlinear_quench()
+    """Execute WP-2 nonlinear quench transient (1D/2D) and Ti-6Al-4V barrel buckling verification."""
+    t_pde, t_wide, t_2d, t_worst, v_gnd, i_fin, nzpv, tau_eff = _solve_nonlinear_quench()
     sig_mem, sig_vm, sf_y, p_cl, p_min, p_nasa, mn_crit, sf_buck = _solve_barrel_buckling_and_stress()
 
     passed = (
         (t_pde < 120.0)
+        and (t_wide < 135.0)
+        and (t_2d < 130.0)
         and (t_worst < 185.0)
         and (v_gnd <= 1000.0)
         and (sf_y >= 20.0)
@@ -252,11 +327,11 @@ def run_quench_and_buckling(verbose: bool = True) -> QuenchBucklingResult:
     )
 
     if verbose:
-        print("=== PRE-CDR WP-2: NONLINEAR NIST QUENCH PDE & Ti-6Al-4V BUCKLING FEA ===")
+        print("=== PRE-CDR WP-2: NONLINEAR NIST QUENCH PDE (1D/2D) & Ti-6Al-4V BUCKLING FEA ===")
         print(
             f"Quench (L=3.08H, R_dump=2.5Ohm, 600A, 200um Cu, B=3.49T): "
-            f"Nominal 1D PDE (RRR=50, 50ms)={t_pde:.1f} K | "
-            f"Worst-Case Fault (RRR=15 Cu-only, 200ms, T0=77K)={t_worst:.1f} K (limit 200 K)"
+            f"Narrow 1D={t_pde:.1f} K | Wide-Turn 1D={t_wide:.1f} K | 2D Turn-to-Turn={t_2d:.1f} K | "
+            f"Worst Fault (RRR=15 Cu-only, 200ms)={t_worst:.1f} K (limit 200 K)"
         )
         print(
             f"  V_gnd=+/-{v_gnd:.0f} V | tau={tau_eff:.2f} s | I(10s)={i_fin:.2f} A | "
@@ -275,6 +350,8 @@ def run_quench_and_buckling(verbose: bool = True) -> QuenchBucklingResult:
 
     return QuenchBucklingResult(
         t_hot_nominal_pde_k=t_pde,
+        t_hot_wide_zone_pde_k=t_wide,
+        t_hot_2d_turn_to_turn_k=t_2d,
         t_hot_worst_fault_k=t_worst,
         v_dump_gnd_v=v_gnd,
         i_final_10s_a=i_fin,

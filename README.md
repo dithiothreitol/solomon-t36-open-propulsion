@@ -42,7 +42,7 @@ The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-
 
 ![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
 
-Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (18 `pytest` gates total across PDR, Pre-CDR, CDR v1.0, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
+Four coupled multiphysics verification packages in `sim/multiphysics/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (22 `pytest` gates total across PDR, Pre-CDR, v1.0 CDR, v1.1 AlN erosion / P54-B sensitivity / 2D quench, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
 
 ## Future Fusion Core Upgrade Study (`SOLOMON-II` v2.0, Conditional)
 

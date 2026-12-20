@@ -26,10 +26,9 @@ Work Packages `WP-1` through `WP-5` reached Critical Design Review (`CDR v1.0`) 
 
 | Research Track | Target Tools | Priority Tasks |
 | :--- | :--- | :--- |
-| Track 1: Runnable External FEM/CFD/FDTD Decks | openEMS, ElmerFEM, Gmsh, OpenFOAM, ngspice | Add quadrature `AddLumpedPort` feeds in `openems_icrh_faraday.py`, Gmsh `.geo` mesh + transient quench `.sif` for ElmerFEM, and complete `blockMeshDict` + `0/` boundary dictionaries for `openfoam_case/` |
-| Track 2: Plasma Detachment and AlN Erosion | Python, NumPy, SciPy, WarpX | Model 2D axisymmetric Hall/two-fluid MHD magnetic nozzle detachment, 2D Stix cold/warm plasma ICRH loading, and 25,000-hour RF sheath sputtering on sintered AlN |
-| Track 3: Power Core Sensitivity (`SOLOMON-P54B`) | Python, SciPy | Couple the conservative 1450 K Mo-TZM turbine point (`P54-B`) end-to-end with the 3D Mars launch window optimizer to quantify mass and transit-time sensitivity vs 1800 K CMC (`P54-A`) |
-| Track 4: 3 kW University Benchtop Execution | KiCad, LTspice, Python, Vacuum Lab | Publish Class-DE 13.56 MHz SiC driver schematics and L-match SPICE models for `SOLOMON-T36-LAB`, plus Langmuir/B-dot/thrust-stand data reduction scripts and experimental test logs |
+| Track 1: 2D Plasma Detachment and Stix ICRH Coupling | Python, NumPy, SciPy, WarpX | Model 2D axisymmetric Hall/two-fluid MHD magnetic nozzle detachment and couple the 2D Stix cold/warm plasma dielectric tensor into `solver_em_icrh.py` |
+| Track 2: 3 kW University Benchtop Execution (`SOLOMON-T36-LAB`) | KiCad, LTspice, Python, Vacuum Lab | Publish Class-DE 13.56 MHz SiC driver schematics and L-match SPICE netlists for `SOLOMON-T36-LAB`, plus Langmuir/B-dot/thrust-stand data reduction scripts and experimental vacuum test logs |
+| Track 3: External Solver Cross-Benchmarking | openEMS, ElmerFEM, OpenFOAM, ngspice | Execute the complete v1.1 native decks (`openems_icrh_faraday.py`, `ti64_barrel.geo`, `elmer_quench_transient.sif`, `openfoam_case/Allrun`) on HPC/Linux nodes and archive benchmark plots |
 
 ## 3. Open-Science and Export Compliance Policy
 

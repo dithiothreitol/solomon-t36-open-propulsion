@@ -1,7 +1,8 @@
 """Stage 5: Ship mass roll-up, three-loop radiators, and 364-day Mars mission closure."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 import numpy as np
 from scipy.integrate import solve_ivp
 

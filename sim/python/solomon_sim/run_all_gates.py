@@ -36,7 +36,7 @@ def main() -> int:
             else:
                 print(f"ERROR: FAILED: {name}")
                 failed += 1
-        except Exception as exc:
+        except (AssertionError, ArithmeticError, RuntimeError, ValueError) as exc:
             print(f"ERROR: FAILED: {name} ({exc})")
             failed += 1
 

@@ -7,9 +7,10 @@ scipy.optimize.least_squares and verifies every leg independently with 8th-order
 DOP853 integration.
 """
 
+import math
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-import math
+
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
@@ -299,9 +300,8 @@ def _solve_bcb_bvp(
         rf_v, vf_v, mf = _verify_bcb_dop853(r0, v0, m0_kg, f_thrust, isp_s, tof_days, res2.x)
         pos_err_km = float(np.linalg.norm(rf_v - np.array(rt))) / 1000.0
         vel_err_ms = float(np.linalg.norm(vf_v - np.array(vt)))
-        if pos_err_km <= 2000.0 and vel_err_ms <= 50.0:
-            if best_res is None or mf > best_res[1]:
-                best_res = (res2.x, mf, float(res2.x[6] + res2.x[7]), pos_err_km, vel_err_ms)
+        if pos_err_km <= 2000.0 and vel_err_ms <= 50.0 and (best_res is None or mf > best_res[1]):
+            best_res = (res2.x, mf, float(res2.x[6] + res2.x[7]), pos_err_km, vel_err_ms)
     return best_res
 
 
@@ -383,7 +383,7 @@ def solve_conjunction_window(
 
     ret_days = 175
     jd_ret = jd_nopp - 110.0
-    stay_days = int(round(jd_ret - jd_arr))
+    stay_days = round(jd_ret - jd_arr)
     ret_res = _solve_bcb_bvp(
         jd_ret, ret_days, m_ret0_t * 1000.0, 406.0, 5000.0, MARS_J2000, EARTH_J2000, _RET_GUESSES
     )

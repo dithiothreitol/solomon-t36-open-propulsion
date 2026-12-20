@@ -1,7 +1,7 @@
 """SOLOMON-P54 Companion PDR Verification: 53.6 MWth HALEU Fast Reactor and 4x He-Xe Brayton."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from .constants import SIGMA_SB
 

@@ -4,8 +4,9 @@ Run with CadQuery (Python 3.12 recommended):
     python -m uv run --python 3.12 --with cadquery cad/solomon_t36_cadquery.py
 """
 
-from pathlib import Path
 import math
+from pathlib import Path
+
 import cadquery as cq
 
 OUT_DIR = Path(__file__).resolve().parent / "exports"

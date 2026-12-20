@@ -1,7 +1,8 @@
 """Stage 1: Finite-solenoid Biot-Savart axial field, magnetic flux, and plasma conservation."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
+
 import numpy as np
 
 from .constants import G0, M_AR, MU0, PI, QE, STAGE1_COILS, SolenoidCoil
@@ -177,7 +178,7 @@ def run_stage1(verbose: bool = True) -> Stage1Result:
 
     if verbose:
         print("=== STAGE 1 (PYTHON): EXACT BIOT-SAVART Bz(z) ===")
-        for idx, (z_val, b_val) in enumerate(zip(z_grid, bz_grid)):
+        for idx, (z_val, b_val) in enumerate(zip(z_grid, bz_grid, strict=True)):
             if idx % 2 == 0 or (0.9 <= z_val <= 1.8):
                 f_ci_mhz = QE * b_val / (2.0 * PI * M_AR) / 1.0e6
                 print(f"z={z_val:4.2f}m : Bz={b_val:5.3f}T | f_ci={f_ci_mhz:5.3f}MHz")

@@ -1,6 +1,7 @@
 """Stage 2: 2D HTS REBCO coil magnetics, Lorentz forces, quench protection, and 40 K cryostat."""
 
 from dataclasses import dataclass
+
 import numpy as np
 
 from .constants import MU0, PI, SIGMA_SB, STAGE2_COILS

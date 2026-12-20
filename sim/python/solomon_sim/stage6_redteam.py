@@ -1,7 +1,8 @@
 """Stage 6: Independent Red-Team audit (coupled inductance, eddy losses, ICRH skin depth, HEMO)."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
+
 import numpy as np
 
 from .constants import C0, EPS0, G0, M_AR, MU0, MU_MARS, PI, QE, R_MARS, SIGMA_SB

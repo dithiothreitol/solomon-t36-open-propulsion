@@ -4,10 +4,11 @@ Generates studio-lit 3D technical renders directly from the parametric CAD dimen
 the exact Biot-Savart magnetic flux tube using cache-chunked NumPy evaluation.
 """
 
+import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
-import sys
-import math
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -172,12 +173,12 @@ def trace_chunk(
             b_xy = pox * dx + poy * dy
             c_base = pox * pox + poy * poy
 
-            def valid_xy(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+            def valid_xy(x: np.ndarray, y: np.ndarray, prim: Primitive = p) -> np.ndarray:
                 v = np.ones_like(x, dtype=bool)
-                if p.cutaway:
+                if prim.cutaway:
                     v &= ~((x < 0.0) & (y > 0.0))
-                if p.kind == "slotted_tube":
-                    v &= _in_slotted_bars(x, y, p.n_bars, p.bar_duty)
+                if prim.kind == "slotted_tube":
+                    v &= _in_slotted_bars(x, y, prim.n_bars, prim.bar_duty)
                 return v
 
             radii = [(p.r_out, 1.0)]

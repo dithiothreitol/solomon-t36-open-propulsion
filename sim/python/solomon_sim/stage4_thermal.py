@@ -1,7 +1,7 @@
 """Stage 4: AlN ceramic thermomechanics, 2.5 MPa helium micro-channels, and back-plate cooling."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from .constants import MU0, PI
 

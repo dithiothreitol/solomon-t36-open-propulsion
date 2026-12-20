@@ -10,12 +10,12 @@ from .stage5_mission import run_stage5
 from .stage6_redteam import run_stage6
 
 __all__ = [
+    "run_mars_windows",
+    "run_p54_verification",
     "run_stage1",
     "run_stage2",
     "run_stage3",
     "run_stage4",
     "run_stage5",
     "run_stage6",
-    "run_p54_verification",
-    "run_mars_windows",
 ]

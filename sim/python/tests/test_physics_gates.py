@@ -1,10 +1,10 @@
 """Pytest suite verifying all six physics gates and parity with the locked baseline."""
 
 import math
-from pathlib import Path
 import sys
-import pytest
+from pathlib import Path
 
+import pytest
 from solomon_sim import (
     run_mars_windows,
     run_p54_verification,

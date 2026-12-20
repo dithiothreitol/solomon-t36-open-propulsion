@@ -1,7 +1,7 @@
 """Stage 3: Helicon and two-phase ICRH RF antennas, Faraday shield, and N+2 SiC MOSFET PPU."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 from .constants import M_AR, MU0, PI, QE
 

@@ -1,7 +1,7 @@
 """Master parametric CAD specification and interference verifier for SOLOMON-T36."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)

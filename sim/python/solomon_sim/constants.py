@@ -1,7 +1,7 @@
 """Physical constants and locked baseline geometry for SOLOMON-T36 and SOLOMON-15."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 PI = math.pi
 MU0 = 4.0 * PI * 1.0e-7

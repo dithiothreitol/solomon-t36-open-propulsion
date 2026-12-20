@@ -1,0 +1,15 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      regionProperties;
+}
+
+// Coupled solid and fluid regions for SOLOMON-T36 2.5 MPa helium micro-channel cooling
+regions
+(
+    fluid       (helium_channel)
+    solid       (aln_liner si3n4_shroud)
+);

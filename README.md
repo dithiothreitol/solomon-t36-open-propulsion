@@ -1,11 +1,11 @@
 # SOLOMON-T36 Open Propulsion
 
 [![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
-[![Design Maturity](https://img.shields.io/badge/Maturity-PDR%20v0.3-blue)](docs/en/PDR_SOLOMON_T36_EN.md)
+[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20v0.6-blue)](docs/en/PRE_CDR_MULTIPHYSICS_EN.md)
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspace: [cad/README.md](cad/README.md).
+Polish front page: [README.pl.md](README.pl.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Pre-CDR Multiphysics Report (v0.6): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Parametric CAD workspace: [cad/README.md](cad/README.md).
 
 ## Overview
 
@@ -29,6 +29,12 @@ All design numbers in this repository are checked by automated numerical scripts
 | Liner cooling | 2.5 MPa helium in bonded AlN/Si3N4 micro-channels | $T_{\text{AlN,max}} = 712\text{ K}$, thermal stress 10.9 MPa (SF 29) |
 | Hardware mass | 2159 kg including 10% unit margin | 10.80 t cluster; ship $\alpha = 6.34\text{ kg/kWe}$ (20% margin) |
 | Reference Mars mission | 6 crew, Earth HEEO to Mars 1-Sol HEMO and return | 364 days total (176 d out, 40 d stay, 148 d back), +11.5 t reserve |
+
+## Pre-CDR Multi-Physics Verification (v0.6)
+
+![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
+
+Four coupled multiphysics verification packages in `sim/multiphysics/` provide native solver decks (openEMS, ElmerFEM, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (13 `pytest` gates total). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
 
 ## Parametric 3D CAD Quarter-Cutaway
 

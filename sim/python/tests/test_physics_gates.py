@@ -18,6 +18,11 @@ from solomon_sim import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "cad"))
+sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
+from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
+from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday  # noqa: E402
+from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
+from spice_ppu.solver_spice_ppu import run_spice_ppu  # noqa: E402
 from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
 
 
@@ -154,3 +159,41 @@ def test_mars_3d_jpl_windows_2033_2039():
     for s in opp:
         assert s.stay_days == 40
         assert s.reserve_argon_t > 5.0
+
+
+def test_precdr_wp3_em_faraday():
+    res = run_em_icrh_faraday(verbose=False)
+    assert res.passed
+    assert res.mag_transmission_slotted >= 0.95
+    assert res.mag_transmission_solid <= 0.05
+    assert res.capacitive_suppression_pct >= 85.0
+    assert res.warm_bore_eddy_loss_kw < 1.0
+
+
+def test_precdr_wp2_quench_and_buckling():
+    res = run_quench_and_buckling(verbose=False)
+    assert res.passed
+    assert res.t_hot_nominal_pde_k < 100.0
+    assert res.t_hot_worst_fault_k < 150.0
+    assert res.barrel_yield_sf > 35.0
+    assert res.buckling_sf_nasa > 60.0
+
+
+def test_precdr_wp4_cht_he_aln():
+    res = run_cht_he_aln(verbose=False)
+    assert res.passed
+    assert res.t_he_out_k == pytest.approx(640.0, abs=1.0)
+    assert res.t_aln_plasma_max_k < 750.0
+    assert res.effective_fin_factor >= 1.65
+    assert res.sf_aln_flex >= 20.0
+    assert res.energy_balance_err_pct < 0.1
+
+
+def test_precdr_wp3_spice_ppu():
+    res = run_spice_ppu(verbose=False)
+    assert res.passed
+    assert res.llc_v_out_v == pytest.approx(793.2, abs=10.0)
+    assert res.rf_zvs_achieved
+    assert res.rf_v_ds_at_turnon_v < 5.0
+    assert res.ppu_total_efficiency >= 0.94
+    assert res.sic_tj_c <= 130.0

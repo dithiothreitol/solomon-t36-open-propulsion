@@ -1,6 +1,6 @@
 # SOLOMON-T36 Open Propulsion (Wersja polska)
 
-Strona główna po angielsku: [README.md](README.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Modele 3D CAD (STEP i STL): [cad/README.md](cad/README.md).
+Strona główna po angielsku: [README.md](README.md). Pełny dokument PDR silnika po polsku: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). Towarzyszący PDR modułu energetycznego SOLOMON-P54: [docs/pl/PDR_SOLOMON_P54_PL.md](docs/pl/PDR_SOLOMON_P54_PL.md). Raport wielofizyczny Pre-CDR (v0.6): [docs/pl/PRE_CDR_MULTIPHYSICS_PL.md](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Modele 3D CAD (STEP i STL): [cad/README.md](cad/README.md).
 
 ## Opis projektu
 
@@ -8,7 +8,9 @@ SOLOMON-T36 to otwarty projekt wstępny (PDR) bezelektrodowego silnika magnetopl
 
 Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym ciągu, który pozostaje w granicach fizyki, materiałów i technologii dostępnych w 2026 roku. Wszystkie obliczenia zostały oparte na publicznie dostępnych danych materiałowych dla nadprzewodników REBCO, półprzewodników SiC, ceramiki AlN, chłodzenia sprężonym helem 2,5 MPa oraz reaktorów prędkich HALEU z zamkniętym obiegiem Braytona.
 
-## Ilustracje techniczne i model 3D CAD
+## Ilustracje techniczne, model 3D CAD i weryfikacja Pre-CDR
+
+![Zbiorczy wykres weryfikacji wielofizycznej Pre-CDR SOLOMON-T36](docs/assets/solomon_t36_multiphysics_precdr.png)
 
 ![Parametryczny przekrój 3D CAD silnika SOLOMON-T36](docs/assets/solomon_t36_3d_cutaway.png)
 

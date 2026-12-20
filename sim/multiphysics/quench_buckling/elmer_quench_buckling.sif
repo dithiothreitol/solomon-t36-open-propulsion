@@ -1,0 +1,75 @@
+! ElmerFEM Solver Input File (.sif)
+! SOLOMON-T36 Pre-CDR WP-2: 40 K Ti-6Al-4V Inter-Coil Compression Barrel Buckling Analysis
+! Geometry: R_mean = 231 mm, wall t = 6 mm, axial span L = 130 mm (z = 1110..1240 mm)
+! Load: 165 kN axial Lorentz compression between coils C2 (3.63 T) and C3 (1.83 T)
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "ti64_barrel_mesh"
+  Include Path ""
+  Results Directory "results"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian 3D
+  Simulation Type = Steady state
+  Steady State Max Iterations = 1
+  Output File = "ti64_barrel_buckling.result"
+  Post File = "ti64_barrel_buckling.vtu"
+End
+
+Constants
+  Gravity(4) = 0 0 -1 0.0
+End
+
+Body 1
+  Target Bodies(1) = 1
+  Name = "Ti6Al4V_Compression_Barrel_40K"
+  Equation = 1
+  Material = 1
+End
+
+Solver 1
+  Equation = Linear elasticity
+  Procedure = "StressSolve" "StressSolver"
+  Variable = -dofs 3 Displacement
+  Calculate Stresses = True
+  Calculate Principal = True
+  Calculate Pangle = False
+  Eigen Analysis = True
+  Eigen System Values = 6
+  Eigen System Select = Smallest magnitude
+  Linear System Solver = Direct
+  Linear System Direct Method = MUMPS
+  Geometric Stiffness = True
+End
+
+Equation 1
+  Name = "Barrel_Buckling"
+  Active Solvers(1) = 1
+End
+
+Material 1
+  Name = "Ti-6Al-4V at 40 K"
+  Density = 4430.0
+  Youngs modulus = 123.0e9
+  Poisson ratio = 0.31
+End
+
+Boundary Condition 1
+  Name = "C2_Bobbin_Fixed_End"
+  Target Boundaries(1) = 1
+  Displacement 1 = 0.0
+  Displacement 2 = 0.0
+  Displacement 3 = 0.0
+End
+
+Boundary Condition 2
+  Name = "C3_Bobbin_Axial_Load"
+  Target Boundaries(1) = 2
+  Displacement 1 = 0.0
+  Displacement 2 = 0.0
+  ! 165 kN distributed over cross-section area A = 2*pi*0.231*0.006 = 8.708e-3 m^2 -> 18.95 MPa
+  Normal Force = -18.95e6
+End

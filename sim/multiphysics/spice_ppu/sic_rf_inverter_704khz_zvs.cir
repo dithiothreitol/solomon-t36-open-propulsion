@@ -1,0 +1,39 @@
+* SOLOMON-T36 Pre-CDR WP-3: 800 V DC to 703.8 kHz ZVS Full-Bridge 1700 V SiC MOSFET RF Inverter
+* Standard LTspice / ngspice compatible netlist (1 of 4 parallel bridge legs per 352 kW PPU module)
+
+.param VBUS=800 FRF=703.8k TPER={1/FRF} TDEAD=75n TON={TPER/2-TDEAD}
+.param LS=3.68u CS=15.72n RLOAD=5.45 RESR=0.045 CDIFF=1.6n
+
+V_DC  vdc   0   {VBUS}
+
+* Complementary Gate Drives with 75 ns Dead-Time for True ZVS Commutation
+VG1   g1    0   PULSE(0 15 0 8n 8n {TON} {TPER})
+VG2   g2    0   PULSE(0 15 {TPER/2} 8n 8n {TON} {TPER})
+
+* Behavioral 1700 V SiC MOSFET Full-Bridge (Rds_on = 12 mOhm, parallel Coss snubber CDIFF)
+S1    vdc   va  g1  0  MSIC
+S2    va    0   g2  0  MSIC
+S3    vdc   vb  g2  0  MSIC
+S4    vb    0   g1  0  MSIC
+
+* Anti-Parallel SiC Body / Freewheeling Diodes
+D1    va    vdc DBODY
+D2    0     va  DBODY
+D3    vb    vdc DBODY
+D4    0     vb  DBODY
+
+* Effective Differential Coss / ZVS Snubber Capacitance
+CDIF  va    vb  {CDIFF}
+
+* Slightly Inductive Series Resonant Tank (f_sw = 1.065 * f_0 -> +18 deg inductive phase lag for ZVS)
+LTNK  va    n1  {LS}
+CTNK  n1    n2  {CS}
+RESR1 n2    n3  {RESR}
+RPLAS n3    vb  {RLOAD}
+
+.model MSIC  SW(Ron=12m Roff=10Meg Vt=5 Vh=0.5)
+.model DBODY D(Ron=10m Roff=10Meg Vfwd=1.5)
+.tran 0 {36*TPER} {33*TPER} 5n uic
+.meas tran ILEG_RMS RMS I(LTNK)
+.meas tran P_RF_LEG AVG (V(n3,vb)*I(LTNK))
+.end

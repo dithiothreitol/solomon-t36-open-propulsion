@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+// SOLOMON-T36 Pre-CDR WP-4: OpenFOAM chtMultiRegionSimpleFoam Case Configuration
+// Periodic micro-channel unit cell: AlN liner (5 mm) + Si3N4 shroud + 2.5 MPa Helium (3.5 x 4.0 mm, L=0.80 m)
+
+application     chtMultiRegionSimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         2000;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   250;
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;

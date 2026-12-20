@@ -14,11 +14,11 @@
 - [x] Parametric 3D CAD assembly in `cad/` (CadQuery) with full and quarter-cutaway STEP AP214 and STL exports, interference verifier, and analytical 3D cutaway render
 - [x] 3D JPL ephemeris Mars transfer optimizer (`mars_windows.py`) verified with `DOP853` across 2033, 2035, 2037, and 2039 launch windows (Conjunction and 40-day Opposition profiles)
 
-## v0.6: Multi-Physics 2D and 3D Simulation (Pre-CDR)
-- [ ] openEMS 3D FDTD electromagnetic model of the rotating ICRH antenna and slotted Faraday shield
-- [ ] ElmerFEM or FEMM 2D/3D nonlinear quench transient and Ti-6Al-4V compression barrel buckling FEA
-- [ ] OpenFOAM conjugate heat transfer (CHT) model of the 2.5 MPa helium AlN/Si3N4 cooling shroud
-- [ ] LTspice circuit simulation of the 10 kV to 800 V LLC and 704 kHz ZVS SiC inverter stages
+## v0.6: Multi-Physics 2D and 3D Simulation (Pre-CDR, Completed)
+- [x] 2D Maxwell quasi-static solver and openEMS 3D FDTD deck for the rotating ICRH antenna and 24-bar slotted Faraday shield (`sim/multiphysics/em_icrh_faraday/`)
+- [x] Nonlinear NIST cryogenic quench transient PDE solver, NASA SP-8007 Ti-6Al-4V barrel buckling analysis, and ElmerFEM input deck (`sim/multiphysics/quench_buckling/`)
+- [x] Coupled 2D/3D finite-volume conjugate heat transfer (CHT) solver and OpenFOAM case deck for the 2.5 MPa helium AlN/Si3N4 cooling shroud (`sim/multiphysics/cht_he_aln/`)
+- [x] Time-domain switched ODE circuit solver and LTspice/ngspice netlists for the 10 kV to 800 V LLC and 704 kHz ZVS SiC inverter stages (`sim/multiphysics/spice_ppu/`)
 - [x] Companion PDR for the 53.6 MWth HALEU reactor and closed He-Xe Brayton power module (`SOLOMON-P54`, verified in `p54_reactor_brayton.py`)
 
 ## v1.0: Open Critical Design Package and University Testbed

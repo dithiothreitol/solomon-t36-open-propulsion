@@ -1,0 +1,36 @@
+* SOLOMON-T36 Pre-CDR WP-3: 10 kV DC to 800 V DC Resonant LLC DC-DC Module (362.5 kW, 50 kHz)
+* Standard LTspice / ngspice compatible netlist (1 of 10 active + 2 hot-spare modules per thruster)
+
+.param VIN=10000 FSW=50k TPER={1/FSW} TDEAD=400n
+.param LR=284.7u CR=35.6n LM=1.99m RTANK=1.6 NTR=12.5 RLOAD=1.766
+
+* 10 kV DC Ship Bus and Primary Full-Bridge Square-Wave Excitation
+VBUS  bus_p  0  {VIN}
+VDRV  pri_a  0  PULSE({-VIN} {VIN} 0 40n 40n {TPER/2-40n} {TPER})
+
+* Primary Resonant LLC Tank (Q = 0.40, f_r = 50 kHz, L_m/L_r = 7.0)
+RTNK  pri_a  n1   {RTANK}
+LR1   n1     n2   {LR}
+CR1   n2     n3   {CR}
+LM1   n3     0    {LM}
+
+* Ideal 12.5:1 High-Frequency Isolation Transformer (coupled via E/G behavioral pair)
+ESEC  sec_a  sec_b  VALUE={V(n3)/NTR}
+GPRI  n3     0      VALUE={I(VSEN)/NTR}
+VSEN  sec_a  sec_r  0
+
+* Secondary Full-Wave SiC Schottky Bridge Rectifier -> 800 V DC Bus
+D1    sec_r  vout   DSIC
+D2    0      sec_r  DSIC
+D3    sec_b  vout   DSIC
+D4    0      sec_b  DSIC
+
+COUT  vout   0      450u IC=800
+RLD   vout   0      {RLOAD}
+
+.model DSIC D(Ron=2m Roff=1Meg Vfwd=1.6)
+.tran 0 {32*TPER} {28*TPER} 50n uic
+.meas tran VOUT_AVG AVG V(vout)
+.meas tran ILR_RMS  RMS I(LR1)
+.meas tran IM_PEAK  MAX abs(I(LM1))
+.end

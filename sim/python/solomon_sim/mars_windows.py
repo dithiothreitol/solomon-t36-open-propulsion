@@ -293,7 +293,7 @@ def _solve_bcb_bvp(
         res1 = least_squares(make_res(24), x_init, bounds=(lb, ub), max_nfev=140)
         if res1.x[6] + res1.x[7] > 1.0 or float(np.linalg.norm(res1.fun[:6])) > 0.05:
             continue
-        res2 = least_squares(make_res(56), res1.x, bounds=(lb, ub), max_nfev=35)
+        res2 = least_squares(make_res(80), res1.x, bounds=(lb, ub), max_nfev=35)
         if res2.x[6] + res2.x[7] > 1.0 or float(np.linalg.norm(res2.fun[:6])) > 0.02:
             continue
         rf_v, vf_v, mf = _verify_bcb_dop853(r0, v0, m0_kg, f_thrust, isp_s, tof_days, res2.x)
@@ -352,6 +352,7 @@ def _find_window_opposition_jd(launch_year: int) -> float:
 
 _OUT_GUESSES = (np.array([0.85, 0.0, 0.0, -1.45, 0.0, 0.0, 0.45, 0.45], dtype=np.float64),)
 _RET_GUESSES = (
+    np.array([-2.0, 0.0, 0.0, -1.52, 0.0, 0.0, 0.38, 0.33], dtype=np.float64),
     np.array([-2.2, 0.0, 0.0, 2.2, 0.0, 0.0, 0.45, 0.45], dtype=np.float64),
     np.array([3.14, 0.0, 0.0, 3.14, 0.0, 0.0, 0.45, 0.45], dtype=np.float64),
     np.array([-3.14, 0.0, 0.0, 0.5, 0.0, 0.0, 0.45, 0.45], dtype=np.float64),

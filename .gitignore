@@ -1,0 +1,23 @@
+# Local private session archive (keep AGENTS.md tracked, ignore raw session archives)
+.agents/session_archive/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Simulation build outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.vtk
+*.vtu
+*.msh
+*.log
+
+# CAD temp files
+*.FCBak
+*.FCStd1
+*.bak

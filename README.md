@@ -1,0 +1,95 @@
+# SOLOMON-T36 Open Propulsion
+
+[![Physics Gates](https://img.shields.io/badge/Physics%20Verification-6%2F6%20PASSED-brightgreen)](#automated-physics-verification)
+[![Design Maturity](https://img.shields.io/badge/Maturity-PDR-blue)](docs/en/PDR_SOLOMON_T36_EN.md)
+[![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
+
+Polish front page: [README.pl.md](README.pl.md). Full Polish PDR: [docs/pl/PDR_SOLOMON_T36_PL.md](docs/pl/PDR_SOLOMON_T36_PL.md). English PDR: [docs/en/PDR_SOLOMON_T36_EN.md](docs/en/PDR_SOLOMON_T36_EN.md).
+
+## Overview
+
+SOLOMON-T36 is an open-source Preliminary Design Review (PDR) of a 3.625 MWe electrodeless RF variable-specific-impulse magnetoplasma thruster. The thruster combines a Helicon plasma source, a two-phase rotating Ion Cyclotron Resonance Heating (ICRH) stage, and a 40 K HTS REBCO superconducting magnetic nozzle operating on liquid argon. Five units (four active and one spare, consuming 14.50 MWe total) form the propulsion cluster for the 15.0 MWe nuclear-electric Mars transfer vehicle SOLOMON-15.
+
+The project explores the closest interplanetary propulsion architecture to the continuous-thrust concept from *The Expanse* that can be grounded in current 2026 materials and physics. A literal 1 g fusion torch drive at $I_{sp} \approx 350\,000\text{ s}$ would require terawatt-scale jet power, square kilometers of radiators, and compact net-gain fusion ($Q_{\text{eng}} > 1$), none of which exist today. This baseline restricts all components to demonstrated physics and industrial material families: HALEU fast fission, closed Brayton conversion, 2G HTS REBCO tape, SiC MOSFET power electronics, sintered AlN ceramics, and pressurized helium cooling.
+
+All design numbers in this repository are checked by automated numerical scripts executed on every push and pull request through GitHub Actions.
+
+## Baseline Specifications
+
+| Parameter | Single Module (`SOLOMON-T36`) | Five-Unit Cluster (`SOLOMON-15`) |
+| :--- | :--- | :--- |
+| Electrical input | 3.625 MWe from 10 kV DC ship bus | 14.50 MWe propulsion plus 0.50 MWe auxiliary |
+| Thruster type | Electrodeless RF (Helicon + 2-phase ICRH + HTS nozzle) | Four active units plus one hot spare (N+1) |
+| Propellant | Liquid argon (87 K, 1400 kg/m3) | 278 t liquid argon (199 m3 tank volume) |
+| Cruise operating point | $I_{sp} = 4500\text{ s}$, 110.7 N, $\eta_{\text{jet}} = 67.4\%$ | 442.8 N thrust, 10.03 g/s argon flow |
+| Variable throttle range | 3000 s (148.4 N) to 5000 s (101.5 N) | 593 N to 406 N at constant input power |
+| Axial magnetic field | 3.63 T upstream choke, 1.83 T ICRH beach (ratio 1.98) | 600 A series 2-in-hand REBCO + 200 um Cu ($L_{\text{tot}} = 3.08\text{ H}$) |
+| Quench protection | Center-tap $R_{\text{dump}} = 2.5\text{ }\Omega$ ($\pm 750\text{ V}$, $\tau = 1.23\text{ s}$) | Hotspot below 165 K (1.65x margin below 200 K) |
+| Liner cooling | 2.5 MPa helium in bonded AlN/Si3N4 micro-channels | $T_{\text{AlN,max}} = 712\text{ K}$, thermal stress 10.9 MPa (SF 29) |
+| Hardware mass | 2159 kg including 10% unit margin | 10.80 t cluster; ship $\alpha = 6.34\text{ kg/kWe}$ (20% margin) |
+| Reference Mars mission | 6 crew, Earth HEEO to Mars 1-Sol HEMO and return | 364 days total (176 d out, 40 d stay, 148 d back), +11.5 t reserve |
+
+## Axial Cross-Section and Magnetic Field Profile
+
+![SOLOMON-T36 Axial Cross-Section and Biot-Savart Field Profile](docs/assets/solomon_t36_cross_section.png)
+
+## SOLOMON-15 Vehicle Architecture and 364-Day Mars Mission
+
+![SOLOMON-15 105 m Vehicle Architecture and Verified 364-Day Mars Mission](docs/assets/solomon_15_mars_mission.png)
+
+Both technical figures above are generated programmatically from the verified Biot-Savart and 2-body orbital equations via `docs/assets/generate_diagrams.ps1`.
+
+## Axial Layout Summary (2800 mm x 920 mm Outer Diameter)
+
+```text
+  z [mm]: 150       350         950           1500            2120      2800
+           |         |           |              |               |         |
+  Ar in  --| W-25Re  |           |              |               |         |
+  (2.5g/s) | +Swirl  |           |              |               |         |
+           |    +----+------+ +--+---+     +----+-------+    +--+--+      |
+           |    | C1: 0.64T | |C2:   |     | C3: 1.83T  |    | C4: |      |
+           |    | (HTS 40K) | |3.63T |     | (HTS 40K)  |    |0.56T|      |
+           |    | +-------+ | |Choke |     | +--------+ |    +--+--+      |
+           |    | |Helicon| | |      |     | |  ICRH  | |       |         |
+           |    | |2.0 MHz| | |      |     | |0.704MHz| |       |         |
+           | ===|=+=======+=|=+======+=====|=+========+=|=======+         |
+           |AlN | ID 300 mm |\ ID 160 mm  /| ID 230 mm  |\ Open nozzle    v
+           |5mm | Rp=110 mm | > Rp=46 mm < | Rp=65 mm   | > B -> 5.9 mT
+           | ===|===========|==============|============|============+
+           |    | Stage 1   |    Choke     | Stage 2    | Stage 3    |
+           |    | HELICON   |   (Mirror)   | ICRH       | DETACHMENT |
+           |    | (0.44 MW) |              | (2.89 MW)  | (R=1.16 m) |
+  B(z):    0.44T    0.64 T       3.63 T       1.83 T       0.56 T     0.07 T
+```
+
+## Automated Physics Verification
+
+Six standalone numerical scripts in `sim/` audit the baseline parameters and exit with a non-zero status code if any physical limit or mass closure fails. To run the full suite locally using PowerShell 5.1 on Windows or `pwsh` 7+ on Linux and macOS:
+
+```powershell
+pwsh sim/run_all_gates.ps1
+```
+
+| Gate | Script | Scope of Verification |
+| :---: | :--- | :--- |
+| 1 | `sim/stage1_plasma_bfield.ps1` | Finite-solenoid Biot-Savart $B(z)$, monotonic beach, mirror ratio, energy conservation, $3 r_L$ wall clearance |
+| 2 | `sim/stage2_magnets_cryo.ps1` | 2D $(B_r, B_z)$ winding fields, $I_{\text{op}}/I_c(40\text{ K}, B_r)$, axial Lorentz forces, quench integral, 40/120 K cryostat |
+| 3 | `sim/stage3_rf_ppu.ps1` | Helicon and 2-phase ICRH ohmic and shield losses, matching voltages, N+2 SiC MOSFET ZVS efficiency and $T_j$ |
+| 4 | `sim/stage4_thermal_aln.ps1` | NaK RF skin-depth check, AlN thermoelastic stress, 2.5 MPa helium channels, hollow antenna cooling, W-25Re back-plate |
+| 5 | `sim/stage5_integration_crossaudit.ps1` | Full mass roll-up, 3-loop ship radiators (1915 m2), 364-day Mars round-trip integration and propellant reserve |
+| 6 | `sim/redteam_independent_audit.ps1` | Coupled 4x4 inductance matrix (3.08 H), cryostat bore RF eddy loss, ICRH ion skin depth $d_i/R_p$, 1-Sol HEMO $\Delta v$ |
+
+## Contributing and Work Packages
+
+Progression from the current Preliminary Design (v0.1) toward a Critical Design package (v1.0) is organized into five technical work packages described in [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md):
+
+- **WP-1 (Plasma and Detachment):** Port the 1D models to Python and NumPy, develop 2D axisymmetric MHD or PIC detachment models, and evaluate RF sheath sputtering on AlN.
+- **WP-2 (HTS Magnetics and Quench):** Build 2D/3D FEMM or ElmerFEM coil models, simulate nonlinear transient quench heating, and run buckling FEA on the Ti-6Al-4V compression barrel.
+- **WP-3 (RF Antennas and SiC PPU):** Run 3D FDTD simulations (openEMS) of the slotted Mo/AlN Faraday shield and simulate the 10 kV to 800 V LLC plus 704 kHz ZVS inverter in LTspice.
+- **WP-4 (3D CAD and Thermal FEA):** Create parametric FreeCAD or CadQuery assemblies in `cad/`, run OpenFOAM conjugate heat transfer for the 2.5 MPa helium channels, and model AlN-to-titanium braze joints.
+- **WP-5 (Mars Orbital Mechanics):** Replace the 2D circular integrator with 3D JPL ephemerides for 2033 to 2041 launch windows using optimal low-thrust steering.
+
+### Open-Science Scope
+
+This repository covers open academic and conceptual fundamental research based strictly on publicly available physics and materials literature. Contributors may not submit proprietary data, export-controlled manufacturing drawings (ITAR, EAR, or EU Dual-Use), or restricted nuclear specifications. See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.

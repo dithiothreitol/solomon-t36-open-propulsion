@@ -1,0 +1,29 @@
+# Project Roadmap
+
+## v0.1: Verified Preliminary Design (Completed)
+- [x] Finite-solenoid Biot-Savart axial and 2D winding magnetic field solver
+- [x] Bottom-up multi-mode plasma energy and momentum balance ($I_{sp}$ from 3000 s to 5000 s)
+- [x] 600 A 2-in-hand HTS REBCO quench-safe magnet and 40 K cryostat thermal model
+- [x] Helicon and two-phase rotating ICRH antenna, Faraday shield, and N+2 SiC MOSFET PPU model
+- [x] Pressurized 2.5 MPa helium AlN micro-channel cooling model (verified in independent audit)
+- [x] 364-day autonomous Mars round-trip mission closure using a 1-Sol HEMO parking orbit
+- [x] Automated six-gate GitHub Actions physics verification workflow
+
+## v0.3: Python Port and Parametric 3D CAD
+- [ ] Pure-Python (`numpy` and `scipy`) implementation of all six verification gates with Jupyter notebooks
+- [ ] Parametric 3D CAD assembly in `cad/` (CadQuery or FreeCAD) with STEP and STL exports
+- [ ] 3D JPL ephemeris Mars transfer optimizer for 2033, 2035, 2037, and 2039 launch windows
+
+## v0.6: Multi-Physics 2D and 3D Simulation (Pre-CDR)
+- [ ] openEMS 3D FDTD electromagnetic model of the rotating ICRH antenna and slotted Faraday shield
+- [ ] ElmerFEM or FEMM 2D/3D nonlinear quench transient and Ti-6Al-4V compression barrel buckling FEA
+- [ ] OpenFOAM conjugate heat transfer (CHT) model of the 2.5 MPa helium AlN/Si3N4 cooling shroud
+- [ ] LTspice circuit simulation of the 10 kV to 800 V LLC and 704 kHz ZVS SiC inverter stages
+- [ ] Companion PDR for the 53.6 MWth HALEU reactor and closed He-Xe Brayton power module (`SOLOMON-P54`)
+
+## v1.0: Open Critical Design Package and University Testbed
+- [ ] Open-hardware Critical Design Review (CDR) drawing package under CERN-OHL-P v2
+- [ ] Subscale 1 kW to 5 kW university benchtop Helicon and magnetic-nozzle testbed using conventional copper coils and a SiC RF driver for laboratory vacuum validation
+
+## v2.0: Future Fusion Power Core Upgrade (`SOLOMON-II`)
+- [ ] Integration study replacing the 15 MWe fission core with a compact pulsed FRC or Direct Fusion Drive power source once terrestrial engineering net gain ($Q_{\text{eng}} > 1$) is demonstrated, retaining the HTS REBCO magnetic nozzle and variable-$I_{sp}$ architecture

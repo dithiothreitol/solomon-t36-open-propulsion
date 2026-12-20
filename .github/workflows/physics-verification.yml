@@ -1,0 +1,22 @@
+name: Physics Verification Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-physics:
+    name: Run All 6 Physics Verification Gates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SOLOMON-T36 Automated Physics Verification Suite
+        shell: pwsh
+        run: |
+          ./sim/run_all_gates.ps1

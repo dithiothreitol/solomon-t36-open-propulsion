@@ -2,6 +2,14 @@
 
 All notable engineering releases and verification milestones for `SOLOMON-T36 Open Propulsion` are documented in this file.
 
+## [1.2.0] - 2026-12-20
+
+### Added
+- **2D Axisymmetric Magnetic Nozzle Detachment (`sim/multiphysics/plasma_nozzle/solver_mhd_detachment.py`):** Solves exact Biot-Savart 2D $(B_r, B_z)$ and two-fluid Alfven-Mach ion demagnetization streamlines from $z = 1.50\text{ m}$ to $5.00\text{ m}$, verifying detachment at $z_{\text{det}} = 4.12\text{ m}$ ($B_{\text{det}} = 5.77\text{ mT}$), exit $M_A = 3.27$, 16.9 deg plume half-angle, +5.3 deg inward detachment relative to flaring vacuum field lines, 95.3% 2D geometric divergence efficiency, and 0.0% ion turn-back.
+- **2D Coupled Stix Tensor ICRH Magnetic Beach (`sim/multiphysics/em_icrh_faraday/solver_icrh_stix.py`):** Solves the 2-component coupled cylindrical Maxwell system for $(E_r, E_\theta)$ with warm-damped argon Stix dielectric elements across 33 axial beach slices ($z = 1.22\text{ to }1.78\text{ m}$), deriving first-principles plasma loading resistance $R_{p,\text{Stix}} = 3.41\text{ }\Omega$ (18.7x mode selectivity, 78.8% deep core deposition, 94.9% coupled ICRH efficiency, 2.26% Poynting conservation error).
+- **3 kW University Testbed Electronics & Diagnostics Suite:** Added runnable 13.56 MHz SiC Class-DE SPICE netlist (`sim/testbed/lab_13p56mhz_class_de.cir`), event-aligned ZVS and 1 to 5 kW L-match verifier (`sim/testbed/lab_electronics_spice.py`: `0.0 V` ZVS turn-on, 96.4% efficiency, `VSWR = 1.000` with 470 pF shunt pad + BOM 15 to 500 pF vacuum variable capacitors), complete Langmuir/B-dot/pendulum data-reduction pipeline (`sim/testbed/diagnostics/lab_diagnostics_pipeline.py`), and laboratory Standard Operating Procedure (`docs/testbed/SOP_SOLOMON_LAB_3KW.md`).
+- **v1.2 Technical Dashboard & Expanded CI:** Added 4-panel verification dashboard (`docs/assets/solomon_v12_plasma_and_lab.png`), expanded `solomon-verify --all` to 23 gates, and expanded `pytest` CI to 26 automated gates.
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

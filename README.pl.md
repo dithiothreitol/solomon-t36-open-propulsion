@@ -16,6 +16,8 @@ Założeniem projektu jest opracowanie napędu o pracy ciągłej i zmiennym cią
 
 ![SOLOMON-II v2.0 Wykres porównawczy warunkowego studium rdzenia fuzyjnego](docs/assets/solomon_ii_v2_trade_study.png)
 
+![SOLOMON-T36 v1.2 Zbiorczy wykres fizyki plazmy 2D oraz elektroniki i diagnostyki stanowiska 3 kW](docs/assets/solomon_v12_plasma_and_lab.png)
+
 ![Zbiorczy wykres weryfikacji wielofizycznej Pre-CDR SOLOMON-T36](docs/assets/solomon_t36_multiphysics_precdr.png)
 
 ![Parametryczny przekrój 3D CAD silnika SOLOMON-T36](docs/assets/solomon_t36_3d_cutaway.png)
@@ -41,4 +43,4 @@ W systemach Linux oraz macOS pakiet uruchamia się poleceniem `pwsh sim/run_all_
 
 ## Struktura i współtworzenie
 
-Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6), otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv)) oraz rozszerzenia fizyczne v1.1 (erozja AlN 25 000 h, wrażliwość turbiny 1450 K `P54-B`, quench 2D i pełne decki openEMS/Elmer/OpenFOAM), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (22 testy `pytest` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).
+Wszystkie etapy planu rozwoju od PDR (v0.1), przez Pre-CDR (v0.6), otwarty pakiet CDR v1.0 ze stanowiskiem 3 kW (`SOLOMON-T36-LAB`, [BOM CSV](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), [SOP](docs/testbed/SOP_SOLOMON_LAB_3KW.md)), rozszerzenia fizyczne v1.1 i v1.2 (erozja AlN 25 000 h, wrażliwość turbiny 1450 K `P54-B`, quench 2D, 2D odrywanie w dyszy magnetycznej, 2D tensor Stixa ICRH, elektronika Class-DE 13,56 MHz i potok diagnostyczny), aż po warunkowe studium fuzji `SOLOMON-II` v2.0 zostały udokumentowane i zweryfikowane w CI (26 testów `pytest`, 23 bramki `solomon-verify --all` oraz 6 bramek PowerShell). Szczegóły znajdują się w plikach [CONTRIBUTING.md](CONTRIBUTING.md) oraz [ROADMAP.md](ROADMAP.md).

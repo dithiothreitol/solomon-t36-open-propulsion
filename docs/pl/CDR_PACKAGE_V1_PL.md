@@ -132,8 +132,9 @@ Przepływ argonu 85 sccm (2,53 mg/s) generuje obciążenie gazowe $0{,}1436\text
 ### 5.4 Wykaz materiałów (BOM), pliki CAD i blokady bezpieczeństwa
 
 - **Kompletny 13-pozycyjny BOM uczelniany (szacowany koszt 21 450 USD):** [BOM_SOLOMON_LAB_3KW.csv](../testbed/BOM_SOLOMON_LAB_3KW.csv)
+- **Procedura operacyjna laboratorium (SOP):** [SOP_SOLOMON_LAB_3KW.md](../testbed/SOP_SOLOMON_LAB_3KW.md)
 - **Parametryczny obszar CAD 3D oraz pliki STEP/STL:** [cad/testbed/README.md](../../cad/testbed/README.md) (`solomon_lab_3kw_full.step`, `solomon_lab_3kw_cutaway.step` oraz szczelne siatki STL)
-- **Wykonywalny solver weryfikacji fizycznej:** [sim/testbed/solver_lab_3kw.py](../../sim/testbed/solver_lab_3kw.py)
+- **Wykonywalne solvery fizyki, SPICE RF i obróbki diagnostyki:** [sim/testbed/solver_lab_3kw.py](../../sim/testbed/solver_lab_3kw.py), [sim/testbed/lab_electronics_spice.py](../../sim/testbed/lab_electronics_spice.py), [sim/testbed/lab_13p56mhz_class_de.cir](../../sim/testbed/lab_13p56mhz_class_de.cir) oraz [sim/testbed/diagnostics/lab_diagnostics_pipeline.py](../../sim/testbed/diagnostics/lab_diagnostics_pipeline.py)
 
 Obowiązkowe blokady bezpieczeństwa przed załączeniem zasilaczy RF i magnesów:
 

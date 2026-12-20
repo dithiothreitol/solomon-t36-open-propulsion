@@ -38,11 +38,13 @@ All design numbers in this repository are checked by automated numerical scripts
 
 The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-baseline Interface Control Document (ICD), criticality-ranked FMEA, 6-gate Qualification Test Plan (including the 500-cycle AlN/Si3N4 Ti-Cu-Ag braze fatigue qualification), and the buildable 1 to 5 kW (3.0 kW nominal) university benchtop demonstrator `SOLOMON-T36-LAB`. The benchtop testbed reproduces the flight magnetic mirror ratio (1.95 vs 1.98) using three water-cooled 10 AWG copper coils (4.11 kW DC, 14.5 kg Cu), a 13.56 MHz SiC Class-DE RF driver, an ISO-K 250 vacuum flange, parametric STEP/STL assemblies in [cad/testbed/](cad/testbed/README.md), and a 13-item university BOM ([docs/testbed/BOM_SOLOMON_LAB_3KW.csv](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), estimated total 21,450 USD). Full documentation is provided in [docs/en/CDR_PACKAGE_V1_EN.md](docs/en/CDR_PACKAGE_V1_EN.md).
 
-## Pre-CDR Multi-Physics Verification (v0.6)
+## Pre-CDR and Post-CDR Multi-Physics Verification (v0.6 to v1.2)
 
 ![SOLOMON-T36 Pre-CDR Multiphysics Verification Dashboard](docs/assets/solomon_t36_multiphysics_precdr.png)
 
-Four coupled multiphysics verification packages in `sim/multiphysics/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (22 `pytest` gates total across PDR, Pre-CDR, v1.0 CDR, v1.1 AlN erosion / P54-B sensitivity / 2D quench, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md).
+![SOLOMON-T36 v1.2 Advanced Plasma Multiphysics and 3 kW Lab Diagnostics Dashboard](docs/assets/solomon_v12_plasma_and_lab.png)
+
+Coupled multiphysics packages in `sim/multiphysics/` and `sim/testbed/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (26 `pytest` gates and 23 `solomon-verify --all` gates covering PDR, Pre-CDR, v1.0 CDR, v1.1 AlN erosion / P54-B sensitivity / 2D quench, v1.2 2D magnetic-nozzle detachment / 2D Stix ICRH beach / 13.56 MHz Class-DE ZVS & lab diagnostics, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [docs/testbed/SOP_SOLOMON_LAB_3KW.md](docs/testbed/SOP_SOLOMON_LAB_3KW.md).
 
 ## Future Fusion Core Upgrade Study (`SOLOMON-II` v2.0, Conditional)
 

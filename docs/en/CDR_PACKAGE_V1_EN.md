@@ -132,8 +132,9 @@ Operating at 85 sccm (2.53 mg/s) argon produces a gas throughput of $0.1436\text
 ### 5.4 Bill of Materials, CAD Files, and Laboratory Safety Interlocks
 
 - **Complete 13-item university BOM (estimated total 21,450 USD):** [BOM_SOLOMON_LAB_3KW.csv](../testbed/BOM_SOLOMON_LAB_3KW.csv)
+- **Laboratory Standard Operating Procedure (SOP):** [SOP_SOLOMON_LAB_3KW.md](../testbed/SOP_SOLOMON_LAB_3KW.md)
 - **Parametric 3D CAD workspace and STEP/STL exports:** [cad/testbed/README.md](../../cad/testbed/README.md) (`solomon_lab_3kw_full.step`, `solomon_lab_3kw_cutaway.step`, and watertight STL meshes)
-- **Executable physics verification solver:** [sim/testbed/solver_lab_3kw.py](../../sim/testbed/solver_lab_3kw.py)
+- **Executable physics, RF SPICE, and diagnostics solvers:** [sim/testbed/solver_lab_3kw.py](../../sim/testbed/solver_lab_3kw.py), [sim/testbed/lab_electronics_spice.py](../../sim/testbed/lab_electronics_spice.py), [sim/testbed/lab_13p56mhz_class_de.cir](../../sim/testbed/lab_13p56mhz_class_de.cir), and [sim/testbed/diagnostics/lab_diagnostics_pipeline.py](../../sim/testbed/diagnostics/lab_diagnostics_pipeline.py)
 
 Mandatory benchtop safety interlocks before energizing RF or magnet supplies:
 

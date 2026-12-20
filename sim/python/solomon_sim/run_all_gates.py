@@ -39,8 +39,12 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
             sys.path.insert(0, s_sub)
 
     from cht_he_aln.solver_cht_he_aln import run_cht_he_aln
+    from diagnostics.lab_diagnostics_pipeline import run_lab_diagnostics_verification
     from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit
     from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday
+    from em_icrh_faraday.solver_icrh_stix import run_icrh_stix_2d
+    from lab_electronics_spice import run_lab_electronics_verification
+    from plasma_nozzle.solver_mhd_detachment import run_mhd_detachment_2d
     from quench_buckling.solver_quench_buckling import run_quench_and_buckling
     from solver_lab_3kw import run_lab_3kw_verification
     from solver_solomon_ii_fusion import run_solomon_ii_study
@@ -55,10 +59,14 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
         ("Mars 3D JPL Windows 2033-2039", lambda: all(s.closed for s in run_mars_windows(verbose=False))),
         ("Pre-CDR WP-3 EM Faraday Shield", lambda: run_em_icrh_faraday(verbose=False).passed),
         ("v1.1 AlN 25,000-Hour RF Erosion", lambda: run_aln_erosion_audit(verbose=False).passed),
+        ("v1.2 2D Stix Plasma ICRH Beach", lambda: run_icrh_stix_2d(verbose=False).passed),
+        ("v1.2 2D Magnetic Nozzle Detachment", lambda: run_mhd_detachment_2d(verbose=False).passed),
         ("Pre-CDR WP-2 NIST Quench (1D/2D) & Buckling", lambda: run_quench_and_buckling(verbose=False).passed),
         ("Pre-CDR WP-4 2D/3D CHT He/AlN", lambda: run_cht_he_aln(verbose=False).passed),
         ("Pre-CDR WP-3 SPICE LLC & SiC ZVS PPU", lambda: run_spice_ppu(verbose=False).passed),
         ("v1.0 SOLOMON-T36-LAB 3 kW Testbed", lambda: run_lab_3kw_verification(verbose=False).passed),
+        ("v1.2 Lab 13.56 MHz Class-DE & L-Match", lambda: run_lab_electronics_verification(verbose=False).passed),
+        ("v1.2 Lab Diagnostics Reduction Pipeline", lambda: run_lab_diagnostics_verification(verbose=False)[0].passed),
         ("v1.0 Benchtop CAD Envelope (10 parts)", verify_lab_cad_envelope),
         ("v2.0 SOLOMON-II Conditional Fusion Study", lambda: run_solomon_ii_study(verbose=False).passed),
         ("Repo Integrity (Links, Style, Licenses)", lambda: run_repo_audit(repo_root=repo_root, verbose=False).passed),

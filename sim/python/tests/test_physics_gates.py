@@ -25,8 +25,12 @@ sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
+from diagnostics.lab_diagnostics_pipeline import run_lab_diagnostics_verification  # noqa: E402
 from em_icrh_faraday.solver_aln_erosion import run_aln_erosion_audit  # noqa: E402
 from em_icrh_faraday.solver_em_icrh import run_em_icrh_faraday  # noqa: E402
+from em_icrh_faraday.solver_icrh_stix import run_icrh_stix_2d  # noqa: E402
+from lab_electronics_spice import run_lab_electronics_verification  # noqa: E402
+from plasma_nozzle.solver_mhd_detachment import run_mhd_detachment_2d  # noqa: E402
 from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
 from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
 from solver_solomon_ii_fusion import run_solomon_ii_study  # noqa: E402
@@ -335,3 +339,45 @@ def test_v11_external_solver_decks_completeness():
         "0/si3n4_shroud/T",
     ):
         assert (of_dir / rel).exists(), f"Missing OpenFOAM file: {rel}"
+
+
+def test_v12_2d_magnetic_nozzle_detachment():
+    res = run_mhd_detachment_2d(verbose=False)
+    assert res.passed
+    assert res.turnback_fraction == 0.0
+    assert res.alfven_mach_exit > 2.5
+    assert res.detachment_inward_deg > 5.0
+    assert res.eta_divergence_2d >= 0.90
+    assert res.effective_isp_s >= 4400.0
+
+
+def test_v12_2d_stix_icrh_magnetic_beach():
+    res = run_icrh_stix_2d(verbose=False)
+    assert res.passed
+    assert res.r_plasma_stix_ohm >= 2.5
+    assert res.mode_selectivity >= 12.0
+    assert res.core_power_fraction_pct >= 70.0
+    assert res.eta_icrh_stix_pct >= 92.0
+    assert res.poynting_err_pct < 5.0
+
+
+def test_v12_lab_13p56mhz_class_de_and_lmatch():
+    res = run_lab_electronics_verification(verbose=False)
+    assert res.passed
+    assert res.class_de_zvs
+    assert res.class_de_v_ds_turnon_v < 5.0
+    assert res.class_de_efficiency_pct >= 95.0
+    assert all(p.within_bom_limits and p.vswr < 1.01 for p in res.points)
+    assert (REPO_ROOT / "sim" / "testbed" / "lab_13p56mhz_class_de.cir").exists()
+
+
+def test_v12_lab_diagnostics_sop_and_chart():
+    res, *_ = run_lab_diagnostics_verification(verbose=False)
+    assert res.passed
+    assert res.langmuir.te_err_pct < 3.0
+    assert res.langmuir.r2_fit > 0.99
+    assert res.bdot.max_beta >= 0.30
+    assert res.thrust.thrust_mn == pytest.approx(36.0, abs=1.5)
+    assert (REPO_ROOT / "docs" / "testbed" / "SOP_SOLOMON_LAB_3KW.md").exists()
+    chart = REPO_ROOT / "docs" / "assets" / "solomon_v12_plasma_and_lab.png"
+    assert chart.exists() and chart.stat().st_size > 50_000

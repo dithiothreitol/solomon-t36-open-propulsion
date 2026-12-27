@@ -15,6 +15,7 @@ boundaryField
     outer_insulated { type zeroGradient; }
     symmetry_left   { type symmetry; }
     symmetry_right  { type symmetry; }
+    front_back_insulated { type zeroGradient; }
     "si3n4_shroud_to_.*"
     {
         type            compressible::turbulentTemperatureCoupledBaffleMixed;

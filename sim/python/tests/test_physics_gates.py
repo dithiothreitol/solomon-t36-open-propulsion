@@ -1,6 +1,7 @@
 """Pytest suite verifying all six physics gates and parity with the locked baseline."""
 
 import csv
+import json
 import math
 import sys
 from pathlib import Path
@@ -21,6 +22,7 @@ from solomon_sim import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "cad"))
+sys.path.insert(0, str(REPO_ROOT / "cad" / "t200"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
@@ -39,9 +41,11 @@ from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # no
 from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
 from solver_solomon_ii_fusion import run_solomon_ii_study  # noqa: E402
 from solver_t200_buildable import run_t200_buildable_design  # noqa: E402
+from solver_t200_structural import run_t200_structural_design  # noqa: E402
 from spice_ppu.solver_spice_ppu import run_spice_ppu  # noqa: E402
 from testbed.verify_lab_cad import check_lab_interferences, verify_lab_cad_envelope  # noqa: E402
 from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
+from verify_t200_cad import check_t200_interferences, verify_t200_cad_envelope  # noqa: E402
 
 
 def test_stage1_plasma_and_bfield():
@@ -426,3 +430,103 @@ def test_v14_solomon_t200_trl_buildable_design():
     assert (REPO_ROOT / "docs" / "pl" / "SOLOMON_T200_TRL_DESIGN_PL.md").exists()
     chart = REPO_ROOT / "docs" / "assets" / "solomon_t200_buildable_design.png"
     assert chart.exists() and chart.stat().st_size > 50_000
+
+
+def test_v15_external_decks_and_notebook_integrity():
+    openems_src = (
+        REPO_ROOT / "sim" / "multiphysics" / "em_icrh_faraday" / "openems_icrh_faraday.py"
+    ).read_text(encoding="utf-8")
+    assert '["PMC", "PML_8", "PBC", "PBC", "PML_8", "PML_8"]' in openems_src
+    assert "ICRH_PhaseA_AgCu" in openems_src
+    assert "ICRH_PhaseB_AgCu" in openems_src
+
+    of_dir = REPO_ROOT / "sim" / "multiphysics" / "cht_he_aln" / "openfoam_case"
+    for rel in (
+        "0/helium_channel/k",
+        "0/helium_channel/omega",
+        "0/helium_channel/nut",
+        "0/helium_channel/alphat",
+        "0/helium_channel/p",
+        "system/fvSchemes.solid",
+        "system/fvSolution.solid",
+    ):
+        assert (of_dir / rel).exists(), f"Missing hardened OpenFOAM file: {rel}"
+    for rel in ("system/blockMeshDict", "0/aln_liner/T", "0/si3n4_shroud/T"):
+        assert "front_back_insulated" in (of_dir / rel).read_text(encoding="utf-8")
+
+    qb_dir = REPO_ROOT / "sim" / "multiphysics" / "quench_buckling"
+    assert "Stability Analysis = Logical True" in (qb_dir / "elmer_quench_buckling.sif").read_text(
+        encoding="utf-8"
+    )
+    assert (qb_dir / "rebco_turn.geo").exists()
+
+    lab_cir = (REPO_ROOT / "sim" / "testbed" / "lab_13p56mhz_class_de.cir").read_text(
+        encoding="utf-8"
+    )
+    assert "NBAL=1.5811" in lab_cir
+    llc_cir = (
+        REPO_ROOT / "sim" / "multiphysics" / "spice_ppu" / "llc_10kv_800v_50khz.cir"
+    ).read_text(encoding="utf-8")
+    assert "VBUS bus_p" not in llc_cir
+
+    nb_path = REPO_ROOT / "sim" / "python" / "notebooks" / "solomon_t36_verification.ipynb"
+    nb_data = json.loads(nb_path.read_text(encoding="utf-8"))
+    assert nb_data["nbformat"] == 4 and len(nb_data["cells"]) >= 6
+    nb_text = json.dumps(nb_data)
+    assert "v1.5" in nb_text and "run_t200_structural_design" in nb_text
+
+
+def test_v15_solomon_t200_structural_and_bom():
+    res = run_t200_structural_design(verbose=False)
+    assert res.passed
+    assert res.total_mass_kg == pytest.approx(300.0, abs=0.1)
+    assert res.com_offset_mm < 5.0
+    assert res.gimbal_min_sf_yield > 20.0
+    assert res.cryostat_launch_buckling_sf > 100.0
+    assert res.cryostat_1bar_collapse_sf > 5.0
+    assert res.g10_euler_buckling_sf > 5.0
+    assert res.g10_freq_lateral_hz > 60.0
+    assert res.g10_heat_leak_45k_w < 0.35
+    assert res.barrel_buckling_sf_nasa > 100.0
+    assert res.tie_rod_cold_sf_yield > 2.5
+    assert res.flange_seal_clamp_margin > 1.35
+    assert res.jacket_proof_sf > 15.0
+
+    bom_path = REPO_ROOT / "docs" / "t200" / "BOM_SOLOMON_T200_EM.csv"
+    assert bom_path.exists()
+    with bom_path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 22
+    total_mass = sum(float(r["Total_Mass_kg"]) for r in rows)
+    assert total_mass == pytest.approx(300.0, abs=0.1)
+
+
+def test_v15_solomon_t200_cad_exports_and_blueprints():
+    assert check_t200_interferences() == []
+    assert verify_t200_cad_envelope()
+
+    exports_dir = REPO_ROOT / "cad" / "t200" / "exports"
+    for fname in (
+        "solomon_t200_em_full.step",
+        "solomon_t200_em_cutaway.step",
+        "solomon_t200_em_full.stl",
+        "solomon_t200_em_cutaway.stl",
+    ):
+        fpath = exports_dir / fname
+        assert fpath.exists() and fpath.stat().st_size > 500_000
+
+    viewer = REPO_ROOT / "cad" / "t200" / "viewer_t200_3d.html"
+    assert viewer.exists() and viewer.stat().st_size > 200_000
+
+    assets_dir = REPO_ROOT / "docs" / "assets"
+    for png in (
+        "solomon_t200_em_3d_cutaway.png",
+        "t200_sheet1_assembly_cross_section.png",
+        "t200_sheet2_structural_details.png",
+    ):
+        fpath = assets_dir / png
+        assert fpath.exists() and fpath.stat().st_size > 80_000
+
+    assert (REPO_ROOT / "cad" / "t200" / "README.md").exists()
+    assert (REPO_ROOT / "docs" / "en" / "SOLOMON_T200_STRUCTURAL_DESIGN_EN.md").exists()
+    assert (REPO_ROOT / "docs" / "pl" / "SOLOMON_T200_STRUCTURAL_DESIGN_PL.md").exists()

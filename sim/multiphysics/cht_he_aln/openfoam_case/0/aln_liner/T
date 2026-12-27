@@ -22,6 +22,7 @@ boundaryField
     }
     symmetry_left   { type symmetry; }
     symmetry_right  { type symmetry; }
+    front_back_insulated { type zeroGradient; }
     "aln_liner_to_.*"
     {
         type            compressible::turbulentTemperatureCoupledBaffleMixed;

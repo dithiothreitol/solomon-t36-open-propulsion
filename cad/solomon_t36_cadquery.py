@@ -110,21 +110,38 @@ def build_solomon_t36_assembly(cutaway: bool = False) -> cq.Assembly:
     assert faraday is not None
     add_part("faraday_shield_24bars", faraday, (0.36, 0.38, 0.42, 1.0))
 
-    # 6. Rotating 2-phase orthogonal ICRH saddle antennas (z=1220..1780 mm, r=129..143 mm)
-    icrh_ant = make_tube(129.0, 143.0, 1220.0, 1244.0).union(
-        make_tube(129.0, 143.0, 1756.0, 1780.0)
+    # 6. Rotating 2-phase orthogonal ICRH saddle antennas (electrically isolated radial layers)
+    # Phase A (0/180 deg): r=129..135 mm, end rings z=1220..1234 and 1766..1780 mm
+    icrh_a = make_tube(129.0, 135.0, 1220.0, 1234.0).union(
+        make_tube(129.0, 135.0, 1766.0, 1780.0)
     )
-    for deg in (0.0, 90.0, 180.0, 270.0):
+    for deg in (0.0, 180.0):
         strap = (
             cq.Workplane("XY")
             .workplane(offset=1220.0)
             .transformed(rotate=(0.0, 0.0, deg))
-            .center(136.0, 0.0)
-            .rect(14.0, 28.0)
+            .center(132.0, 0.0)
+            .rect(6.0, 28.0)
             .extrude(560.0)
         )
-        icrh_ant = icrh_ant.union(strap)
-    add_part("icrh_2phase_antenna_ag_cu", icrh_ant, (0.88, 0.64, 0.40, 1.0))
+        icrh_a = icrh_a.union(strap)
+    add_part("icrh_phase_a_antenna_ag_cu", icrh_a, (0.88, 0.64, 0.40, 1.0))
+
+    # Phase B (90/270 deg): r=137..143 mm, axially offset end rings z=1238..1252 and 1748..1762 mm
+    icrh_b = make_tube(137.0, 143.0, 1238.0, 1252.0).union(
+        make_tube(137.0, 143.0, 1748.0, 1762.0)
+    )
+    for deg in (90.0, 270.0):
+        strap = (
+            cq.Workplane("XY")
+            .workplane(offset=1238.0)
+            .transformed(rotate=(0.0, 0.0, deg))
+            .center(140.0, 0.0)
+            .rect(6.0, 28.0)
+            .extrude(524.0)
+        )
+        icrh_b = icrh_b.union(strap)
+    add_part("icrh_phase_b_antenna_ag_cu", icrh_b, (0.76, 0.54, 0.34, 1.0))
 
     # 7. Four 600 A 40 K HTS REBCO superconducting solenoid coils (C1..C4)
     coil_specs = (

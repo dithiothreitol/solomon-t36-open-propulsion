@@ -5,11 +5,11 @@
 
 .param VDC=400 FRF=13.56Meg TPER={1/FRF} TON={0.36*TPER}
 .param CSHUNT=736p CSERIES=444p LANT=0.48u RANT=4.62
-.param LDE=1.25u CDE=141p COSS=85p
+.param LDE=1.25u CDE=141p COSS=85p NBAL=1.5811
 
 VBUS  vdc   0   {VDC}
 
-* Complementary 32% Duty-Cycle Gate Drives (Class-DE ZVS & ZVDS operation at 13.56 MHz)
+* Complementary 36% Duty-Cycle Gate Drives (10.3 ns dead-time, Class-DE ZVS at 13.56 MHz)
 VG1   g1    0   PULSE(0 15 0 2n 2n {TON} {TPER})
 VG2   g2    0   PULSE(0 15 {TPER/2} 2n 2n {TON} {TPER})
 
@@ -30,12 +30,12 @@ D4    0     vb  DBODY
 LRES  va    n1  {LDE}
 CRES  n1    n2  {CDE}
 
-* Ideal 1:1 Balun / 50 Ohm Coaxial Interface to L-Match Box (vb referenced to RF ground via balun)
-EBAL  rf_in 0   VALUE={V(n2,vb)}
-GBAL  n2    vb  VALUE={I(VSEN)}
+* 1:1.581 Impedance-Matching Balun (50 Ohm Coax -> 20.0 Ohm Class-DE Tank Load -> 3.06 kW @ 400 V)
+EBAL  rf_in 0   VALUE={NBAL*V(n2,vb)}
+GBAL  n2    vb  VALUE={NBAL*I(VSEN)}
 VSEN  rf_in m1  0
 
-* Vacuum Variable Capacitor L-Match Box (C_shunt = 470 pF fixed pad + 266 pF var; C_series = 447 pF var)
+* Vacuum Variable Capacitor L-Match Box (C_shunt = 470 pF fixed pad + 266 pF var; C_series = 444 pF var)
 CSH   m1    0   {CSHUNT}
 CSER  m1    m2  {CSERIES}
 

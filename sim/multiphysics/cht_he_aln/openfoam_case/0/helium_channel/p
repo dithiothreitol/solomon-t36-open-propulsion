@@ -1,0 +1,19 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/helium_channel";
+    object      p;
+}
+
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 2.5e6;
+
+boundaryField
+{
+    inlet           { type calculated; value uniform 2.5e6; }
+    outlet          { type calculated; value uniform 2.5e6; }
+    symmetry_left   { type symmetry; }
+    "helium_channel_to_.*" { type calculated; value uniform 2.5e6; }
+}

@@ -4,8 +4,7 @@
 .param VIN=10000 FSW=50k TPER={1/FSW} TDEAD=400n
 .param LR=284.7u CR=35.6n LM=1.99m RTANK=1.6 NTR=12.5 RLOAD=1.766
 
-* 10 kV DC Ship Bus and Primary Full-Bridge Square-Wave Excitation
-VBUS  bus_p  0  {VIN}
+* Primary Full-Bridge Square-Wave Excitation (derived from 10 kV DC Ship Bus)
 VDRV  pri_a  0  PULSE({-VIN} {VIN} 0 40n 40n {TPER/2-40n} {TPER})
 
 * Primary Resonant LLC Tank (Q = 0.40, f_r = 50 kHz, L_m/L_r = 7.0)

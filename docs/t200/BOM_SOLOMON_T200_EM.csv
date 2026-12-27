@@ -1,0 +1,23 @@
+Item,Subsystem,Assembly_Part,Material,Specification,Qty,Unit_Mass_kg,Total_Mass_kg,Manufacturing_Process,TRL_Heritage
+1,Propellant Feed,Cryogenic Argon Inlet & Helical Vaporizer,316L / OFHC Cu,"12 mm OD VCR cryogenic feed + 1.5 kW helical argon vaporizer",1,4.8,4.8,Orbital TIG + Vacuum Braze,TRL 7
+2,Propellant Feed,Upstream Swirl Injector Manifold,Ti-6Al-4V Gr5,"144 mm OD housing with 8x tangential choked swirl orifices",1,4.5,4.5,5-Axis CNC + Micro-EDM,TRL 7
+3,Plasma Chamber,Refractory Upstream Back-Plate,W-25Re,"136 mm OD x 4 mm plasma-facing thermal shield disc",1,2.2,2.2,Powder Metallurgy + EDM,TRL 7
+4,Plasma Chamber,Sintered AlN Discharge Liner (Conical),AlN (k=120 W/mK),"4 mm wall stepped bore (136 mm Hel / 88 mm Choke / 156 mm ICRH)",1,8.2,8.2,Iso-Pressed + Diamond Grind,TRL 6-7
+5,Thermal Control,Bonded Si3N4 0.8 MPa Cooling Jacket & Plenums,Si3N4 + Mo AMB,"Active-metal-brazed (Ag-Cu-Ti) cooling sleeve + Ti-6Al-4V plenums",1,11.3,11.3,Vacuum AMB (880 C) + CNC,TRL 6-7
+6,RF System,1.36 MHz Helicon Nagoya-III Saddle Antenna,Ag-Cu-Cr-Zr,"168 mm mean dia x 130 mm hollow coolant-cooled RF saddle",1,2.8,2.8,CNC Bending + Ag Plating,TRL 6
+7,RF System,24-Bar Floating Faraday Shield & AlN Rings,Mo/W + AlN,"24x 11 mm axial bars at R=90 mm on 2x slotted AlN insulator rings",1,3.4,3.4,Wire-EDM + Ceramic Grind,TRL 6
+8,RF System,Isolated 2-Phase Quadrature ICRH Antennas,Ag-Cu-Cr-Zr,"Phase A (R=95.5 mm) & Phase B (R=101.5 mm) isolated saddles + 2x feedthroughs",1,4.8,4.8,5-Axis CNC + Vacuum Braze,TRL 5-6
+9,HTS Magnet,Coil M1 Helicon Winding + 45 K Bobbin,2G REBCO + Ti-6Al-4V,"230 turns 12 mm REBCO + 150 um Cu (350 A) on flanged Ti bobbin",1,9.8,9.8,Dry/Epoxy Pancake Wind + CNC,TRL 7-8
+10,HTS Magnet,Coil M2 Choke Winding + 45 K Bobbin,2G REBCO + Ti-6Al-4V,"2200 turns 12 mm REBCO + 150 um Cu (3.06 T) on flanged Ti bobbin",1,54.6,54.6,Pancake Wind + VPI + CNC,TRL 7-8
+11,HTS Magnet,Coil M3 ICRH Beach Winding + 45 K Bobbin,2G REBCO + Ti-6Al-4V,"1280 turns 12 mm REBCO + 150 um Cu (1.63 T) on flanged Ti bobbin",1,39.2,39.2,Pancake Wind + VPI + CNC,TRL 7-8
+12,HTS Magnet,Coil M4 Nozzle Winding + 45 K Bobbin,2G REBCO + Ti-6Al-4V,"240 turns 12 mm REBCO + 150 um Cu on flanged Ti bobbin",1,12.6,12.6,Pancake Wind + VPI + CNC,TRL 7-8
+13,HTS Structure,Inter-Coil Compression Barrels & Spacers,Ti-6Al-4V Gr5,"8 mm M2-M3 barrel (69.2 kN Lorentz, SP-8007 SF>50) + M1/M4 spacers",1,7.6,7.6,CNC Turning,TRL 8
+14,HTS Structure,Axial Cold-Mass Clamping Tie-Rods,A286 CRES,"12x M10 A286 tie-rods + Belleville cryogenic preload washers",12,0.35,4.2,Flight Fastener COTS,TRL 9
+15,Cryostat,140 K Thermal Radiation Shield & MLI,Al-6061-T6 + MLI,"496 mm ID x 3 mm shield with 30-layer aluminized Mylar MLI",1,6.5,6.5,Sheet Roll + Spot Weld,TRL 9
+16,Cryostat,Tangential V-Truss Cryogenic Suspension Struts,G10-FR4 + Ti Ends,"6x OD 28/23 mm x 240 mm struts (f_lat>70 Hz, Euler SF>6, Q_45K=0.26 W)",6,0.50,3.0,Filament Wind + Bonded Clevis,TRL 8-9
+17,Cryostat,Stepped Warm Bore + 0.5 mm Ag/Cu Eddy Liner,Ti-6Al-4V + Ag-Cu,"Conically stepped 4 mm vacuum bore + ICRH Ag-OFHC RF liner",1,14.5,14.5,CNC Spin/Turn + EB Weld,TRL 7-8
+18,Cryostat,Outer Vacuum Shell & 24-Bolt End Flanges,Ti-6Al-4V + A286,"590 mm OD x 5 mm shell + front/rear flanges + 48x M10 A286 + Helicoflex",1,38.5,38.5,Roll + EB Weld + 5-Axis CNC,TRL 8-9
+19,Primary Structure,4-Point Gimbal Trunnion Ring & Gussets,Ti-6Al-4V Gr5,"Centered at z_CoM (635 mm); 4x 22 mm gimbal pins (8.4g/4.0g SF>30)",1,11.5,11.5,5-Axis Billet CNC,TRL 8-9
+20,Cryogenics,Pulse-Tube Cryocoolers (2 Active + 1 Spare),Air Liquide LPTC-NG,"4.5 W @ 45 K each (9.0 W active vs 4.0 W load) + OFHC thermal straps",3,7.5,22.5,Flight Qualified COTS,TRL 9
+21,Power Electronics,Direct 600 V SEB-Safe SiC Class-DE PPU Pod,1700 V SiC + Al-SiC,"N+2 modular RF inverters (35.3% V_DS derating, 93.5% eff) + cold plate",1,33.5,33.5,Flight Hybrid Assembly,TRL 6
+22,Protection & I&C,Quench Dump Feedthrough, Coriolis & Sensors,Ti-6Al-4V / COTS,"Center-tap 2.0 Ohm dump relay (+/-350 V), Coriolis meter, Cernox RTDs",1,0.0,0.0,Included in Subsystems 1 & 21,TRL 8

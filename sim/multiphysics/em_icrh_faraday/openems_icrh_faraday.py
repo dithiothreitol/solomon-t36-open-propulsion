@@ -36,7 +36,8 @@ def build_and_run_openems(phase: str = "A", sim_dir: Path | None = None) -> None
     fc = 0.25e6
     fdtd = openEMS.openEMS(NrTS=80000, EndCriteria=1.0e-4)
     fdtd.SetGaussExcite(f0, fc)
-    fdtd.SetBoundaryCond(["PML_8", "PML_8", "PML_8", "PML_8", "PML_8", "PML_8"])
+    # Cylindrical coordinate boundary conditions: (r_min=PMC, r_max=PML, a_min/a_max=PBC, z_min/z_max=PML)
+    fdtd.SetBoundaryCond(["PMC", "PML_8", "PBC", "PBC", "PML_8", "PML_8"])
 
     csx = CSXCAD.ContinuousStructure()
     fdtd.SetCSX(csx)
@@ -70,37 +71,49 @@ def build_and_run_openems(phase: str = "A", sim_dir: Path | None = None) -> None
     bore.AddCylindricalShell([0, 0, 1170], [0, 0, 1920], 215.0, 0.5)
 
     # 2-phase orthogonal ICRH saddle straps split at z = 1490..1510 mm for active lumped ports
-    cu = csx.AddMetal("ICRH_AgCu_Straps")
+    # Electrically isolated phases: Phase A (0/180 deg) on inner layer r=129..135 mm with end rings
+    # at z=1220..1234 and 1766..1780 mm; Phase B (90/270 deg) on outer layer r=137..143 mm with
+    # axially offset end rings at z=1238..1252 and 1748..1762 mm (zero inter-phase short-circuit).
+    cu_a = csx.AddMetal("ICRH_PhaseA_AgCu")
+    cu_b = csx.AddMetal("ICRH_PhaseB_AgCu")
     half_s = 0.5 * (28.0 / 136.0)
-    for deg in (0.0, 90.0, 180.0, 270.0):
+    for deg in (0.0, 180.0):
         th = math.radians(deg)
-        cu.AddBox([129.0, th - half_s, 1220.0], [143.0, th + half_s, 1490.0])
-        cu.AddBox([129.0, th - half_s, 1510.0], [143.0, th + half_s, 1780.0])
-    # End rings connecting opposing phase straps (z=1220..1240 and z=1760..1780 mm)
-    cu.AddCylindricalShell([0, 0, 1220], [0, 0, 1240], 136.0, 14.0)
-    cu.AddCylindricalShell([0, 0, 1760], [0, 0, 1780], 136.0, 14.0)
+        cu_a.AddBox([129.0, th - half_s, 1220.0], [135.0, th + half_s, 1490.0])
+        cu_a.AddBox([129.0, th - half_s, 1510.0], [135.0, th + half_s, 1780.0])
+    cu_a.AddCylindricalShell([0, 0, 1220], [0, 0, 1234], 132.0, 6.0)
+    cu_a.AddCylindricalShell([0, 0, 1766], [0, 0, 1780], 132.0, 6.0)
 
-    # Active 50-Ohm lumped feed ports along z at r = 136 mm (opposing polarities per phase)
+    for deg in (90.0, 270.0):
+        th = math.radians(deg)
+        cu_b.AddBox([137.0, th - half_s, 1238.0], [143.0, th + half_s, 1490.0])
+        cu_b.AddBox([137.0, th - half_s, 1510.0], [143.0, th + half_s, 1762.0])
+    cu_b.AddCylindricalShell([0, 0, 1238], [0, 0, 1252], 140.0, 6.0)
+    cu_b.AddCylindricalShell([0, 0, 1748], [0, 0, 1762], 140.0, 6.0)
+
+    # Active 50-Ohm lumped feed ports along z (opposing polarities per phase, matched to radial layer)
     active_ports = [(1, 0.0, 1.0), (2, 180.0, -1.0)] if phase == "A" else [(3, 90.0, 1.0), (4, 270.0, -1.0)]
     passive_ports = [(3, 90.0), (4, 270.0)] if phase == "A" else [(1, 0.0), (2, 180.0)]
 
     for port_nr, deg, weight in active_ports:
         th = math.radians(deg)
+        r_lo, r_hi = (129.0, 135.0) if deg in (0.0, 180.0) else (137.0, 143.0)
         fdtd.AddLumpedPort(
             port_nr,
             50.0,
-            [129.0, th - half_s, 1490.0],
-            [143.0, th + half_s, 1510.0],
+            [r_lo, th - half_s, 1490.0],
+            [r_hi, th + half_s, 1510.0],
             "z",
             excite=weight,
         )
     for port_nr, deg in passive_ports:
         th = math.radians(deg)
+        r_lo, r_hi = (129.0, 135.0) if deg in (0.0, 180.0) else (137.0, 143.0)
         fdtd.AddLumpedPort(
             port_nr,
             50.0,
-            [129.0, th - half_s, 1490.0],
-            [143.0, th + half_s, 1510.0],
+            [r_lo, th - half_s, 1490.0],
+            [r_hi, th + half_s, 1510.0],
             "z",
             excite=0.0,
         )

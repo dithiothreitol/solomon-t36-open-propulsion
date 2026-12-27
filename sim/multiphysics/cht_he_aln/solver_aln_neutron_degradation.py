@@ -48,7 +48,10 @@ T_ALN_SUBLIM_K = 1550.0
 
 # Subsystem fast-neutron (E > 0.1 MeV) radiation qualification limits [n/m^2]
 LIMIT_SIC_PPU_NM2 = 1.0e17  # 1e13 n/cm^2 conservative SiC MOSFET displacement onset
-LIMIT_REBCO_COIL_NM2 = 1.0e21  # 1e17 n/cm^2 REBCO Jc degradation onset (40 K)
+# Kapton-insulated REBCO coil conservative limit (1e21 n/m^2 = 1e17 n/cm^2 ~ 10 MGy organic insulation);
+# bare/non-insulated REBCO Jc retention threshold is higher (~3.0e22 n/m^2 per SPARC / solver_solomon_ii_fusion.py)
+LIMIT_REBCO_COIL_NM2 = 1.0e21
+LIMIT_REBCO_BARE_JC_NM2 = 3.0e22
 LIMIT_ALN_STRUCT_NM2 = 1.0e25  # ~1 dpa macroscopic swelling / microcracking threshold
 
 

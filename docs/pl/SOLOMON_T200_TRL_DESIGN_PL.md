@@ -68,7 +68,7 @@ Cztery szeregowe cewki nawinięte pojedynczą komercyjną taśmą `12 mm` 2G HTS
 | Architektura misji | Źródło zasilania (TRL 6 do 9) | Klaster silników | Masa sucha [t] | Dostarczony ładunek [t] | Ciekły Ar [t] | Masa startowa [t] | Czas transferu | Rezerwa Ar |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Opcja A (2027 do 2030): Holownik księżycowy SEP** (`LEO/GTO -> Lunar NRHO`, `dV = 5,5 km/s`) | `400 kWe` panele `ROSA` (`150 W/kg`, TRL 8 do 9) + radiatory `Ti-H2O` + Creare `90 K` ZBO | `2x T200-EM` (`11,3 N` @ `4800 s`) | `5,2 t` | **`20,0 t`** | `6,5 t` | `31,7 t` | **`169 dni`** | `+3,00 t` |
-| **Opcja B (2032 do 2036): Ciężki transport marsjański NEP** (`Ziemia HEEO -> Mars 1-Sol HEMO`, rendez-vous `DOP853`) | Reaktor `4,50 MWth` HALEU + **nadstop Haynes 230 `1180 K` He-Xe Brayton** (`1,32 MWe` netto, `29,4%`, radiatory `508 m^2` w `521 K`) | `5 aktywnych + 1 zapas` (`28,1 N` @ `4800 s`) | `24,5 t` | **`45,0 t`** | `30,0 t` | `99,5 t` | **`332 dni`** | `+11,35 t` |
+| **Opcja B (2032 do 2036): Ciężki transport marsjański NEP** (`Ziemia HEEO -> Mars 1-Sol HEMO`, rendez-vous `DOP853`) | Reaktor `4,50 MWth` HALEU + **nadstop Haynes 230 `1180 K` He-Xe Brayton** (`1,32 MWe` netto, `29,4%`, dwusekcyjny radiator `508 m^2`: gorąca sekcja `680 -> 520 K` `Inconel-K` + chłodna `520 -> 465 K` `Ti-H2O`) | `5 aktywnych + 1 zapas` (`28,1 N` @ `4800 s`) | `24,5 t` | **`45,0 t`** | `30,0 t` | `99,5 t` | **`332 dni`** | `+11,35 t` |
 
 ## 5. Realistyczna mapa wdrożenia sprzętowego (2026 do 2032)
 

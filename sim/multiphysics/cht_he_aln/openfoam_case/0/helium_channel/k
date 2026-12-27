@@ -1,0 +1,20 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0/helium_channel";
+    object      k;
+}
+
+// 5% turbulent intensity at U = 59.8 m/s -> k = 1.5 * (0.05 * 59.8)^2 = 13.4 m^2/s^2
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 13.4;
+
+boundaryField
+{
+    inlet           { type fixedValue; value uniform 13.4; }
+    outlet          { type zeroGradient; }
+    symmetry_left   { type symmetry; }
+    "helium_channel_to_.*" { type kqRWallFunction; value uniform 13.4; }
+}

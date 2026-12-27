@@ -30,6 +30,7 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
     repo_root = find_repo_root()
     for sub in (
         repo_root / "cad",
+        repo_root / "cad" / "t200",
         repo_root / "sim" / "multiphysics",
         repo_root / "sim" / "testbed",
         repo_root / "sim" / "future_v2",
@@ -53,9 +54,11 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
     from solver_lab_3kw import run_lab_3kw_verification
     from solver_solomon_ii_fusion import run_solomon_ii_study
     from solver_t200_buildable import run_t200_buildable_design
+    from solver_t200_structural import run_t200_structural_design
     from spice_ppu.solver_spice_ppu import run_spice_ppu
     from testbed.verify_lab_cad import verify_lab_cad_envelope
     from verify_cad_geometry import verify_cad_envelope
+    from verify_t200_cad import verify_t200_cad_envelope
 
     return [
         ("CAD Flight Envelope (26 parts)", verify_cad_envelope),
@@ -76,6 +79,8 @@ def _run_extended_gates() -> list[tuple[str, Callable[[], bool]]]:
         ("v1.3 VX-200 & Helicon Literature V&V", lambda: run_vv_literature_benchmark(verbose=False).passed),
         ("v1.3 NEP 25,000-Hour AlN Neutron Audit", lambda: run_aln_neutron_audit(verbose=False).passed),
         ("v1.4 SOLOMON-T200-EM 200 kWe TRL Design", lambda: run_t200_buildable_design(verbose=False).passed),
+        ("v1.5 SOLOMON-T200-EM Structural Mechanics", lambda: run_t200_structural_design(verbose=False).passed),
+        ("v1.5 SOLOMON-T200-EM CAD Envelope (39 zones)", verify_t200_cad_envelope),
         ("v2.0 SOLOMON-II Conditional Fusion Study", lambda: run_solomon_ii_study(verbose=False).passed),
         ("Repo Integrity (Links, Style, Licenses)", lambda: run_repo_audit(repo_root=repo_root, verbose=False).passed),
     ]

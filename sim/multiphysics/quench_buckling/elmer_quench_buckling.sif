@@ -37,12 +37,13 @@ Solver 1
   Calculate Stresses = True
   Calculate Principal = True
   Calculate Pangle = False
-  Eigen Analysis = True
+  Stability Analysis = Logical True
+  Eigen Analysis = Logical True
   Eigen System Values = 6
   Eigen System Select = Smallest magnitude
   Linear System Solver = Direct
   Linear System Direct Method = MUMPS
-  Geometric Stiffness = True
+  Geometric Stiffness = Logical True
 End
 
 Equation 1

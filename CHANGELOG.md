@@ -2,6 +2,21 @@
 
 All notable engineering releases and verification milestones for `SOLOMON-T36 Open Propulsion` are documented in this file.
 
+## [1.5.0] - 2026-12-27
+
+### Added
+- **Full Structural and Mechanical Engineering Solver for `SOLOMON-T200-EM` (`sim/trl_flight_200kw/solver_t200_structural.py`):** Verifies complete mechanical closure under NASA GEVS launch loads (`8.4 g` axial, `4.0 g` lateral), 1-bar ground vacuum testing, `300 K -> 45 K` differential thermal contraction, `69.2 kN` inter-coil Lorentz compression, and `0.8 MPa` cooling pressure (`1.2 MPa` proof): bottom-up `300.0 kg` mass (`128.0 kg` 45 K cold mass), `z_CoM = 634.1 mm` within `0.9 mm` of the 4-point Ti-6Al-4V gimbal plane (`z = 635.0 mm`, `SF_yield = 31.5x`), `OD 590 mm x 5 mm` Ti-6Al-4V cryostat (`NASA SP-8007 SF = 212.9x`, 1-bar collapse `SF = 9.2x`), 6-strut tangential V-truss `G10-FR4` cryo suspension (`OD 28/23 mm`, `42 deg`, `Euler SF = 6.4x`, `f_lat = 73.0 Hz > 55 Hz`, `Q_45K = 0.26 W`), `8 mm` Ti-6Al-4V Lorentz barrel (`SP-8007 SF = 338x`), `12x M10 A286` cryo tie-rods (`SF = 2.76x`), `24x M10` Helicoflex vacuum flanges (`SF = 2.00x`, seal clamp `1.43x`), and `0.8 MPa` Si3N4 jacket (`SF_proof = 17.6x`).
+- **Detailed Multi-Part 3D B-Rep CAD, WebGL Viewer, BOM, and 2-Sheet ISO Blueprints (`cad/t200/`):** Added 39-zone zero-interference envelope verifier (`cad/t200/verify_t200_cad.py`), multi-part CadQuery B-Rep generator (`cad/t200/solomon_t200_cadquery.py`), full and quarter-cutaway `STEP AP214` / `STL` exports (`cad/t200/exports/`), offline interactive WebGL 3D cutaway viewer (`cad/t200/viewer_t200_3d.html`), direct B-Rep 3D cutaway render (`docs/assets/solomon_t200_em_3d_cutaway.png`), 2-sheet orthographic ISO structural drawings (`docs/assets/t200_sheet1_assembly_cross_section.png`, `docs/assets/t200_sheet2_structural_details.png`), 22-item manufacturing BOM (`docs/t200/BOM_SOLOMON_T200_EM.csv`, `300.0 kg`), and bilingual structural design reports (`docs/en/SOLOMON_T200_STRUCTURAL_DESIGN_EN.md`, `docs/pl/SOLOMON_T200_STRUCTURAL_DESIGN_PL.md`).
+- **Expanded CI Coverage:** Extended `solomon-verify --all` to 28 gates, `pytest` CI to 32 automated gates (including external solver deck syntax checks and notebook JSON integrity), and updated `sim/python/notebooks/solomon_t36_verification.ipynb` to v1.5.
+
+### Fixed
+- **External Multiphysics Solver Decks (Audit Hardening):**
+  - `openems_icrh_faraday.py` and `cad/solomon_t36_cadquery.py`: Electrically isolated ICRH Phase A and Phase B radial/axial end rings (`2 mm` gap) to prevent quadrature shorting, and corrected cylindrical openEMS boundary conditions to `["PMC", "PML_8", "PBC", "PBC", "PML_8", "PML_8"]`.
+  - `openfoam_case/`: Added missing `0/helium_channel/{k,omega,nut,alphat,p}` turbulence/pressure fields, `front_back_insulated` axial patches in `blockMeshDict` and solid `0/*/T` files, and dedicated `system/fvSchemes.solid` / `system/fvSolution.solid` configs in `Allrun`.
+  - `elmer_quench_buckling.sif` & `rebco_turn.geo`: Added `Stability Analysis = Logical True` so Elmer executes linear eigenvalue buckling rather than modal vibration, and supplied the missing `rebco_turn.geo` mesh script for `elmer_quench_transient.sif`.
+  - `lab_13p56mhz_class_de.cir` & `llc_10kv_800v_50khz.cir`: Corrected Class-DE balun turns ratio to `NBAL = 1.5811` (`50 Ohm -> 20.0 Ohm`, delivering `3.06 kW` at `400 V`), updated duty/capacitor comments (`36%`, `444 pF`), removed floating node `VBUS bus_p` from the LLC netlist, and added the `470 pF 15 kV` fixed ceramic shunt pad to `BOM_SOLOMON_LAB_3KW.csv`.
+  - Clarified Kapton-insulated (`1e21 n/m^2`) vs bare REBCO (`3e22 n/m^2`) neutron limits in `solver_aln_neutron_degradation.py`, documented NASA/ESA SEB `6 to 8x` series `3.3 kV` SiC implications on the `10 kV` baseline in `MODEL_FIDELITY_AND_VALIDATION`, and split the `1180 K` Haynes-230 NEP Brayton radiator into a two-zone `680 -> 520 K` Inconel-K + `520 -> 465 K` Ti-H2O design in `SOLOMON_T200_TRL_DESIGN`.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added

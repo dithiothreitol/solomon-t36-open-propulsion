@@ -3,7 +3,7 @@ Item,Subsystem,Part Description,Specification,Qty,Unit,Est_Unit_USD,Est_Total_US
 2,Plasma Chamber,OFHC Copper Rear Back-Plate & Swirl Injector,60 mm OD x 16 mm water-cooled Cu disc + 4 tangential 0.6 mm orifices,1,ea,380,380,CNC Machine Shop
 3,Vacuum Interface,ISO-K 250 / DN250 Blank Port Flange,316L stainless steel with Swagelok 1/4 in VCR & RF/water feedthroughs,1,ea,620,620,Lesker / Pfeiffer / MDC
 4,RF Antenna,13.56 MHz Nagoya-III Helicon Saddle Antenna,"Ag-plated 4 mm x 12 mm OFHC Cu strap (120 mm length, 74 mm mean dia)",1,ea,320,320,In-House Brazed / CNC
-5,RF Matching,High-Voltage Vacuum Variable Capacitors,2x 15-500 pF 15 kV / 80 A RMS (Jennings / Comet) for L-match box,2,ea,1150,2300,Surplus / RF Distributors
+5,RF Matching,High-Voltage L-Match Capacitor Kit,"2x 15-500 pF 15 kV / 80 A RMS vacuum var caps (Jennings / Comet) + 1x 470 pF 15 kV fixed ceramic shunt pad",2,ea,1150,2300,Surplus / RF Distributors
 6,RF Power,3 kW 13.56 MHz SiC Class-DE RF Generator,400 V DC bus + 650V/1200V SiC MOSFET full-bridge + directional coupler,1,set,4200,4200,Custom PCB / Commercial Lab RF
 7,Magnets,Enamel OFHC Magnet Wire (Coils L1-L3),"10 AWG (6.0 mm2) Class-H 200 C enameled copper (~270 m, 14.5 kg)",18,kg,35,630,Industrial Magnet Wire
 8,Magnets,G10-FR4 Bobbin Sleeve & Water Cooling Plates,82 mm ID x 88 mm OD sleeve + copper pancake water chill plates,1,set,750,750,CNC / Waterjet

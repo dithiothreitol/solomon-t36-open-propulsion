@@ -72,7 +72,7 @@ Because `SOLOMON-T200-EM` is a self-contained `200 kWe` modular building block o
 | Mission Architecture | Power Source (TRL 6 to 9) | Thruster Cluster | Ship Dry Mass [t] | Delivered Payload [t] | Loaded Liquid Ar [t] | Initial Mass [t] | Verified Transfer Time | Unused Ar Reserve |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Option A (2027 to 2030): Cislunar SEP Cargo Tug** (`LEO/GTO -> Lunar NRHO`, `dV = 5.5 km/s`) | `400 kWe` `ROSA` solar (`150 W/kg`, TRL 8 to 9) + `Ti-H2O` radiators + Creare `90 K` ZBO | `2x T200-EM` (`11.3 N` @ `4800 s`) | `5.2 t` | **`20.0 t`** | `6.5 t` | `31.7 t` | **`169 days`** | `+3.00 t` |
-| **Option B (2032 to 2036): Mars NEP Heavy Cargo** (`Earth HEEO -> Mars 1-Sol HEMO`, `DOP853` rendezvous) | `4.50 MWth` HALEU + **TRL 6 to 7 Haynes 230 `1180 K` He-Xe Brayton** (`1.32 MWe` net, `29.4%`, `508 m^2` rad @ `521 K`) | `5 active + 1 spare` (`28.1 N` @ `4800 s`) | `24.5 t` | **`45.0 t`** | `30.0 t` | `99.5 t` | **`332 days`** | `+11.35 t` |
+| **Option B (2032 to 2036): Mars NEP Heavy Cargo** (`Earth HEEO -> Mars 1-Sol HEMO`, `DOP853` rendezvous) | `4.50 MWth` HALEU + **TRL 6 to 7 Haynes 230 `1180 K` He-Xe Brayton** (`1.32 MWe` net, `29.4%`, two-zone `508 m^2` radiator: `680 -> 520 K` alkali-metal `Inconel-K` + `520 -> 465 K` `Ti-H2O`) | `5 active + 1 spare` (`28.1 N` @ `4800 s`) | `24.5 t` | **`45.0 t`** | `30.0 t` | `99.5 t` | **`332 days`** | `+11.35 t` |
 
 ## 5. Phased Hardware Realization Roadmap (2026 to 2032)
 

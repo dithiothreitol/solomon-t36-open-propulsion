@@ -232,19 +232,21 @@ def build_solomon_t200_assembly(
     add_part("a286_axial_tie_rods_12x", "45 K HTS Magnet", tie_rods, (0.78, 0.80, 0.84))
 
     # 8. 6x Angled G10-FR4 Cryogenic Suspension Struts (OD 28 / ID 23 mm, V-truss)
+    # Seat flush against inner cryostat wall (R_in = 290 mm) with zero protrusion outside vacuum shell
     struts_all = None
     for k in range(3):
         ang_base = math.radians(k * 120.0 + 30.0)
         ang_up = ang_base + math.radians(28.0)
         ang_dn = ang_base - math.radians(28.0)
         p_cold = (197.0 * math.cos(ang_base), 197.0 * math.sin(ang_base), 685.0)
-        p_warm_up = (288.0 * math.cos(ang_up), 288.0 * math.sin(ang_up), 515.0)
-        p_warm_dn = (288.0 * math.cos(ang_dn), 288.0 * math.sin(ang_dn), 855.0)
+        p_warm_up = (283.0 * math.cos(ang_up), 283.0 * math.sin(ang_up), 515.0)
+        p_warm_dn = (283.0 * math.cos(ang_dn), 283.0 * math.sin(ang_dn), 855.0)
         s1 = make_strut_cylinder(p_cold, p_warm_up, 14.0, 11.5)
         s2 = make_strut_cylinder(p_cold, p_warm_dn, 14.0, 11.5)
         pair = s1.union(s2)
         struts_all = pair if struts_all is None else struts_all.union(pair)
     assert struts_all is not None
+    struts_all = struts_all.intersect(make_tube(190.0, 289.8, 450.0, 920.0))
     add_part("g10_cryo_suspension_struts_6x", "Cryostat & Shield", struts_all, (0.28, 0.68, 0.36))
 
     # 9. Stepped 300/380 K Vacuum Warm Bore (+ 0.5 mm Ag-Cu RF Shield) & 140 K Radiation Shield
@@ -340,29 +342,72 @@ def export_interactive_viewer(
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>SOLOMON-T200-EM Interactive 3D CAD Viewer (200 kWe)</title>
+<meta name="description" content="Interactive 270-degree B-Rep 3D cutaway of SOLOMON-T200-EM (200 kWe TRL 5-9 electrodeless argon magnetoplasma thruster). Open-source CERN-OHL-P v2 CAD.">
+<meta property="og:title" content="SOLOMON-T200-EM: Interactive 3D CAD Cutaway (200 kWe Argon Plasma Thruster)">
+<meta property="og:description" content="Explore the 39-zone B-Rep 3D CAD assembly in your browser: 45 K HTS REBCO coils, 24-bar Mo/W Faraday shield, isolated 2-phase ICRH, and 6-strut G10 suspension.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dithiothreitol.github.io/solomon-t36-open-propulsion/">
+<meta property="og:image" content="https://dithiothreitol.github.io/solomon-t36-open-propulsion/social_preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SOLOMON-T200-EM Interactive 3D CAD Cutaway (200 kWe)">
+<meta name="twitter:description" content="Open-source 3D B-Rep CAD viewer for a TRL 5-9 flight-buildable 200 kWe electrodeless argon magnetoplasma thruster.">
+<meta name="twitter:image" content="https://dithiothreitol.github.io/solomon-t36-open-propulsion/social_preview.png">
 <style>
-  html, body {{ margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b1220; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }}
-  #ui {{ position: fixed; top: 14px; left: 14px; z-index: 10; background: rgba(15, 23, 42, 0.90); border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; width: 280px; backdrop-filter: blur(6px); }}
-  h1 {{ margin: 0 0 4px 0; font-size: 15px; color: #f8fafc; }}
-  p {{ margin: 0 0 10px 0; font-size: 12px; color: #94a3b8; line-height: 1.4; }}
-  label {{ display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 5px 0; cursor: pointer; }}
-  .hint {{ margin-top: 10px; padding-top: 8px; border-top: 1px solid #1e293b; font-size: 11.5px; color: #cbd5e1; }}
-  canvas {{ display: block; width: 100vw; height: 100vh; }}
+  html, body {{ margin: 0; padding: 0; height: 100%; overflow: hidden; background: radial-gradient(circle at 55% 45%, #16233d 0%, #090f1d 100%); color: #e2e8f0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+  #ui {{ position: fixed; top: 14px; left: 14px; z-index: 10; background: rgba(15, 23, 42, 0.90); border: 1px solid #334155; border-radius: 12px; padding: 14px 16px; width: 286px; max-width: calc(100vw - 28px); backdrop-filter: blur(8px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }}
+  .head-row {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }}
+  h1 {{ margin: 0 0 3px 0; font-size: 15px; color: #f8fafc; letter-spacing: 0.2px; }}
+  .badge {{ font-size: 10.5px; font-weight: 600; background: #0ea5e9; color: #082f49; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }}
+  p {{ margin: 0 0 10px 0; font-size: 12px; color: #94a3b8; line-height: 1.45; }}
+  label {{ display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 5px 0; cursor: pointer; user-select: none; }}
+  .controls {{ display: flex; gap: 6px; margin-top: 10px; }}
+  button {{ flex: 1; background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 7px; padding: 6px 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background 0.15s; }}
+  button:hover {{ background: #334155; }}
+  button.active {{ background: #0284c7; border-color: #38bdf8; color: #ffffff; }}
+  .links {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; }}
+  .links a {{ text-align: center; text-decoration: none; font-size: 11.5px; font-weight: 600; color: #bae6fd; background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 7px; padding: 5px 6px; transition: background 0.15s; }}
+  .links a:hover {{ background: rgba(14, 165, 233, 0.25); color: #ffffff; }}
+  .hint {{ margin-top: 9px; font-size: 11px; color: #94a3b8; text-align: center; }}
+  #toggle-ui {{ display: none; position: fixed; top: 12px; right: 12px; z-index: 12; width: auto; flex: none; padding: 7px 11px; background: rgba(15, 23, 42, 0.92); }}
+  @media (max-width: 640px) {{
+    #toggle-ui {{ display: block; }}
+    #ui.collapsed #panel-body {{ display: none; }}
+    #ui {{ width: 248px; padding: 11px 13px; }}
+  }}
+  canvas {{ display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }}
+  canvas:active {{ cursor: grabbing; }}
 </style>
 </head>
 <body>
+<button id="toggle-ui" type="button">Menu</button>
 <div id="ui">
-  <h1>SOLOMON-T200-EM (200 kWe)</h1>
-  <p>Interactive 270-deg B-Rep 3D Cutaway<br>OD 590 mm | L 1480 mm | 300.0 kg</p>
-  <div id="layers"></div>
-  <div class="hint">Drag: orbit | Scroll: zoom | Double-click: reset view</div>
+  <div class="head-row">
+    <h1>SOLOMON-T200-EM</h1>
+    <span class="badge">200 kWe | v1.5</span>
+  </div>
+  <p>Interactive 270-deg B-Rep 3D Cutaway<br>OD 590 mm | L 1525 mm | 300.0 kg | NASA VF-5</p>
+  <div id="panel-body">
+    <div id="layers"></div>
+    <div class="controls">
+      <button id="btn-spin" class="active" type="button">Auto-Orbit: ON</button>
+      <button id="btn-reset" type="button">Reset View</button>
+    </div>
+    <div class="links">
+      <a href="https://github.com/dithiothreitol/solomon-t36-open-propulsion" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://github.com/dithiothreitol/solomon-t36-open-propulsion/releases/tag/v1.5.0" target="_blank" rel="noopener">STEP / STL v1.5</a>
+      <a href="https://colab.research.google.com/github/dithiothreitol/solomon-t36-open-propulsion/blob/main/sim/python/notebooks/solomon_t36_verification.ipynb" target="_blank" rel="noopener">Google Colab</a>
+      <a href="t200_sheet1.png" target="_blank" rel="noopener">ISO Blueprint</a>
+    </div>
+    <div class="hint">Drag / Touch: orbit | Scroll / Pinch: zoom | Double-click: reset</div>
+  </div>
 </div>
 <canvas id="gl"></canvas>
 <script>
 const PARTS = {data_json};
 const canvas = document.getElementById("gl");
-const gl = canvas.getContext("webgl", {{ antialias: true }});
+const gl = canvas.getContext("webgl", {{ antialias: true, alpha: true }});
 if (!gl) {{ document.body.innerHTML = "<p style='padding:24px'>WebGL unavailable in this browser.</p>"; }}
 
 const vsSrc = `
@@ -380,13 +425,14 @@ precision mediump float;
 uniform vec3 uCol;
 varying vec3 vNor;
 void main() {{
-  vec3 n = normalize(vNor);
+  vec3 n = normalize(gl_FrontFacing ? vNor : -vNor);
   vec3 l1 = normalize(vec3(0.55, 0.72, 0.42));
-  vec3 l2 = normalize(vec3(-0.6, -0.35, 0.5));
+  vec3 l2 = normalize(vec3(-0.60, -0.30, 0.55));
   float d1 = max(dot(n, l1), 0.0);
-  float d2 = max(dot(n, l2), 0.0) * 0.35;
-  float diff = 0.24 + 0.68 * d1 + d2;
-  vec3 col = uCol * diff + vec3(0.08) * pow(max(dot(n, normalize(l1 + vec3(0.0,0.0,1.0))), 0.0), 24.0);
+  float d2 = max(dot(n, l2), 0.0) * 0.36;
+  float diff = 0.25 + 0.66 * d1 + d2;
+  float spec = pow(max(dot(n, normalize(l1 + vec3(0.0, 0.0, 1.0))), 0.0), 26.0);
+  vec3 col = uCol * diff + vec3(0.14) * spec;
   gl_FragColor = vec4(col, 1.0);
 }}`;
 
@@ -443,8 +489,23 @@ Object.keys(groupVis).forEach(g => {{
   layersDiv.appendChild(lbl);
 }});
 
-let yaw = -0.78, pitch = 0.38, dist = 1950.0, dragging = false, lx = 0, ly = 0;
-canvas.onmousedown = e => {{ dragging = true; lx = e.clientX; ly = e.clientY; }};
+let yaw = -0.78, pitch = 0.38, dist = 1950.0, dragging = false, lx = 0, ly = 0, pinchDist = 0;
+let autoSpin = true;
+const btnSpin = document.getElementById("btn-spin");
+const btnReset = document.getElementById("btn-reset");
+const uiPanel = document.getElementById("ui");
+const toggleBtn = document.getElementById("toggle-ui");
+
+function setAutoSpin(val) {{
+  autoSpin = val;
+  btnSpin.textContent = autoSpin ? "Auto-Orbit: ON" : "Auto-Orbit: OFF";
+  btnSpin.classList.toggle("active", autoSpin);
+}}
+btnSpin.onclick = () => setAutoSpin(!autoSpin);
+btnReset.onclick = () => {{ yaw = -0.78; pitch = 0.38; dist = 1950.0; draw(); }};
+toggleBtn.onclick = () => uiPanel.classList.toggle("collapsed");
+
+canvas.onmousedown = e => {{ dragging = true; setAutoSpin(false); lx = e.clientX; ly = e.clientY; }};
 window.onmouseup = () => dragging = false;
 window.onmousemove = e => {{
   if (!dragging) return;
@@ -454,6 +515,29 @@ window.onmousemove = e => {{
 }};
 canvas.onwheel = e => {{ e.preventDefault(); dist = Math.max(600, Math.min(4200, dist * (1 + e.deltaY * 0.001))); draw(); }};
 canvas.ondblclick = () => {{ yaw = -0.78; pitch = 0.38; dist = 1950.0; draw(); }};
+
+canvas.addEventListener("touchstart", e => {{
+  setAutoSpin(false);
+  if (e.touches.length === 1) {{
+    dragging = true; lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+  }} else if (e.touches.length === 2) {{
+    dragging = false;
+    pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  }}
+}}, {{ passive: true }});
+canvas.addEventListener("touchmove", e => {{
+  e.preventDefault();
+  if (e.touches.length === 1 && dragging) {{
+    yaw += (e.touches[0].clientX - lx) * 0.009;
+    pitch = Math.max(-1.45, Math.min(1.45, pitch + (e.touches[0].clientY - ly) * 0.009));
+    lx = e.touches[0].clientX; ly = e.touches[0].clientY; draw();
+  }} else if (e.touches.length === 2) {{
+    const nd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    if (pinchDist > 0) {{ dist = Math.max(600, Math.min(4200, dist * (pinchDist / nd))); draw(); }}
+    pinchDist = nd;
+  }}
+}}, {{ passive: false }});
+canvas.addEventListener("touchend", () => {{ dragging = false; pinchDist = 0; }});
 
 function mul4(a, b) {{
   const r = new Float32Array(16);
@@ -466,7 +550,7 @@ function draw() {{
   const w = canvas.width = window.innerWidth * devicePixelRatio;
   const h = canvas.height = window.innerHeight * devicePixelRatio;
   gl.viewport(0, 0, w, h);
-  gl.clearColor(0.043, 0.071, 0.125, 1.0);
+  gl.clearColor(0.0, 0.0, 0.0, 0.0);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
 
@@ -493,8 +577,20 @@ function draw() {{
     gl.drawArrays(gl.TRIANGLES, 0, b.count);
   }}
 }}
+
+let lastTs = performance.now();
+function tick(now) {{
+  const dt = Math.min(0.05, (now - lastTs) / 1000.0);
+  lastTs = now;
+  if (autoSpin) {{
+    yaw += dt * 0.28;
+    draw();
+  }}
+  requestAnimationFrame(tick);
+}}
 window.onresize = draw;
 draw();
+requestAnimationFrame(tick);
 </script>
 </body>
 </html>

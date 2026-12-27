@@ -15,7 +15,7 @@ All 3D mechanical files in `cad/t200/exports/` are generated directly from OpenC
 | `exports/solomon_t200_em_cutaway.step` | STEP AP214 (B-Rep) | 270-degree quarter-cutaway B-Rep assembly exposing all internal RF, HTS, and cryogenic joints |
 | `exports/solomon_t200_em_full.stl` | STL Mesh | Watertight full 3D mesh for 3D printing, visualization, and envelope checks |
 | `exports/solomon_t200_em_cutaway.stl` | STL Mesh | Watertight 270-degree cutaway mesh for physical demonstration models |
-| `viewer_t200_3d.html` | Self-Contained WebGL HTML | Zero-server interactive 3D browser cutaway with orbit/zoom and subsystem layer toggles |
+| `viewer_t200_3d.html` | Self-Contained WebGL HTML | Interactive 3D browser cutaway with orbit, touch zoom, and subsystem toggles ([live GitHub Pages viewer](https://dithiothreitol.github.io/solomon-t36-open-propulsion/)) |
 
 ## 2. Regenerating CAD, Blueprints, and 3D Renders
 

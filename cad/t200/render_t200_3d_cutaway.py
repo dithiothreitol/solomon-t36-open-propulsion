@@ -116,6 +116,7 @@ def render_brep_cutaway() -> Path:
         u0, v0, z0 = proj_pts(p0)
         u1, v1, z1 = proj_pts(p1)
         u2, v2, z2 = proj_pts(p2)
+        iz0, iz1, iz2 = 1.0 / z0, 1.0 / z1, 1.0 / z2
 
         # Two-sided shading so cutaway interiors stay richly lit
         ndv = np.sum(nrm * view_dir[None, :], axis=1)
@@ -153,7 +154,7 @@ def render_brep_cutaway() -> Path:
             inside = (w0 >= -1e-4) & (w1 >= -1e-4) & (w2 >= -1e-4)
             if not np.any(inside):
                 continue
-            zz = (w0 * z0[ti] + w1 * z1[ti] + w2 * z2[ti]).astype(np.float32)
+            zz = (1.0 / (w0 * iz0[ti] + w1 * iz1[ti] + w2 * iz2[ti])).astype(np.float32)
             sub_z = zbuf[y0i : y1i + 1, x0i : x1i + 1]
             closer = inside & (zz < sub_z)
             if np.any(closer):

@@ -1,0 +1,54 @@
+name: Deploy Interactive 3D CAD Viewer to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "cad/t200/viewer_t200_3d.html"
+      - "docs/assets/solomon_t200_social_preview.png"
+      - "docs/assets/t200_sheet1_assembly_cross_section.png"
+      - "docs/assets/t200_sheet2_structural_details.png"
+      - "docs/assets/solomon_t200_em_3d_cutaway.png"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble static 3D viewer site
+        run: |
+          mkdir -p _site
+          cp cad/t200/viewer_t200_3d.html _site/index.html
+          cp docs/assets/solomon_t200_social_preview.png _site/social_preview.png
+          cp docs/assets/t200_sheet1_assembly_cross_section.png _site/t200_sheet1.png
+          cp docs/assets/t200_sheet2_structural_details.png _site/t200_sheet2.png
+          cp docs/assets/solomon_t200_em_3d_cutaway.png _site/t200_cutaway.png
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

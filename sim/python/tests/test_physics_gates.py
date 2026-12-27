@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT / "sim" / "future_v2"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "multiphysics"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "testbed"))
 sys.path.insert(0, str(REPO_ROOT / "sim" / "validation"))
+sys.path.insert(0, str(REPO_ROOT / "sim" / "trl_flight_200kw"))
 from benchmark_vx200_hdlt import run_vv_literature_benchmark  # noqa: E402
 from cht_he_aln.solver_aln_neutron_degradation import run_aln_neutron_audit  # noqa: E402
 from cht_he_aln.solver_cht_he_aln import run_cht_he_aln  # noqa: E402
@@ -37,6 +38,7 @@ from plasma_nozzle.solver_mhd_detachment import run_mhd_detachment_2d  # noqa: E
 from quench_buckling.solver_quench_buckling import run_quench_and_buckling  # noqa: E402
 from solver_lab_3kw import run_lab_3kw_verification  # noqa: E402
 from solver_solomon_ii_fusion import run_solomon_ii_study  # noqa: E402
+from solver_t200_buildable import run_t200_buildable_design  # noqa: E402
 from spice_ppu.solver_spice_ppu import run_spice_ppu  # noqa: E402
 from testbed.verify_lab_cad import check_lab_interferences, verify_lab_cad_envelope  # noqa: E402
 from verify_cad_geometry import check_interferences, verify_cad_envelope  # noqa: E402
@@ -406,4 +408,21 @@ def test_v13_aln_neutron_degradation_and_fidelity_docs():
     assert (REPO_ROOT / "docs" / "en" / "MODEL_FIDELITY_AND_VALIDATION_EN.md").exists()
     assert (REPO_ROOT / "docs" / "pl" / "MODEL_FIDELITY_AND_VALIDATION_PL.md").exists()
     chart = REPO_ROOT / "docs" / "assets" / "solomon_v13_vv_and_radiation.png"
+    assert chart.exists() and chart.stat().st_size > 50_000
+
+
+def test_v14_solomon_t200_trl_buildable_design():
+    res = run_t200_buildable_design(verbose=False)
+    assert res.passed
+    assert res.magnet.monotonic_after_choke
+    assert res.magnet.b_choke_t >= 2.80
+    assert res.magnet.cryocooler_margin_50k >= 2.0
+    assert res.sic_seb_derating_pct <= 40.0
+    assert res.thermal.sf_aln_sat_eol >= 20.0
+    assert all(m.passed for m in res.modes)
+    assert res.mission_sep_cislunar.passed
+    assert res.mission_nep_mars_cargo.passed
+    assert (REPO_ROOT / "docs" / "en" / "SOLOMON_T200_TRL_DESIGN_EN.md").exists()
+    assert (REPO_ROOT / "docs" / "pl" / "SOLOMON_T200_TRL_DESIGN_PL.md").exists()
+    chart = REPO_ROOT / "docs" / "assets" / "solomon_t200_buildable_design.png"
     assert chart.exists() and chart.stat().st_size > 50_000

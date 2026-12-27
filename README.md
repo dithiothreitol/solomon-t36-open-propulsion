@@ -1,12 +1,12 @@
 # SOLOMON-T36 Open Propulsion
 
 [![Physics Gates](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml/badge.svg)](https://github.com/dithiothreitol/solomon-t36-open-propulsion/actions/workflows/physics-verification.yml)
-[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20Open%20Reference%20(v1.3)-blue)](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md)
+[![Design Maturity](https://img.shields.io/badge/Maturity-Pre--CDR%20Open%20Reference%20(v1.4)-blue)](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dithiothreitol/solomon-t36-open-propulsion/blob/main/sim/python/notebooks/solomon_t36_verification.ipynb)
 [![Baseline](https://img.shields.io/badge/Propellant-Liquid%20Argon-orange)](#baseline-specifications)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CERN--OHL--P%20%2F%20CC--BY--SA-lightgrey)](LICENSE)
 
-Polish front page: [README.pl.md](README.pl.md). Model Fidelity, Maturity Scope, and Literature V&V (v1.3): [English](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md) and [Polish](docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md). Open Reference Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Future Fusion Core Study (`SOLOMON-II` v2.0, conditional): [English](docs/en/STUDY_SOLOMON_II_V2_EN.md) and [Polish](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Pre-CDR Multiphysics Report (v0.6 to v1.2): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
+Polish front page: [README.pl.md](README.pl.md). TRL-Grounded 200 kWe Flight-Buildable Thruster (`SOLOMON-T200-EM`, v1.4): [English](docs/en/SOLOMON_T200_TRL_DESIGN_EN.md) and [Polish](docs/pl/SOLOMON_T200_TRL_DESIGN_PL.md). Model Fidelity, Maturity Scope, and Literature V&V (v1.3): [English](docs/en/MODEL_FIDELITY_AND_VALIDATION_EN.md) and [Polish](docs/pl/MODEL_FIDELITY_AND_VALIDATION_PL.md). Open Reference Package (v1.0) and 3 kW University Testbed: [English](docs/en/CDR_PACKAGE_V1_EN.md) and [Polish](docs/pl/CDR_PACKAGE_V1_PL.md). Future Fusion Core Study (`SOLOMON-II` v2.0, conditional): [English](docs/en/STUDY_SOLOMON_II_V2_EN.md) and [Polish](docs/pl/STUDY_SOLOMON_II_V2_PL.md). Pre-CDR Multiphysics Report (v0.6 to v1.2): [English](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [Polish](docs/pl/PRE_CDR_MULTIPHYSICS_PL.md). Thruster PDR: [English](docs/en/PDR_SOLOMON_T36_EN.md) and [Polish](docs/pl/PDR_SOLOMON_T36_PL.md). Power module PDR (`SOLOMON-P54`): [English](docs/en/PDR_SOLOMON_P54_EN.md) and [Polish](docs/pl/PDR_SOLOMON_P54_PL.md). Parametric CAD workspaces: [Flight Thruster](cad/README.md) and [3 kW Lab Testbed](cad/testbed/README.md).
 
 ## Overview
 
@@ -39,6 +39,16 @@ All design numbers in this repository are checked by automated numerical scripts
 
 The v1.0 Open Critical Design Package under `CERN-OHL-P v2` delivers the flight-baseline Interface Control Document (ICD), criticality-ranked FMEA, 6-gate Qualification Test Plan (including the 500-cycle AlN/Si3N4 Ti-Cu-Ag braze fatigue qualification), and the buildable 1 to 5 kW (3.0 kW nominal) university benchtop demonstrator `SOLOMON-T36-LAB`. The benchtop testbed reproduces the flight magnetic mirror ratio (1.95 vs 1.98) using three water-cooled 10 AWG copper coils (4.11 kW DC, 14.5 kg Cu), a 13.56 MHz SiC Class-DE RF driver, an ISO-K 250 vacuum flange, parametric STEP/STL assemblies in [cad/testbed/](cad/testbed/README.md), and a 13-item university BOM ([docs/testbed/BOM_SOLOMON_LAB_3KW.csv](docs/testbed/BOM_SOLOMON_LAB_3KW.csv), estimated total 21,450 USD). Full documentation is provided in [docs/en/CDR_PACKAGE_V1_EN.md](docs/en/CDR_PACKAGE_V1_EN.md).
 
+## TRL-Grounded 200 kWe Flight-Buildable Thruster (`SOLOMON-T200-EM`, v1.4)
+
+![SOLOMON-T200-EM TRL-Grounded 200 kWe Flight-Buildable Thruster Dashboard](docs/assets/solomon_t200_buildable_design.png)
+
+To bridge the `3 kW` benchtop demonstrator and the long-term `3.625 MWe` baseline using strictly confirmed 2026 experimental hardware (TRL 5 to 9, zero unverified scaling leaps), [docs/en/SOLOMON_T200_TRL_DESIGN_EN.md](docs/en/SOLOMON_T200_TRL_DESIGN_EN.md) and [sim/trl_flight_200kw/solver_t200_buildable.py](sim/trl_flight_200kw/solver_t200_buildable.py) specify the modular **`SOLOMON-T200-EM`** (`200 kWe` nominal / `100 kWe` continuous `VX-200SS` heritage, `300 kg` unit mass):
+
+- **Confirmed hardware envelope:** `45 K` conduction-cooled `12 mm` 2G HTS REBCO coils (`3.06 T` choke / `1.63 T` beach, `2x` active TRL 9 `Air Liquide LPTC-NG` cryocoolers), direct `600 V` DC bus with NASA/ESA heavy-ion SEB-derated `1700 V` SiC MOSFETs (`35.3%` derating), active-metal-brazed `4 mm` AlN (`SF = 25x` even at `-85%` neutron saturation), and TRL 6 `Ti-H2O` heat-pipe radiators (`420 K`, `12.9 m^2`).
+- **Full-power qualification in existing chambers:** At `66.7 to 119.7 mg/s` argon, `SOLOMON-T200-EM` fires at full power inside existing NASA Glenn `VF-5` (`P_bg = 3.16e-3 to 5.66e-3 Pa`, `lambda_CEX = 1.62 to 2.92 m`).
+- **Closed 2026-TRL missions:** Delivers `20 t` cargo from LEO/GTO to Lunar Gateway NRHO in `169 days` on a `400 kWe` `ROSA` solar tug (`2x T200-EM`, zero reactor), or `45 t` Mars cargo (`HEEO -> Mars HEMO`) in `332 days` on a `1.2 MWe` TRL 6 to 7 `1180 K` Haynes 230 superalloy He-Xe Brayton tug (`5 active + 1 spare`).
+
 ## Literature V&V, NEP Neutron Durability, and Reusable EP Toolkit (v1.3)
 
 ![SOLOMON-T36 v1.3 Experimental Literature V&V and Neutron Durability Dashboard](docs/assets/solomon_v13_vv_and_radiation.png)
@@ -55,7 +65,7 @@ This repository is an **Analytical Open Reference Design and Pre-CDR Baseline** 
 
 ![SOLOMON-T36 v1.2 Advanced Plasma Multiphysics and 3 kW Lab Diagnostics Dashboard](docs/assets/solomon_v12_plasma_and_lab.png)
 
-Coupled multiphysics packages in `sim/multiphysics/`, `sim/validation/`, and `sim/testbed/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (28 `pytest` gates and 25 `solomon-verify --all` gates covering PDR, Pre-CDR, v1.0 open reference package, v1.1 AlN erosion / P54-B sensitivity / 2D quench, v1.2 2D magnetic-nozzle detachment / 2D Stix ICRH beach / 13.56 MHz Class-DE ZVS and lab diagnostics, v1.3 VX-200 literature V&V and AlN neutron durability, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [docs/testbed/SOP_SOLOMON_LAB_3KW.md](docs/testbed/SOP_SOLOMON_LAB_3KW.md).
+Coupled multiphysics packages in `sim/multiphysics/`, `sim/validation/`, `sim/trl_flight_200kw/`, and `sim/testbed/` provide runnable native solver decks (openEMS, ElmerFEM/Gmsh, OpenFOAM, and LTspice/ngspice) alongside automated Python PDE/ODE verifiers tested in CI (29 `pytest` gates and 26 `solomon-verify --all` gates covering PDR, Pre-CDR, v1.0 open reference package, v1.1 AlN erosion / P54-B sensitivity / 2D quench, v1.2 2D magnetic-nozzle detachment / 2D Stix ICRH beach / 13.56 MHz Class-DE ZVS and lab diagnostics, v1.3 VX-200 literature V&V and AlN neutron durability, v1.4 `SOLOMON-T200-EM` 200 kWe buildable design, and conditional v2.0 studies). Full details are documented in [docs/en/PRE_CDR_MULTIPHYSICS_EN.md](docs/en/PRE_CDR_MULTIPHYSICS_EN.md) and [docs/testbed/SOP_SOLOMON_LAB_3KW.md](docs/testbed/SOP_SOLOMON_LAB_3KW.md).
 
 ## Future Fusion Core Upgrade Study (`SOLOMON-II` v2.0, Conditional)
 

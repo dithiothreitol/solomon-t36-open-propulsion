@@ -2,6 +2,13 @@
 
 All notable engineering releases and verification milestones for `SOLOMON-T36 Open Propulsion` are documented in this file.
 
+## [1.4.0] - 2026-12-27
+
+### Added
+- **Confirmed 2026 Experimental State-of-the-Art Synthesis & TRL-Grounded Flight-Buildable Thruster (`SOLOMON-T200-EM`, `sim/trl_flight_200kw/solver_t200_buildable.py`):** Compiles confirmed 2011 to 2026 experimental hardware benchmarks (`VX-200` / `VX-200SS` 88-hour TRL 5 endurance, `X3` / `SX3`, Zenno/Robinson space 2G HTS REBCO, TRL 9 `Air Liquide LPTC-NG` 45 to 50 K pulse-tube cryocoolers, NASA NEPP / ESA `<= 50%` heavy-ion SEB SiC MOSFET derating, `Ag-Cu-Ti` vacuum-brazed AlN/Si3N4, TRL 6 NASA GRC / ACT `Ti-H2O` heat-pipe radiators, Creare `90 K` ZBO liquid argon storage, `1180 K` Haynes 230 superalloy He-Xe Brayton, and NASA Glenn `VF-5` chamber pumping) into a buildable `200 kWe` modular thruster (`300.0 kg`, `3.06 T` choke / `1.63 T` beach, `35.3%` SiC SEB derating, `SF = 25x` AlN under `-85%` neutron saturation).
+- **Full-Power Qualification & Closed 2026-TRL Missions:** Verifies full-power firing inside existing NASA `VF-5` (`P_bg = 3.16e-3 to 5.66e-3 Pa`), plus two closed flight missions with zero unproven power cores: Option A `400 kWe` `ROSA` SEP cislunar tug (`20 t` payload to Lunar NRHO in `169 days`, `+3.0 t` Ar reserve) and Option B `1.2 MWe` Haynes 230 `1180 K` superalloy NEP Mars cargo tug (`45 t` payload Earth HEEO to Mars 1-Sol HEMO in `332 days`, `+11.4 t` Ar reserve).
+- **Bilingual Documentation, Dashboard & Expanded CI:** Added `docs/en/SOLOMON_T200_TRL_DESIGN_EN.md`, `docs/pl/SOLOMON_T200_TRL_DESIGN_PL.md`, 4-panel dashboard `docs/assets/solomon_t200_buildable_design.png`, updated Colab notebook, expanded `solomon-verify --all` to 26 gates, and expanded `pytest` CI to 29 automated gates.
+
 ## [1.3.0] - 2026-12-20
 
 ### Added
